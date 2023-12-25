@@ -436,6 +436,17 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 是否冲预收款
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsRepaymentReceive", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsRepaymentReceive
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentReceive"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentReceive", value); }
+        }
+
+        /// <summary>
         /// 客户类型
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
@@ -866,6 +877,15 @@ namespace SmartOffice.Models
         /// </summary>
         public ICollectionLines CollectionLines { get { return _CollectionLines; } }
 
+        /// <summary>
+        /// 收款冲预收款
+        /// </summary>
+        private ICollectionAdvanceReceiveLines _CollectionAdvanceReceiveLines;
+        /// <summary>
+        /// 收款冲预收款
+        /// </summary>
+        public ICollectionAdvanceReceiveLines CollectionAdvanceReceiveLines { get { return _CollectionAdvanceReceiveLines; } }
+
         #endregion
         /// <summary>
         /// 收款单构造函数
@@ -878,6 +898,9 @@ namespace SmartOffice.Models
 
             _CollectionLines = new CollectionLines(this);
             base.SetPropertyValue<ICollectionLines>("CollectionLines", _CollectionLines);
+
+            _CollectionAdvanceReceiveLines = new CollectionAdvanceReceiveLines(this);
+            base.SetPropertyValue<ICollectionAdvanceReceiveLines>("CollectionAdvanceReceiveLines", _CollectionAdvanceReceiveLines);
 
             this.ObjectType = "Collection";
         }

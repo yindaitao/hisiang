@@ -344,6 +344,29 @@ namespace SmartOffice.BusinessLogic
                         }
                     }
                     #endregion
+                    #region 有冲预收款，重新计算预收款剩余情况
+                    if (Entity.IsRepaymentReceive == Enumerator.emYesOrNo.Yes)
+                    {
+                        foreach (var item in Entity.CollectionAdvanceReceiveLines)
+                        {
+                            #region 预收款回写
+                            var advEntity = GetAdvanceReceiveInfo(item.BaseEntry, parser);
+                            advEntity.OpenAmount -= item.Amount;
+                            if (advEntity.OpenAmount < 0)
+                            {
+                                throw new Exception("本次冲销金额大于未清金额，请检查");
+                            }
+                            if (advEntity.OpenAmount == 0)
+                            {
+                                advEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                                advEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                            }
+                            var _retSaveAdvanceReceive = parser.Save<IAdvanceReceive>(advEntity);
+                            if (_retSaveAdvanceReceive.ResultFlag == false) throw new Exception("错误:" + _retSaveAdvanceReceive.ResultMessage);
+                            #endregion
+                        }
+                    }
+                    #endregion
                     #region 使用备用金
                     if (Entity.CollectionType == null) throw new Exception("请选择哪个账户收款");
                     if (Entity.CollectionType == Enumerator.emCollectionType.OtherCash)

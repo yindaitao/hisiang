@@ -27,6 +27,8 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
             self.CollectionLineGridView = new MagicBox.GridView();
             //列表1【冲预付款】
             self.CollectionLineGridView1 = new MagicBox.GridView();
+            //列表1【冲预收款】
+            self.CollectionLineGridView2 = new MagicBox.GridView();
             //业务冲销明细Model
             var myDetailModel = new WriteOffForCollectionModel();
             //列表
@@ -48,6 +50,8 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
 
             //借款余额
             self.borrowBalance = ko.observable(0);
+            //预收余额
+            self.advanceReceiveBalance = ko.observable(0);
 
             self.InvoiceAmount = ko.observable(0);
 
@@ -59,10 +63,14 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                 //冲销明细
                 writeOffPrepayment: ko.observable(0),
                 writeOffPrepaymentTotal: ko.observable(0),
+                //冲销预收明细
+                writeOffAdvanceReceive: ko.observable(0),
+                writeOffAdvanceReceiveTotal: ko.observable(0),
             }
 
            
             var flagData = ko.observable(false);
+            var advanceReceiveBalanceflagData = ko.observable(false);
 
             //ViewModel初始化
             self.initialize = function () {
@@ -77,6 +85,15 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                             isNavigator: false,
                             model: myModel.CollectionSource,
                             models: self.Collection.CollectionSources,
+                        });
+
+                        //gridView1 初始化【预收款明细】
+                        self.CollectionLineGridView2.initializer({
+                            objectName: "CollectionLineGridView2",
+                            tableId: self.modelId + "-gridview2",
+                            isNavigator: false,
+                            model: myModel.CollectionAdvanceReceiveLine,
+                            models: self.Collection.CollectionAdvanceReceiveLines,
                         });
 
                         //gridView1 初始化【收款明细】
@@ -106,8 +123,9 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                             case "New"://创建新订单
                                 {
                                     CreateNewObject(myModel.Collection, "", self.Collection);
-
+                                    OpenReceive(self.Collection.InvCompanyId());
                                     flagData(true);
+                                    advanceReceiveBalanceflagData(true);
                                 }
                                 break;
                             case "Base"://关联的单据打开
@@ -135,7 +153,8 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                         var State1 = self.WriteOffForCollectionGridView.loading();
                         var State = self.CollectionLineGridView.loading();
                         var State2 = self.CollectionLineGridView1.loading();
-                        if (flagData() === true && State === false && State1 === false && State2 === false) {
+                        var State3 = self.CollectionLineGridView2.loading();
+                        if (flagData() === true && State === false && State1 === false && State2 === false && State3 === false) {
                             if (self.Collection.Canceled() === "Yes"//单据已取消
                                 || self.Collection.DocStatus() === "Close"//单据已关闭
                             ) {
@@ -169,6 +188,9 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                             self.sum.amountTotal(0);
                             self.sum.writeOffPrepayment(0);
                             self.sum.writeOffPrepaymentTotal(0);
+                            self.sum.writeOffAdvanceReceive(0);
+                            self.sum.writeOffAdvanceReceiveTotal(0);
+                            OpenReceive(self.Collection.InvCompanyId());
 
                             //来源单据明细
                             for (var i in self.Collection.CollectionSources()) {
@@ -183,6 +205,14 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                                 if (line.UIStatus() !== "Delete") {
                                     self.sum.writeOffPrepayment((self.sum.writeOffPrepayment() + Common.Convert.ToDouble(line.TotalAmount())).Digits2());
                                     self.sum.writeOffPrepaymentTotal((self.sum.writeOffPrepaymentTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
+                                }
+                            }
+                            //冲预收款
+                            for (var i in self.Collection.CollectionAdvanceReceiveLines()) {
+                                var line = self.Collection.CollectionAdvanceReceiveLines()[i];
+                                if (line.UIStatus() !== "Delete") {
+                                    self.sum.writeOffAdvanceReceive((self.sum.writeOffAdvanceReceive() + Common.Convert.ToDouble(line.TotalAmount())).Digits2());
+                                    self.sum.writeOffAdvanceReceiveTotal((self.sum.writeOffAdvanceReceiveTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
                                 }
                             }
                             self.sum.amount(0);//总冲销金额
@@ -223,6 +253,7 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                 };
                 Common.Utilities.ajax("api/Collection/GetCollectionList", JSON.stringify(criteria), function (response) {
                     if (response.RecordCount >= 1) {
+                        OpenReceive(response.data[0].InvCompanyId);
                         Common.Utilities.InitNewObject(myModel.Collection, response.data[0], self.Collection);
                         //表格加载数据
                         self.WriteOffForCollectionGridView.dataLoading({
@@ -247,12 +278,29 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                 });
             }
 
+            var OpenReceive = function (val1) {
+                if (!Common.Utilities.isEmpty(val1)) {
+                    //获取收款余额
+                    Common.Utilities.ajax("api/AdvanceReceive/GetReceiveBalance", JSON.stringify({ "InvCompanyId": val1 }), function (response) {
+                        self.advanceReceiveBalance(response.data);
+                        advanceReceiveBalanceflagData(true);
+                    }, function (error) {
+                        app.message(error);
+                    });
+                } else {
+                    advanceReceiveBalanceflagData(true);
+                    return;
+                }
+
+            }
+
             //计算税额
             var Computing = function () {
                 var State1 = self.WriteOffForCollectionGridView.loading();
                 var State = self.CollectionLineGridView.loading();
                 var State2 = self.CollectionLineGridView1.loading();
-                if (flagData() === true && State === false && State1 === false && State2 === false) {
+                var State3 = self.CollectionLineGridView2.loading();
+                if (flagData() === true && State === false && State1 === false && State2 === false && State3 === false) {
                     var vatRate = Number(self.Collection.VatRate()).Digits2();
                     var AmountBefVat = Number(self.Collection.Amount() / (1 + vatRate )).Digits2();
                     self.Collection.AmountVat(Number(self.Collection.Amount() - AmountBefVat).Digits2());
@@ -531,6 +579,10 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                         self.Collection.CollectionLines().push(line);
                     });
 
+                    //子对象删除行处理
+                    DeleteDataList1.forEach(function (line) {
+                        self.Collection.CollectionLines().push(line);
+                    });
 
                     //收款金额-税费
                     //self.Collection.OpenAmount(self.Collection.Amount() - self.sum.writeOffPrepaymentTotal());
@@ -642,6 +694,27 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                             Models: self.PePrePaymentist,
                             baseObject: value,
                             BaseForm: 'PePrePayment',
+                        };
+                        Common.Utilities.show(args);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
+                //打开订单详情模块---预收款
+                self.showReceive = function (value) {
+                    console.log(value);
+                    try {
+                        app.loading(true);
+                        var args = {
+                            app: app,
+                            Method: "Base",
+                            BusinessObjectName: "AdvanceReceive",
+                            BusinessObjectType: requirejs('AdvanceReceiveViewModel'),
+                            html: "Views/AdvanceReceive/AdvanceReceive.html",
+                            Models: self.AdvanceReceiveList,
+                            baseObject: value,
+                            BaseForm: 'AdvanceReceive',
                         };
                         Common.Utilities.show(args);
                     } catch (e) {
@@ -856,6 +929,113 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                             }
                             self.isSave(true);
                             self.CollectionLineGridView1.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                }
+
+                //gridview(冲销明细)添加行删除行处理---预收款
+                {
+                    //被删除行的集合
+                    var DeleteDataList2 = [];
+
+                    //添加行
+                    self.newLineEvent2 = function () {
+                        try {
+                            var InvCompanyId = self.Collection.InvCompanyId();
+                            var conds = [
+                                { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: InvCompanyId, Relationship: "AND" },
+                            ];
+                            var args = {
+                                url: "api/AdvanceReceive/GetOpenReceiveList",
+                                isSingle: false,
+                                title: "未清的预付款单",
+                                searchField: "名称",
+                                primaryKey: "DocEntry",
+                                init: {
+                                    fields: [
+                                        { name: "BaseEntry", description: "预收款申请单编号", width: 120 },
+                                        { name: "DocNum", description: "预收款单号(财务)", width: 120 },
+                                        { name: "CreateDate", description: "收款日期", width: 80 },
+                                        { name: "Amount", description: "预收款金额", width: 100 },
+                                        { name: "OpenAmount", description: "未清金额", width: 100 },
+                                        { name: "Remarks", description: "收款用途", width: 100 },
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.ObjectType = ko.observable(entity.ObjectType);
+                                    myself.DocEntry = ko.observable(entity.DocEntry);
+                                    myself.DocNum = ko.observable(entity.DocNum);
+                                    myself.BaseEntry = ko.observable(entity.BaseEntry);
+                                    myself.CreateDate = ko.observable(entity.CreateDate);
+                                    myself.Amount = ko.observable(entity.Amount);
+                                    myself.OpenAmount = ko.observable(entity.OpenAmount);
+                                    myself.Remarks = ko.observable(entity.Remarks);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedDatas) {
+                                    selectedDatas.forEach(function (selectedData) {
+                                        console.log(selectedData);
+                                        var amount = self.Collection.Amount();
+                                        self.CollectionLineGridView2.addRow({
+                                            DocEntry: self.Collection.DocEntry(),
+                                            LineNum: Common.Utilities.GetNextLineNum(self.Collection.CollectionAdvanceReceiveLines().concat(DeleteDataList2)),
+                                            VisibleOrder: Common.Utilities.GetNextLineNum(self.Collection.CollectionAdvanceReceiveLines().concat(DeleteDataList2)),
+                                            BaseType: selectedData.ObjectType,
+                                            BaseEntry: selectedData.DocEntry,
+                                            TotalAmount: selectedData.Amount,
+                                            OpenAmount: selectedData.OpenAmount,
+                                            Amount: amount,
+                                            UIStatus: "New"
+                                        }, false, {
+                                            AmountChanged: function (line, newValue, arg2, arg3, arg4) {
+                                                if (line.OpenAmount() < newValue) {
+                                                    app.message("本次冲预收款金额不能大于未清的金额");
+                                                    line.Amount(line.AmountOldValue);
+                                                    return false;
+                                                }
+                                                console.log(newValue);
+                                                return true;
+                                            }
+                                        });
+                                    });
+                                },
+                                noSelectedValueCallBack: function () {
+                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                    //    line.InvCompanyId(null);
+                                    //    line.InvCompanyName(null);
+                                    //}
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //删除行
+                    self.deleteLineEvent2 = function () {
+                        try {
+                            var line = self.CollectionLineGridView2.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
+                            //新添加的行可以直接删除，不需要传到后台
+                            if (line.UIStatus() !== "New") {
+                                line.UIStatus("Delete");
+                                DeleteDataList2.push(line);
+                                self.Collection.UIStatus("Modify");
+                            }
+                            self.isSave(true);
+                            self.CollectionLineGridView2.deleteRow();
                         } catch (e) {
                             app.message(e);
                         }

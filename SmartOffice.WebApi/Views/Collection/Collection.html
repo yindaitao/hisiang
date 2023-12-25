@@ -296,6 +296,22 @@
                                                     </my-inputcheckbox>
                                                 </div>
                                             </div>
+                                            <!-- ko if:advanceReceiveBalance() > 0 -->
+                                            <div class="row">
+                                                <div class="col-sm-6">
+                                                    <span class="text-danger">
+                                                        当前预收款金额
+                                                        <span class="label label-success label-tag-lg" data-bind="text:advanceReceiveBalance"></span>
+                                                        元
+                                                    </span>
+                                                    <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindField:Collection.IsRepaymentReceive,
+                                                          bindTitle:'是否冲预收款'">
+                                                    </my-inputcheckbox>
+                                                </div>
+                                            </div>
+                                            <!-- /ko -->
                                             <!-- /ko -->
                                         </div>
                                         <div class="col-sm-6">
@@ -513,6 +529,9 @@
                                     <li class="active" data-bind="visible:Collection.IsHasPrepayLine() === 'Yes'">
                                         <a href="#HtmlStringTemplate-Stages-tabinfo">收款明细</a>
                                     </li>
+                                    <li class="active" data-bind="visible:Collection.IsRepaymentReceive() === 'Yes'">
+                                        <a href="#HtmlStringTemplate-ApprovalTemplate-tabinfo1">冲预收款</a>
+                                    </li>
                                     <li data-bind="visible:false">
                                         <a href="#HtmlStringTemplate-ApprovalTemplate-tabinfo">收款开票信息</a>
                                     </li>
@@ -569,6 +588,55 @@
                                             </div>
                                         </div>
                                     </div>
+                                    <div id="HtmlStringTemplate-ApprovalTemplate-tabinfo1" class="tab-pane fade in active" data-bind="visible:Collection.IsRepaymentReceive() === 'Yes'">
+                                        <div class="panel-tab">
+                                            <div class="row">
+                                                <div class="row">
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent2">添加行</button>
+                                                    <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent2">删除行</button>
+                                                </div>
+                                                <hr />
+                                                <div id="HtmlStringTemplate-gridview2" class="CollectionLines-gridview">
+                                                    <table>
+                                                        <thead>
+                                                            <tr>
+                                                                <th width="30">#</th>
+                                                                <th width="70">预收款单号</th>
+                                                                <th width="80">预收款总额</th>
+                                                                <th width="100">上次余额</th>
+                                                                <th width="120">本次核销</th>
+                                                                <th width="150">预收款备注</th>
+                                                            </tr>
+                                                        </thead>
+                                                        <tbody data-bind="foreach:Collection.CollectionAdvanceReceiveLines">
+                                                            <tr>
+                                                                <td width="30" data-bind="text:$index()+1"></td>
+                                                                <td width="70">
+                                                                    <a data-bind="text:BaseEntry,click:$parent.showReceive.bind($data,$data,null)"></a>
+                                                                </td>
+                                                                <td width="80" data-bind="text:TotalAmount"></td>
+                                                                <td width="100" data-bind="text:OpenAmount"></td>
+                                                                <td width="120">
+                                                                    <input type="text" class="input-xs isnumber" data-bind="value:Amount">
+                                                                </td>
+                                                                <td width="150" data-bind="text:Remarks"></td>
+                                                            </tr>
+                                                        </tbody>
+                                                        <tfoot>
+                                                            <tr>
+                                                                <td colspan="2"></td>
+                                                                <td data-bind="text:sum.writeOffAdvanceReceive"></td>
+                                                                <td></td>
+                                                                <td data-bind="text:sum.writeOffAdvanceReceiveTotal"></td>
+                                                                <td></td>
+                                                            </tr>
+                                                        </tfoot>
+                                                    </table>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
                                     <div class="panel-tab" data-bind="visible:false">
                                         <div class="row">
                                             <button type="button" class="btn btn-xs btn-default" data-bind="click:newSourceEvent, disable:Collection.ApproveStatus()==='Pending'">添加行</button>

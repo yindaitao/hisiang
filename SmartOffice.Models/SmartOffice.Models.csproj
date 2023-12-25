@@ -142,10 +142,14 @@
     <Compile Include="CollectionRequest\ICollectionRequest.cs" />
     <Compile Include="CollectionRequest\ICollectionRequestLine.cs" />
     <Compile Include="CollectionRequest\ICollectionRequestLines.cs" />
+    <Compile Include="Collection\CollectionAdvanceReceiveLine.cs" />
+    <Compile Include="Collection\CollectionAdvanceReceiveLines.cs" />
     <Compile Include="Collection\CollectionLine.cs" />
     <Compile Include="Collection\CollectionLines.cs" />
     <Compile Include="Collection\CollectionSource.cs" />
     <Compile Include="Collection\CollectionSources.cs" />
+    <Compile Include="Collection\ICollectionAdvanceReceiveLine.cs" />
+    <Compile Include="Collection\ICollectionAdvanceReceiveLines.cs" />
     <Compile Include="Collection\ICollectionLine.cs" />
     <Compile Include="Collection\ICollectionLines.cs" />
     <Compile Include="Collection\ICollectionSource.cs" />
@@ -530,6 +534,8 @@
     <Compile Include="ReimbursementRequest\IReimbursementRequest.cs" />
     <Compile Include="ReimbursementRequest\IReimbursementRequestAccountsPayableLine.cs" />
     <Compile Include="ReimbursementRequest\IReimbursementRequestAccountsPayableLines.cs" />
+    <Compile Include="ReimbursementRequest\IReimbursementRequestAdvanceReceiveLine.cs" />
+    <Compile Include="ReimbursementRequest\IReimbursementRequestAdvanceReceiveLines.cs" />
     <Compile Include="ReimbursementRequest\IReimbursementRequestAttLine.cs" />
     <Compile Include="ReimbursementRequest\IReimbursementRequestAttLines.cs" />
     <Compile Include="ReimbursementRequest\IReimbursementRequestCollectionLine.cs" />
@@ -545,6 +551,8 @@
     <Compile Include="ReimbursementRequest\ReimbursementRequest.cs" />
     <Compile Include="ReimbursementRequest\ReimbursementRequestAccountsPayableLine.cs" />
     <Compile Include="ReimbursementRequest\ReimbursementRequestAccountsPayableLines.cs" />
+    <Compile Include="ReimbursementRequest\ReimbursementRequestAdvanceReceiveLine.cs" />
+    <Compile Include="ReimbursementRequest\ReimbursementRequestAdvanceReceiveLines.cs" />
     <Compile Include="ReimbursementRequest\ReimbursementRequestAttLine.cs" />
     <Compile Include="ReimbursementRequest\ReimbursementRequestAttLines.cs" />
     <Compile Include="ReimbursementRequest\ReimbursementRequestCollectionLine.cs" />
@@ -562,6 +570,8 @@
     <Compile Include="Reimbursement\IReimbursement.cs" />
     <Compile Include="Reimbursement\IReimbursementAccountsPayableLine.cs" />
     <Compile Include="Reimbursement\IReimbursementAccountsPayableLines.cs" />
+    <Compile Include="Reimbursement\IReimbursementAdvanceReceiveLine.cs" />
+    <Compile Include="Reimbursement\IReimbursementAdvanceReceiveLines.cs" />
     <Compile Include="Reimbursement\IReimbursementAttLine.cs" />
     <Compile Include="Reimbursement\IReimbursementAttLines.cs" />
     <Compile Include="Reimbursement\IReimbursementCollectionLine.cs" />
@@ -577,6 +587,8 @@
     <Compile Include="Reimbursement\Reimbursement.cs" />
     <Compile Include="Reimbursement\ReimbursementAccountsPayableLine.cs" />
     <Compile Include="Reimbursement\ReimbursementAccountsPayableLines.cs" />
+    <Compile Include="Reimbursement\ReimbursementAdvanceReceiveLine.cs" />
+    <Compile Include="Reimbursement\ReimbursementAdvanceReceiveLines.cs" />
     <Compile Include="Reimbursement\ReimbursementAttLine.cs" />
     <Compile Include="Reimbursement\ReimbursementAttLines.cs" />
     <Compile Include="Reimbursement\ReimbursementCollectionLine.cs" />

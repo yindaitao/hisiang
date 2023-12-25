@@ -319,6 +319,11 @@ namespace SmartOffice.Models
         /// </summary>
         ICollectionLines CollectionLines { get; }
 
+        /// <summary>
+        /// 收款冲预收款
+        /// </summary>
+        ICollectionAdvanceReceiveLines CollectionAdvanceReceiveLines { get; }
+
         #endregion
     }
 }
