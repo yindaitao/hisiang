@@ -149,6 +149,25 @@ namespace SmartOffice
         }
 
         /// <summary>
+        /// 获取预收款单财务信息
+        /// </summary>
+        /// <param name="templateFile"></param>
+        /// <returns></returns>
+        public static IAdvanceReceive GetAdvanceReceiveInfo(string DocEntry, BusinessObjectParser parser)
+        {
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "DocEntry";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = DocEntry;
+            var _restlt = parser.Search<IAdvanceReceive>(cri);
+            if (_restlt.ResultFlag == false) throw new Exception("查询预收款对象时错误：" + _restlt.ResultMessage);
+            var _entity = _restlt.BusinessObjects.FirstOrDefault();
+            if (_entity == null) throw new Exception("预收款单据不存在，请检查");
+            return _entity;
+        }
+
+        /// <summary>
         /// 获取收款单财务信息
         /// </summary>
         /// <param name="templateFile"></param>

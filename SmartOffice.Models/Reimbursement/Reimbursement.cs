@@ -437,7 +437,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentCollect"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentCollect", value); }
         }
-        
+
+        /// <summary>
+        /// 是否冲预收款
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsRepaymentReceive", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsRepaymentReceive
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentReceive"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentReceive", value); }
+        }
+
         /// <summary>
         /// 报销金额
         /// </summary>
@@ -885,6 +896,15 @@ namespace SmartOffice.Models
         /// </summary>
         public IReimbursementAccountsPayableLines ReimbursementAccountsPayableLines { get { return _ReimbursementAccountsPayableLines; } }
 
+        /// <summary>
+        /// 普通报销冲预收款明细集合
+        /// </summary>
+        private IReimbursementAdvanceReceiveLines _ReimbursementAdvanceReceiveLines;
+        /// <summary>
+        /// 普通报销冲预收款明细集合
+        /// </summary>
+        public IReimbursementAdvanceReceiveLines ReimbursementAdvanceReceiveLines { get { return _ReimbursementAdvanceReceiveLines; } }
+
         #endregion
         /// <summary>
         /// 费用报销构造函数
@@ -912,6 +932,9 @@ namespace SmartOffice.Models
 
             _ReimbursementAccountsPayableLines = new ReimbursementAccountsPayableLines(this);
             base.SetPropertyValue<IReimbursementAccountsPayableLines>("ReimbursementAccountsPayableLines", _ReimbursementAccountsPayableLines);
+
+            _ReimbursementAdvanceReceiveLines = new ReimbursementAdvanceReceiveLines(this);
+            base.SetPropertyValue<IReimbursementAdvanceReceiveLines>("ReimbursementAdvanceReceiveLines", _ReimbursementAdvanceReceiveLines);
 
 
             this.ObjectType = "Reimbursement";

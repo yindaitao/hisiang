@@ -150,7 +150,12 @@ namespace SmartOffice.Models
         /// 是否冲收款
         /// </summary>
         Enumerator.emYesOrNo IsRepaymentCollect { get; set; }
-        
+
+        /// <summary>
+        /// 是否冲收款
+        /// </summary>
+        Enumerator.emYesOrNo IsRepaymentReceive { get; set; }
+
         /// <summary>
         /// 报销金额
         /// </summary>
@@ -354,6 +359,11 @@ namespace SmartOffice.Models
         /// 普通报销冲应付款明细集合
         /// </summary>
         IReimbursementAccountsPayableLines ReimbursementAccountsPayableLines { get; }
+
+        /// <summary>
+        /// 普通报销冲预收款明细集合
+        /// </summary>
+        IReimbursementAdvanceReceiveLines ReimbursementAdvanceReceiveLines { get; }
 
         #endregion
     }

@@ -501,6 +501,29 @@ namespace SmartOffice.BusinessLogic
                                         }
                                     }
                                     #endregion
+                                    #region 有冲预收款，重新计算预收款剩余情况
+                                    if (Rei.IsRepaymentReceive == Enumerator.emYesOrNo.Yes)
+                                    {
+                                        foreach (var item in Rei.ReimbursementAdvanceReceiveLines)
+                                        {
+                                            #region 预付款回写
+                                            var advEntity = GetAdvanceReceiveInfo(item.BaseEntry, parser);
+                                            advEntity.OpenAmount -= item.Amount;
+                                            if (advEntity.OpenAmount < 0)
+                                            {
+                                                throw new Exception("本次冲销金额大于未清金额，请检查");
+                                            }
+                                            if (advEntity.OpenAmount == 0)
+                                            {
+                                                advEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                                                advEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                            }
+                                            var _retSaveAdvanceReceive = parser.Save<IAdvanceReceive>(advEntity);
+                                            if (_retSaveAdvanceReceive.ResultFlag == false) throw new Exception("错误:" + _retSaveAdvanceReceive.ResultMessage);
+                                            #endregion
+                                        }
+                                    }
+                                    #endregion
                                     //回写对应申请单据
                                     var crii = new Criteria();
                                     var coni = crii.Conditions.New();

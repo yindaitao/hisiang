@@ -469,7 +469,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentCollect"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentCollect", value); }
         }
-        
+
+        /// <summary>
+        /// 是否冲预收款
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "IsRepaymentReceive", DbType = typeof(String), DefaultValue = "N")]
+        public Enumerator.emYesOrNo IsRepaymentReceive
+        {
+            get { return this.GetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentReceive"); }
+            set { this.SetPropertyValue<Enumerator.emYesOrNo>("IsRepaymentReceive", value); }
+        }
+
         /// <summary>
         /// 报销金额
         /// </summary>
@@ -754,6 +765,15 @@ namespace SmartOffice.Models
         /// </summary>
         public IReimbursementRequestAccountsPayableLines ReimbursementRequestAccountsPayableLines { get { return _ReimbursementRequestAccountsPayableLines; } }
 
+        /// <summary>
+        /// 普通报销冲预收款集合
+        /// </summary>
+        private IReimbursementRequestAdvanceReceiveLines _ReimbursementRequestAdvanceReceiveLines;
+        /// <summary>
+        /// 普通报销冲预收款集合
+        /// </summary>
+        public IReimbursementRequestAdvanceReceiveLines ReimbursementRequestAdvanceReceiveLines { get { return _ReimbursementRequestAdvanceReceiveLines; } }
+
 
         #endregion
         /// <summary>
@@ -782,6 +802,9 @@ namespace SmartOffice.Models
 
             _ReimbursementRequestAccountsPayableLines = new ReimbursementRequestAccountsPayableLines(this);
             base.SetPropertyValue<IReimbursementRequestAccountsPayableLines>("ReimbursementRequestAccountsPayableLines", _ReimbursementRequestAccountsPayableLines);
+
+            _ReimbursementRequestAdvanceReceiveLines = new ReimbursementRequestAdvanceReceiveLines(this);
+            base.SetPropertyValue<IReimbursementRequestAdvanceReceiveLines>("ReimbursementRequestAdvanceReceiveLines", _ReimbursementRequestAdvanceReceiveLines);
 
 
             this.ObjectType = "ReimbursementRequest";

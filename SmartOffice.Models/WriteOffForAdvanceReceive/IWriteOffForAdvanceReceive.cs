@@ -49,12 +49,12 @@ namespace SmartOffice.Models
         /// <summary>
         /// 预收款单号
         /// </summary>
-        System.String CollectionEntry { get; set; }
+        System.String AdvanceReceiveEntry { get; set; }
 
         /// <summary>
         /// 预收款申请单号
         /// </summary>
-        System.String CollectionDocNum { get; set; }
+        System.String AdvanceReceiveDocNum { get; set; }
 
         /// <summary>
         /// 冲销金额

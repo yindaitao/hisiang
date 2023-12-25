@@ -22,7 +22,7 @@ namespace SmartOffice.Models
             get { return "AdvanceReceive"; }
         }
         #region properties
-        
+
         /// <summary>
         /// 单据编号
         /// </summary>
@@ -186,16 +186,6 @@ namespace SmartOffice.Models
         {
             get { return this.GetPropertyValue<System.String>("Remarks"); }
             set { this.SetPropertyValue<System.String>("Remarks", value); }
-        }
-
-        /// <summary>
-        /// 其他提示
-        /// </summary>
-        [PropertyMapping(FieldName = "OtherTip", DbType = typeof(String))]
-        public System.String OtherTip
-        {
-            get { return this.GetPropertyValue<System.String>("OtherTip"); }
-            set { this.SetPropertyValue<System.String>("OtherTip", value); }
         }
 
         /// <summary>
@@ -403,36 +393,6 @@ namespace SmartOffice.Models
             set { this.SetPropertyValue<System.String>("InvOrganizationName", value); }
         }
         
-        /// <summary>
-        /// 基础单据类型
-        /// </summary>
-        [PropertyMapping(FieldName = "BaseType", DbType = typeof(String))]
-        public System.String BaseType
-        {
-            get { return this.GetPropertyValue<System.String>("BaseType"); }
-            set { this.SetPropertyValue<System.String>("BaseType", value); }
-        }
-        
-        /// <summary>
-        /// 基础单据
-        /// </summary>
-        [PropertyMapping(FieldName = "BaseEntry", DbType = typeof(String))]
-        public System.String BaseEntry
-        {
-            get { return this.GetPropertyValue<System.String>("BaseEntry"); }
-            set { this.SetPropertyValue<System.String>("BaseEntry", value); }
-        }
-
-        /// <summary>
-        /// 基础单据DocNum（数据库没有这个字段）
-        /// </summary>
-        [PropertyMapping(FieldName = "BaseDocNum", DbType = typeof(String), IsLink = true, LinkTable = "Payment", ShowField = "DocNum", LeftField = "BaseEntry", RightField = "DocEntry")]
-        public System.String BaseDocNum
-        {
-            get { return this.GetPropertyValue<System.String>("BaseDocNum"); }
-            set { this.SetPropertyValue<System.String>("BaseDocNum", value); }
-        }
-
         /// <summary>
         /// 支付方式
         /// </summary>

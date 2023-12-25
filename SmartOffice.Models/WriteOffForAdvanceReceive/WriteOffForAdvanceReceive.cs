@@ -107,21 +107,21 @@ namespace SmartOffice.Models
         /// <summary>
         /// 预收款单号
         /// </summary>
-        [PropertyMapping(FieldName = "CollectionEntry", DbType = typeof(String))]
-        public System.String CollectionEntry
+        [PropertyMapping(FieldName = "AdvanceReceiveEntry", DbType = typeof(String))]
+        public System.String AdvanceReceiveEntry
         {
-            get { return this.GetPropertyValue<System.String>("CollectionEntry"); }
-            set { this.SetPropertyValue<System.String>("CollectionEntry", value); }
+            get { return this.GetPropertyValue<System.String>("AdvanceReceiveEntry"); }
+            set { this.SetPropertyValue<System.String>("AdvanceReceiveEntry", value); }
         }
 
         /// <summary>
         /// 预收款申请单号
         /// </summary>
-        [PropertyMapping(FieldName = "CollectionDocNum", DbType = typeof(String))]
-        public System.String CollectionDocNum
+        [PropertyMapping(FieldName = "AdvanceReceiveDocNum", DbType = typeof(String))]
+        public System.String AdvanceReceiveDocNum
         {
-            get { return this.GetPropertyValue<System.String>("CollectionDocNum"); }
-            set { this.SetPropertyValue<System.String>("CollectionDocNum", value); }
+            get { return this.GetPropertyValue<System.String>("AdvanceReceiveDocNum"); }
+            set { this.SetPropertyValue<System.String>("AdvanceReceiveDocNum", value); }
         }
 
         /// <summary>

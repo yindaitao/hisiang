@@ -48,7 +48,8 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
             self.ReimbursementLineGridView6 = new MagicBox.GridView();
             //列表7【冲应付明细】
             self.ReimbursementLineGridView7 = new MagicBox.GridView();
-
+            //列表8【冲预收明细】
+            self.ReimbursementLineGridView8 = new MagicBox.GridView();
 
             //借款余额
             self.borrowBalance = ko.observable(0);
@@ -58,6 +59,8 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
             self.collectBalance = ko.observable(0);
             //应付款余额
             self.accountsPayableBalance = ko.observable(0);
+            //预收余额
+            self.advanceReceiveBalance = ko.observable(0);
 
             self.isWaitInvoiceUploadFlag = ko.observable(false);
 
@@ -87,7 +90,10 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                 writeOffCollectionTotal: ko.observable(0),
                 //冲应付明细---应付款
                 writeOffAccountsPayable: ko.observable(0),
-                writeOffAccountsPayableTotal: ko.observable(0)
+                writeOffAccountsPayableTotal: ko.observable(0),
+                //冲销明细--预收款
+                writeOffAdvanceReceive: ko.observable(0),
+                writeOffAdvanceReceiveTotal: ko.observable(0),
             }
 
             //分摊行合计
@@ -162,6 +168,14 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                             model: myModel.ReimbursementAccountsPayableLine,
                             models: self.Reimbursement.ReimbursementAccountsPayableLines,
                         });
+                        //gridView8 初始化【冲预收明细】
+                        self.ReimbursementLineGridView8.initializer({
+                            objectName: "ReimbursementLineGridView8",
+                            tableId: self.modelId + "-gridview8",
+                            isNavigator: false,
+                            model: myModel.ReimbursementAdvanceReceiveLine,
+                            models: self.Reimbursement.ReimbursementAdvanceReceiveLines,
+                        });
 
                     }
 
@@ -180,9 +194,10 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                         var State5 = self.ReimbursementLineGridView5.loading();
                         var State6 = self.ReimbursementLineGridView6.loading();
                         var State7 = self.ReimbursementLineGridView7.loading();
+                        var State8 = self.ReimbursementLineGridView8.loading();
 
                         if (flagData() === true && State === false && State2 === false && State3 === false
-                            && State4 === false && State5 === false && State6 === false && State7 === false) {
+                            && State4 === false && State5 === false && State6 === false && State7 === false && State8 === false) {
                             if (self.Reimbursement.Canceled() === "Yes"//单据已取消
                                 || self.Reimbursement.DocStatus() === "Close"//单据已关闭
                                 || self.Reimbursement.IsJE() === 'Yes' //已记账
@@ -232,6 +247,8 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
 
                             self.sum.writeOffAccountsPayable(0);
                             self.sum.writeOffAccountsPayableTotal(0);
+                            self.sum.writeOffAdvanceReceive(0);
+                            self.sum.writeOffAdvanceReceiveTotal(0);
 
                             //费用明细
                             for (var i in self.Reimbursement.ReimbursementLines()) {
@@ -297,6 +314,14 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                 if (line.UIStatus() !== "Delete") {
                                     self.sum.writeOffAccountsPayable((self.sum.writeOffAccountsPayable() + Common.Convert.ToDouble(line.TotalAmount())).Digits2());
                                     self.sum.writeOffAccountsPayableTotal((self.sum.writeOffAccountsPayableTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
+                                }
+                            }
+                            //冲预收款
+                            for (var j in self.Reimbursement.ReimbursementAdvanceReceiveLines()) {
+                                var item = self.Reimbursement.ReimbursementAdvanceReceiveLines()[j];
+                                if (item.UIStatus() !== "Delete") {
+                                    self.sum.writeOffAdvanceReceive((self.sum.writeOffAdvanceReceive() + Common.Convert.ToDouble(item.TotalAmount())).Digits2());
+                                    self.sum.writeOffAdvanceReceiveTotal((self.sum.writeOffAdvanceReceiveTotal() + Common.Convert.ToDouble(item.Amount())).Digits2());
                                 }
                             }
 
@@ -1206,6 +1231,26 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                 Models: self.CollectionList,
                                 baseObject: value,
                                 BaseForm: 'Collection',
+                            };
+                            Common.Utilities.show(args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                    //打开订单详情模块---预收款
+                    self.showReceive = function (value) {
+                        console.log(value);
+                        try {
+                            app.loading(true);
+                            var args = {
+                                app: app,
+                                Method: "Base",
+                                BusinessObjectName: "AdvanceReceive",
+                                BusinessObjectType: requirejs('AdvanceReceiveViewModel'),
+                                html: "Views/AdvanceReceive/AdvanceReceive.html",
+                                Models: self.AdvanceReceiveList,
+                                baseObject: value,
+                                BaseForm: 'AdvanceReceive',
                             };
                             Common.Utilities.show(args);
                         } catch (e) {

@@ -63,8 +63,8 @@ namespace SmartOffice.Controllers
         /// <returns></returns>
         ///[Zip]
         [HttpPost]
-        [Route("api/AdvanceReceive/GetCollectBalance")]
-        public WebApiResponse GetCollectBalance(PePreobj AdvanceReceive)
+        [Route("api/AdvanceReceive/GetReceiveBalance")]
+        public WebApiResponse GetReceiveBalance(PePreobj AdvanceReceive)
         {
             try
             {
@@ -87,7 +87,7 @@ namespace SmartOffice.Controllers
         ///[Zip]
         [HttpPost]
         [Route("api/AdvanceReceive/GetOpenReceiveList")]
-        public WebApiResponse GetOpenCollectList(WebApiRequest request)
+        public WebApiResponse GetOpenReceiveList(WebApiRequest request)
         {
             try
             {
