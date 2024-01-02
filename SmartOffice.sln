@@ -232,7 +232,10 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "FixedAssets", "FixedAssets", "{1A527E94-EA2C-472D-9DEF-A278F91AE21C}"
 	ProjectSection(SolutionItems) = preProject
 		DataStructures\FixedAssets\固定资产.xml = DataStructures\FixedAssets\固定资产.xml
+		DataStructures\FixedAssets\折扣运行.xml = DataStructures\FixedAssets\折扣运行.xml
 		DataStructures\FixedAssets\科目确定.xml = DataStructures\FixedAssets\科目确定.xml
+		DataStructures\FixedAssets\采购付款.xml = DataStructures\FixedAssets\采购付款.xml
+		DataStructures\FixedAssets\采购申请.xml = DataStructures\FixedAssets\采购申请.xml
 	EndProjectSection
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MagicBox.Bank", "MagicBox.Bank\MagicBox.Bank.csproj", "{D7B1E214-0ECB-4397-BD98-5FC67D957BA1}"
