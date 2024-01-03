@@ -29,16 +29,12 @@ define(['Enumerator', 'PurchaseOrderModel'],
             //单据是否可编辑
             self.OrderDisable = ko.observable(false);
 
-            //收款核销
+            //采购申请
             self.PurchaseOrder = new myModel.PurchaseOrder({});
 
 
-            //列表5【冲应付明细】
-            self.PurchaseOrderLineGridView5 = new MagicBox.GridView();
-
-
-            //应付款余额
-            self.accountsPayableBalance = ko.observable(0);
+            //列表【采购明细】
+            self.PurchaseOrderLineGridView = new MagicBox.GridView();
 
 
             //合计计算

@@ -668,6 +668,7 @@
     <Content Include="Views\Models\LeaveJobRequestModel.js" />
     <Content Include="Views\Models\PePrePaymentModel.js" />
     <Content Include="Views\Models\PePrePaymentRequestModel.js" />
+    <Content Include="Views\Models\PurchaseOrderModel.js" />
     <Content Include="Views\Models\ReceiptInvoiceModel.js" />
     <Content Include="Views\Models\ReceiptInvoiceRequestModel.js" />
     <Content Include="Views\Models\RemainSalaryHolidayLogModel.js" />
