@@ -1,0 +1,25 @@
+﻿
+.PurchaseOrderList {
+    width: 850px;
+}
+
+.PurchaseOrderList-gridview {
+    height: 500px;
+}
+
+.PurchaseOrder-frame {
+    width: 650px;
+}
+
+.PurchaseOrderLines-gridview {
+    height: 150px;
+}
+
+.PurchaseOrderStatements-gridview {
+    height: 150px;
+}
+
+.PurchaseOrderImage {
+    height: 92px !important;
+    width: 92px !important;
+}

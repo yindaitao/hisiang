@@ -706,6 +706,11 @@
     <Content Include="Views\BankAccount\BankAccount.css" />
     <Content Include="Views\BankAccount\BankAccount.html" />
     <Content Include="Views\BankAccount\BankAccount.js" />
+    <Content Include="Views\PurchaseOrder\PurchaseOrder.css" />
+    <Content Include="Views\PurchaseOrder\PurchaseOrder.html" />
+    <Content Include="Views\PurchaseOrder\PurchaseOrderList.html" />
+    <Content Include="Views\PurchaseOrder\PurchaseOrderListViewModel.js" />
+    <Content Include="Views\PurchaseOrder\PurchaseOrderViewModel.js" />
     <Content Include="Views\ReceiptInvoiceRequest\ReceiptInvoiceRequest.css" />
     <Content Include="Views\ReceiptInvoiceRequest\ReceiptInvoiceRequest.html" />
     <Content Include="Views\ReceiptInvoiceRequest\ReceiptInvoiceRequestList.html" />
