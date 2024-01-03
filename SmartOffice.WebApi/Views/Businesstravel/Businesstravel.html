@@ -742,8 +742,8 @@
                                                                     <span class="caret"></span>
                                                                 </button>
                                                                 <ul class="dropdown-menu dropdown-menu-right">
-                                                                    <li><!--<a href="#" data-bind="click:EditCount3">改数量</a>--></li>
-                                                                    <li><!--<a href="#" data-bind="click:EditAmount3">改金额</a>--></li>
+                                                                    <li><a href="#" data-bind="click:EditCount3">改数量</a></li>
+                                                                    <li><a href="#" data-bind="click:EditAmount3">改金额</a></li>
                                                                     <li><a href="#" data-bind="click:EditDate3">改日期</a></li>
                                                                 </ul>
                                                             </div>
@@ -787,7 +787,9 @@
                                                                                    ">
                                                                 </my-inputselectbox>
                                                             </td>
-                                                            <td width="150" data-bind="text:Amount"></td>
+                                                            <td width="120">
+                                                                <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'">
+                                                            </td>
                                                             <td width="120">
                                                                 <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox3-'+($index()+1)
                                                                                  ,bindField:DocDate

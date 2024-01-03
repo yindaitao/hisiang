@@ -682,6 +682,12 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                 self.BusinessTravelRequest.ApprovalCount(Common.Convert.ToInt(self.BusinessTravelRequest.ApprovalCount()) + 1);
                                 self.saveEvent();
                             }
+                        } else {
+                            console.log("单号不为空提交提交提交");
+                            self.BusinessTravelRequest.Approve("Yes");
+                            self.BusinessTravelRequest.ApproveStatus("Pending");
+                            self.BusinessTravelRequest.ApprovalCount(Common.Convert.ToInt(self.BusinessTravelRequest.ApprovalCount()) + 1);
+                            self.saveEvent();
                         }
                     } catch (e) {
                         app.message(e);
