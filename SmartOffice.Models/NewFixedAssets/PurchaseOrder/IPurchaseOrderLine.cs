@@ -1,0 +1,54 @@
+using System;
+using MagicBox;
+using MagicBox.Core;
+
+namespace SmartOffice.Models.Models
+{
+    /// <summary>
+    /// 采购申请行明细
+    /// </summary>
+    public interface IPurchaseOrderLine : IBusinessObjectBase , IDocumentLine
+    {
+        #region properties
+        
+        /// <summary>
+        /// 资产编码
+        /// </summary>
+        System.String  ItemCode { get; set; }
+        
+        /// <summary>
+        /// 资产名称
+        /// </summary>
+        System.String  ItemName { get; set; }
+        
+        /// <summary>
+        /// 数量
+        /// </summary>
+        System.Int32?  Qty { get; set; }
+        
+        /// <summary>
+        /// 税率
+        /// </summary>
+        System.Decimal?  VatRate { get; set; }
+        
+        /// <summary>
+        /// 税额
+        /// </summary>
+        System.Decimal?  AmountVat { get; set; }
+        
+        /// <summary>
+        /// 含税金额
+        /// </summary>
+        System.Decimal?  Amount { get; set; }
+        
+        /// <summary>
+        /// 不含税金额
+        /// </summary>
+        System.Decimal?  AmountBeforeVat { get; set; }
+        
+        #endregion
+        #region Collection
+		
+        #endregion
+    }
+}

@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.5.33502.453
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.32407.337
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.BusinessLogic", "SmartOffice.BusinessLogic\SmartOffice.BusinessLogic.csproj", "{C9C39B16-E192-4894-9392-3EBDCEA99E03}"
 EndProject
@@ -166,10 +166,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Views", "Views", "{442715BF
 		DataStructures\Views\JournalEntryView.xml = DataStructures\Views\JournalEntryView.xml
 		DataStructures\Views\SalaryComputeView.xml = DataStructures\Views\SalaryComputeView.xml
 		DataStructures\Views\sql.sql = DataStructures\Views\sql.sql
-		DataStructures\Views\View_CheckUserInfoForDividing.xml = DataStructures\Views\View_CheckUserInfoForDividing.xml
-		DataStructures\Views\View_RepaymentBorrowDetailLine.xml = DataStructures\Views\View_RepaymentBorrowDetailLine.xml
 		DataStructures\Views\V_FI_FinModel.xml = DataStructures\Views\V_FI_FinModel.xml
 		DataStructures\Finance\V_FI_JournalEntry.xml = DataStructures\Finance\V_FI_JournalEntry.xml
+		DataStructures\Views\View_CheckUserInfoForDividing.xml = DataStructures\Views\View_CheckUserInfoForDividing.xml
+		DataStructures\Views\View_RepaymentBorrowDetailLine.xml = DataStructures\Views\View_RepaymentBorrowDetailLine.xml
 		DataStructures\Views\WriteOffForBorrow.sql = DataStructures\Views\WriteOffForBorrow.sql
 		DataStructures\Views\WriteOffForBorrow.xml = DataStructures\Views\WriteOffForBorrow.xml
 	EndProjectSection
@@ -232,7 +232,7 @@ EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "FixedAssets", "FixedAssets", "{1A527E94-EA2C-472D-9DEF-A278F91AE21C}"
 	ProjectSection(SolutionItems) = preProject
 		DataStructures\FixedAssets\固定资产.xml = DataStructures\FixedAssets\固定资产.xml
-		DataStructures\FixedAssets\折扣运行.xml = DataStructures\FixedAssets\折扣运行.xml
+		DataStructures\FixedAssets\折旧运行.xml = DataStructures\FixedAssets\折旧运行.xml
 		DataStructures\FixedAssets\科目确定.xml = DataStructures\FixedAssets\科目确定.xml
 		DataStructures\FixedAssets\采购付款.xml = DataStructures\FixedAssets\采购付款.xml
 		DataStructures\FixedAssets\采购申请.xml = DataStructures\FixedAssets\采购申请.xml
