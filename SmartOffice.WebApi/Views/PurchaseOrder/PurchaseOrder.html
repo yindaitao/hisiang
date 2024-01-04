@@ -92,21 +92,6 @@
 
                                     <div class="row">
                                         <div class="col-sm-4">
-                                            <label class="control-label">费用类型</label>
-                                        </div>
-                                        <div class="col-sm-7">
-                                            <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(PurchaseOrder.CostTypeCode())}">
-                                                <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                           ,bindField:PurchaseOrder.CostTypeName
-                                           ,bindTitle:'费用类型'
-                                           ,selectEvent:selectCostTypeNameEvent.bind(PurchaseOrder,PurchaseOrder,null)
-                                           ,changedEvent:changeCostTypeNameEvent.bind(PurchaseOrder,PurchaseOrder)">
-                                                </my-inputselectbox>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-sm-4">
                                             <label class="control-label">需支付金额</label>
                                         </div>
                                         <div class="col-sm-7">
@@ -246,69 +231,39 @@
                                                                 <th width="60">税率</th>
                                                                 <th width="80">不含税金额</th>
                                                                 <th width="60">税额</th>
-                                                                <th width="90">发票代码</th>
-                                                                <th width="90">发票号码</th>
+                                                                <th width="40">数量</th>
                                                                 <th width="100">备注</th>
-                                                                <th width="40">张数</th>
-                                                                <td width="40">币种</td>
                                                             </tr>
                                                         </thead>
                                                         <tbody data-bind="foreach:PurchaseOrder.PurchaseOrderLines">
                                                             <tr>
                                                                 <th width="30" data-bind="text:$index()+1"></th>
-
                                                                 <td width="100">
-                                                                    <div data-bind="visible:($index()+1)===1">
-                                                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-ReimbursementTypeName-'+($index()+1)
-                                                                                   ,bindField:ReimbursementTypeName
-                                                                                   ,bindTitle:'费用名称'
-                                                                                   ,selectEvent:$parent.selectedReimbursementTypeNameEvent.bind($data,$data,null)
-                                                                                   ,changedEvent:$parent.changeReimbursementTypeNameEvent.bind($data,$data)
-                                                                                   ,enable: $parent.OrderDisable()===false">
-                                                                        </my-inputselectbox>
-                                                                    </div>
-                                                                    <div data-bind="visible:($index()+1)>1">
-                                                                        <input type="text" class="input-xs" data-bind="value:ReimbursementTypeName" disabled />
-                                                                    </div>
+                                                                    <input type="text" class="input-xs" data-bind="value:ItemCode,valueUpdate:'afterkeydown'">
+                                                                </td>
+                                                                <td width="100">
+                                                                    <input type="text" class="input-xs" data-bind="value:ItemName,valueUpdate:'afterkeydown'">
                                                                 </td>
                                                                 <td width="70">
-                                                                    <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
-                                                                </td>
-                                                                <td width="80">
-                                                                    <input type="text" class="input-xs" data-bind="value:AmountBeforeVat,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.ReimbursementRequest.IsWaitInvoice() !== 'Yes') || ($parent.ReimbursementRequest.IsWaitInvoice() === 'Yes')" />
+                                                                    <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'">
                                                                 </td>
                                                                 <td width="60">
-                                                                    <input type="text" class="input-xs" data-bind="value:AmountVat,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.ReimbursementRequest.IsWaitInvoice() !== 'Yes') || ($parent.ReimbursementRequest.IsWaitInvoice() === 'Yes')" />
+                                                                    <input type="text" class="input-xs" data-bind="value:VatRate,valueUpdate:'afterkeydown',enable:$parent.OrderDisable()===false" />
                                                                 </td>
-                                                                <td width="90">
-                                                                    <input type="text" class="input-xs" data-bind="value:InvoiceCode,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.ReimbursementRequest.IsWaitInvoice() !== 'Yes') || ($parent.ReimbursementRequest.IsWaitInvoice() === 'Yes')" />
+                                                                <td width="80">
+                                                                    <input type="text" class="input-xs" data-bind="value:AmountBeforeVat,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false" />
                                                                 </td>
-                                                                <td width="90">
-                                                                    <input type="text" class="input-xs" data-bind="value:InvoiceNo,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.ReimbursementRequest.IsWaitInvoice() !== 'Yes') || ($parent.ReimbursementRequest.IsWaitInvoice() === 'Yes')" />
+                                                                <td width="60">
+                                                                    <input type="text" class="input-xs" data-bind="value:AmountVat,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false" />
+                                                                </td>
+                                                                <td width="40">
+                                                                    <input type="text" class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'">
                                                                 </td>
                                                                 <td width="100">
-                                                                    <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.ReimbursementRequest.IsWaitInvoice() !== 'Yes') || ($parent.ReimbursementRequest.IsWaitInvoice() === 'Yes')" />
-                                                                </td>
-                                                                <td width="40">
-                                                                    <input type="text" class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'" onKeyPress="if (event.keyCode!=46 && event.keyCode!=45 &&event.keyCode<48 || event.keyCode>57) event.returnValue=false">
-                                                                </td>
-                                                                <td width="40">
-                                                                    <input type="text" class="input-xs" data-bind="value:Currency,valueUpdate:'afterkeydown'" />
+                                                                    <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'">
                                                                 </td>
                                                             </tr>
                                                         </tbody>
-                                                        <tfoot>
-                                                            <tr>
-                                                                <td colspan="2"></td>
-                                                                <td data-bind="text:sum.costAmountTotal"></td>
-                                                                <td colspan="3"></td>
-                                                                <td data-bind="text:sum.AmountBeforeVatTotal"></td>
-                                                                <td data-bind="text:sum.AmountVatTotal"></td>
-                                                                <td colspan="3"></td>
-                                                                <td data-bind="text:sum.costQtyTotal"></td>
-                                                                <td colspan="1"></td>
-                                                            </tr>
-                                                        </tfoot>
                                                     </table>
                                                 </div>
                                             </div>

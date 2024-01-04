@@ -48,14 +48,9 @@ define(['Enumerator', 'PurchaseOrderModel'],
                 AmountVatTotal: ko.observable(0),
                 //费用明细单据张数
                 costQtyTotal: ko.observable(0),
-
-                //冲应付明细---应付款
-                writeOffAccountsPayable: ko.observable(0),
-                writeOffAccountsPayableTotal: ko.observable(0)
             };
 
             var flagData = ko.observable(false);
-            var accountsPayableBalanceflagData = ko.observable(false);
 
             //ViewModel初始化
             self.initialize = function () {
@@ -63,13 +58,13 @@ define(['Enumerator', 'PurchaseOrderModel'],
                     /*-------------------------------------------------------------*/
 
 
-                    //gridView5 初始化【冲应付明细】
-                    self.PurchaseOrderLineGridView5.initializer({
-                        objectName: "PurchaseOrderLineGridView5",
-                        tableId: self.modelId + "-gridview5",
+                    //gridView 初始化【采购明细】
+                    self.PurchaseOrderLineGridView.initializer({
+                        objectName: "PurchaseOrderLineGridView",
+                        tableId: self.modelId + "-gridview",
                         isNavigator: false,
-                        model: myModel.PurchaseOrderAccountsPayableLine,
-                        models: self.PurchaseOrder.PurchaseOrderAccountsPayableLines,
+                        model: myModel.PurchaseOrderLine,
+                        models: self.PurchaseOrder.PurchaseOrderLines,
                     });
 
                     //初始化数据
@@ -78,9 +73,6 @@ define(['Enumerator', 'PurchaseOrderModel'],
                             case "New"://创建新订单
                                 {
                                     CreateNewObject(myModel.PurchaseOrder, "", self.PurchaseOrder);
-                                    OpenAccountsPayable(self.PurchaseOrder.CreatorId());
-                                    accountsPayableBalanceflagData(true);
-
                                     flagData(true);
                                 }
                                 break;
@@ -97,12 +89,11 @@ define(['Enumerator', 'PurchaseOrderModel'],
 
                     //gridView 加载数据状态
                     ko.computed(function () {
-                        var State5 = self.PurchaseOrderLineGridView5.loading();
+                        var State = self.PurchaseOrderLineGridView.loading();
 
-                        if (flagData() === true && State5 === false) {
+                        if (flagData() === true && State === false) {
                             if ((self.PurchaseOrder.Canceled() === "Yes"//单据已取消
                                 || self.PurchaseOrder.DocStatus() === "Close"//单据已关闭
-                                //|| self.PurchaseOrder.FinalState() === 'Finish'//单据审批完成
                                 || (self.PurchaseOrder.DocStatus() === "Open"
                                     && self.PurchaseOrder.Approve() === "Yes"
                                     && self.PurchaseOrder.ApproveStatus() !== 'Rejected')
@@ -135,17 +126,17 @@ define(['Enumerator', 'PurchaseOrderModel'],
                     {
                         //总计金额
                         ko.computed(function () {
-                            self.sum.writeOffAccountsPayable(0);
-                            self.sum.writeOffAccountsPayableTotal(0);
+                            //self.sum.writeOffAccountsPayable(0);
+                            //self.sum.writeOffAccountsPayableTotal(0);
 
-                            //冲应付明细
-                            for (var i in self.PurchaseOrder.PurchaseOrderAccountsPayableLines()) {
-                                var line = self.PurchaseOrder.PurchaseOrderAccountsPayableLines()[i];
-                                if (line.UIStatus() !== "Delete") {
-                                    self.sum.writeOffAccountsPayable((self.sum.writeOffAccountsPayable() + Common.Convert.ToDouble(line.TotalAmount())).Digits2());
-                                    self.sum.writeOffAccountsPayableTotal((self.sum.writeOffAccountsPayableTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
-                                }
-                            }
+                            ////冲应付明细
+                            //for (var i in self.PurchaseOrder.PurchaseOrderLines()) {
+                            //    var line = self.PurchaseOrder.PurchaseOrderLines()[i];
+                            //    if (line.UIStatus() !== "Delete") {
+                            //        self.sum.writeOffAccountsPayable((self.sum.writeOffAccountsPayable() + Common.Convert.ToDouble(line.TotalAmount())).Digits2());
+                            //        self.sum.writeOffAccountsPayableTotal((self.sum.writeOffAccountsPayableTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
+                            //    }
+                            //}
 
                             //记录状态
                             var uiStatus = self.PurchaseOrder.UIStatus();
@@ -166,19 +157,6 @@ define(['Enumerator', 'PurchaseOrderModel'],
                 }
             };
 
-
-            var OpenAccountsPayable = function (val) {
-                var Creator = val.toString();
-                //获取余额
-                Common.Utilities.ajax("api/AccountsPayable/GetAccountsPayableBalance", Creator, function (response) {
-                    self.accountsPayableBalance(response.data);
-                    accountsPayableBalanceflagData(true);
-                }, function (error) {
-                    app.message(error);
-                });
-            }
-
-
             var dataloading = function (value) {
                 var docEntry = value ? value : options.baseObject.DocEntry();
                 var criteria = {
@@ -191,7 +169,6 @@ define(['Enumerator', 'PurchaseOrderModel'],
                 };
                 Common.Utilities.ajax("api/PurchaseOrder/GetRecords", JSON.stringify(criteria), function (response) {
                     if (response.RecordCount >= 1) {
-                        OpenAccountsPayable(response.data[0].CreatorId);
                         Common.Utilities.InitNewObject(myModel.PurchaseOrder, response.data[0], self.PurchaseOrder);
                     }
                     flagData(true);
@@ -261,21 +238,19 @@ define(['Enumerator', 'PurchaseOrderModel'],
                         app.loading(true);
                         //保存前验证
                         {
-                            
-                            //与用友同步的
-                            //if (Common.Utilities.isEmpty(self.PurchaseOrder.PaymentCode())) {
-                            //    app.message("请选择支付方式");
-                            //    return false;
-                            //}
-                            if (Common.Utilities.isEmpty(self.PurchaseOrder.CostTypeCode())) {
-                                app.message("请选择费用类型");
+                            if (Common.Utilities.isEmpty(self.PurchaseOrder.ItemCode())) {
+                                app.message("请填写资产编码");
                                 return false;
                             }
-                            if (Common.Utilities.isEmpty(self.PurchaseOrder.Amount())) {
-                                app.message("请填写金额");
+                            if (Common.Utilities.isEmpty(self.PurchaseOrder.ItemName())) {
+                                app.message("请填写资产名称");
                                 return false;
                             }
 
+                            if (Common.Utilities.isEmpty(self.PurchaseOrder.Amount())) {
+                                app.message("请填写含税金额");
+                                return false;
+                            }
                             if (Common.Utilities.isEmpty(self.PurchaseOrder.InvCompanyId())) {
                                 app.message("请选择记账公司");
                                 return false;
@@ -293,11 +268,9 @@ define(['Enumerator', 'PurchaseOrderModel'],
                                 return false;
                             }
 
-                            if (self.PurchaseOrder.IsRepaymentAccountsPayable() === "Yes") {
-                                if (self.PurchaseOrder.PurchaseOrderAccountsPayableLines().length <= 0) {
-                                    app.message("请添加冲应付款明细");
-                                    return false;
-                                }
+                            if (self.PurchaseOrder.PurchaseOrderLines().length <= 0) {
+                                app.message("请添加采购明细");
+                                return false;
                             }
                         }
                         self.DoSave();
@@ -310,11 +283,9 @@ define(['Enumerator', 'PurchaseOrderModel'],
                 //执行保存
                 self.DoSave = function () {
 
-
-                    DeleteDataList5.forEach(function (line) {
-                        self.PurchaseOrder.PurchaseOrderAccountsPayableLines().push(line);
+                    DeleteDataList.forEach(function (line) {
+                        self.PurchaseOrder.PurchaseOrderLines().push(line);
                     });
-
 
                     var saveUrl = "";
                     if (self.baseFrom() === "approveNote") {
@@ -416,81 +387,22 @@ define(['Enumerator', 'PurchaseOrderModel'],
                     }
                 };
 
-                //gridview(费用明细)添加行删除行处理
+                //gridview(采购明细)添加行删除行处理
                 {
                     //被删除行的集合
-                    var DeleteDataList2 = [];
+                    var DeleteDataList = [];
 
                     //添加行
                     self.newLineEvent = function () {
                         try {
-                            
-                            if (Common.Utilities.GetNextLineNum(self.PurchaseOrder.PurchaseOrderDetailLines().concat(DeleteDataList2)) <= 1) {
-                                self.PurchaseOrderLineGridView2.addRow({
-                                    DocEntry: self.PurchaseOrder.DocEntry(),
-                                    LineNum: Common.Utilities.GetNextLineNum(self.PurchaseOrder.PurchaseOrderDetailLines().concat(DeleteDataList2)),
-                                    VisibleOrder: Common.Utilities.GetNextLineNum(self.PurchaseOrder.PurchaseOrderDetailLines().concat(DeleteDataList2)),
-                                    Currency: "CNY",
-                                    Count: 1,
-                                    UIStatus: "New",
-                                    ObjectType: "PurchaseOrder"
-                                });
-                            } else if (Common.Utilities.GetNextLineNum(self.PurchaseOrder.PurchaseOrderDetailLines().concat(DeleteDataList2)) > 1) {
-                                self.PurchaseOrderLineGridView2.addRow({
-                                    DocEntry: self.PurchaseOrder.DocEntry(),
-                                    LineNum: Common.Utilities.GetNextLineNum(self.PurchaseOrder.PurchaseOrderDetailLines().concat(DeleteDataList2)),
-                                    VisibleOrder: Common.Utilities.GetNextLineNum(self.PurchaseOrder.PurchaseOrderDetailLines().concat(DeleteDataList2)),
-                                    ReimbursementTypeCode: self.PurchaseOrder.PurchaseOrderDetailLines()[0].ReimbursementTypeCode(),
-                                    ReimbursementTypeName: self.PurchaseOrder.PurchaseOrderDetailLines()[0].ReimbursementTypeName(),
-                                    Currency: "CNY",
-                                    Count: 1,
-                                    UIStatus: "New",
-                                    ObjectType: "PurchaseOrder"
-                                });
-                            }
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    };
-
-                    //删除行
-                    self.deleteLineEvent = function () {
-                        try {
-                            var line = self.PurchaseOrderLineGridView2.selectedRow;
-                            if (Common.Utilities.isEmpty(line)) {
-                                app.message("未选中任何行");
-                                return;
-                            }
-                            //新添加的行可以直接删除，不需要传到后台
-                            if (line.UIStatus() !== "New") {
-                                line.UIStatus("Delete");
-                                DeleteDataList2.push(line);
-                                self.PurchaseOrder.UIStatus("Modify");
-                            }
-                            self.isSave(true);
-                            self.PurchaseOrderLineGridView2.deleteRow();
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    }
-                }
-
-                //gridview(分摊明细)添加行删除行处理
-                {
-                    //被删除行的集合
-                    var DeleteDataList3 = [];
-
-                    //添加行
-                    self.newLineEvent3 = function () {
-                        try {
                             self.PurchaseOrderLineGridView.addRow({
                                 DocEntry: self.PurchaseOrder.DocEntry(),
-                                LineNum: Common.Utilities.GetNextLineNum(self.PurchaseOrder.PurchaseOrderDividingLines().concat(DeleteDataList3)),
-                                VisibleOrder: Common.Utilities.GetNextLineNum(self.PurchaseOrder.PurchaseOrderDividingLines().concat(DeleteDataList3)),
-                                InvCompanyCode: app.user.company(),
-                                InvCompanyName: app.user.companyname(),
-                                DocDate: (new Date()).format("yyyy-MM-dd"),
-                                UIStatus: "New"
+                                LineNum: Common.Utilities.GetNextLineNum(self.PurchaseOrder.PurchaseOrderLines().concat(DeleteDataList)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.PurchaseOrder.PurchaseOrderLines().concat(DeleteDataList)),
+                                Currency: "CNY",
+                                Count: 1,
+                                UIStatus: "New",
+                                ObjectType: "PurchaseOrder"
                             });
                         } catch (e) {
                             app.message(e);
@@ -498,7 +410,7 @@ define(['Enumerator', 'PurchaseOrderModel'],
                     };
 
                     //删除行
-                    self.deleteLineEvent3 = function () {
+                    self.deleteLineEvent = function () {
                         try {
                             var line = self.PurchaseOrderLineGridView.selectedRow;
                             if (Common.Utilities.isEmpty(line)) {
@@ -508,197 +420,11 @@ define(['Enumerator', 'PurchaseOrderModel'],
                             //新添加的行可以直接删除，不需要传到后台
                             if (line.UIStatus() !== "New") {
                                 line.UIStatus("Delete");
-                                DeleteDataList3.push(line);
+                                DeleteDataList.push(line);
                                 self.PurchaseOrder.UIStatus("Modify");
                             }
                             self.isSave(true);
                             self.PurchaseOrderLineGridView.deleteRow();
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    };
-
-                    //下拉款值改变时，将分摊明细表清空
-                    self.selectChange = function (value) {
-                        try {
-                            if (value !== "Share") {
-                                self.PurchaseOrder.ShareType("");
-                                DeleteDataList3 = [];
-                                self.PurchaseOrder.PurchaseOrderDividingLines().forEach(function (PurchaseOrderDividing) {
-                                    //var PurchaseOrderDividing = self.PurchaseOrder.PurchaseOrderDividingLines()[a];
-                                    if (PurchaseOrderDividing.UIStatus() !== "New") {
-                                        PurchaseOrderDividing.UIStatus("Delete");
-                                        DeleteDataList3.push(PurchaseOrderDividing);
-                                        self.PurchaseOrder.UIStatus("Modify");
-                                    } else {
-                                        console.log("PurchaseOrderDividing.UIStatus() === 'New'");
-                                    }
-
-                                });
-                                self.PurchaseOrder.PurchaseOrderDividingLines([]);
-                            } else {
-                                console.log("不需要清空分摊明细");
-                            }
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    }
-
-                    //分摊类型为全员分摊
-                    self.changeShareType = function () {
-                        if (self.PurchaseOrder.ShareType() === "All") {
-                            self.PurchaseOrder.InvOrganizationCode("seajet");
-                            self.PurchaseOrder.InvOrganizationName("总公司");
-                        }
-                    }
-
-                    //全选
-                    {
-                        self.AllSelectedCheckbox = ko.observable("No");
-                        self.selectedList = ko.observableArray();
-                        self.enableDelete = ko.observable(false);
-                        ko.computed(function () {
-                            if (self.selectedList().length > 0) {
-                                self.enableDelete(true);
-                            } else {
-                                self.enableDelete(false);
-                            }
-                        });
-                        //全选操作
-                        self.allSelectedEvent = function (obj, element, context) {
-                            try {
-                                if (self.AllSelectedCheckbox() === "Yes") {
-                                    for (var i in self.PurchaseOrder.PurchaseOrderDividingLines()) {
-                                        var line = self.PurchaseOrder.PurchaseOrderDividingLines()[i];
-                                        if (line.Choosed() !== "Yes") {
-                                            line.Choosed("Yes");
-                                            self.selectedList.push(line);
-                                        }
-                                    }
-                                } else {
-                                    for (var i in self.selectedList()) {
-                                        var line = self.selectedList()[i];
-                                        line.Choosed("No");
-                                    }
-                                    self.selectedList([]);
-                                }
-                            } catch (e) {
-                                app.message(e);
-                            }
-                        }
-
-                        //行选择操作
-                        self.selectedEvent = function (line, element, context) {
-                            try {
-                                if (line.Choosed() === "Yes") {
-                                    self.selectedList.push(line);
-                                } else {
-                                    for (var i in self.selectedList()) {
-                                        var arg = self.selectedList()[i];
-                                        if (arg === line) {
-                                            self.selectedList.remove(arg);
-                                        }
-                                    };
-                                }
-                            } catch (e) {
-                                app.message(e);
-                            }
-                        }
-
-                    }
-                }
-
-
-                //gridview(冲应付明细)添加行删除行处理
-                {
-                    //被删除行的集合
-                    var DeleteDataList5 = [];
-
-                    //添加行
-                    self.newLineEvent5 = function () {
-                        try {
-
-                            var conds = [];
-                            var args = {
-                                url: "api/AccountsPayable/GetOpenAccountsPayableList",
-                                isSingle: false,
-                                title: "未清的应付款单",
-                                searchField: "名称",
-                                primaryKey: "DocEntry",
-                                init: {
-                                    fields: [
-                                        { name: "DocEntry", description: "应付单号", width: 100 },
-                                        { name: "Amount", description: "应付款金额", width: 100 },
-                                        { name: "OpenAmount", description: "未还金额", width: 100 },
-                                    ]
-                                },
-                                model: function (entity) {
-                                    var myself = this;
-                                    myself.Choosed = ko.observable(false);
-                                    myself.ObjectType = ko.observable(entity.ObjectType);
-                                    myself.DocEntry = ko.observable(entity.DocEntry);
-                                    myself.Amount = ko.observable(entity.Amount);
-                                    myself.OpenAmount = ko.observable(entity.OpenAmount);
-                                },
-                                searchCriteria: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conds
-                                },
-                                selectedCallBack: function (selectedDatas) {
-                                    selectedDatas.forEach(function (selectedData) {
-
-                                        self.PurchaseOrderLineGridView5.addRow({
-                                            DocEntry: self.PurchaseOrder.DocEntry(),
-                                            LineNum: Common.Utilities.GetNextLineNum(self.PurchaseOrder.PurchaseOrderAccountsPayableLines().concat(DeleteDataList5)),
-                                            VisibleOrder: Common.Utilities.GetNextLineNum(self.PurchaseOrder.PurchaseOrderAccountsPayableLines().concat(DeleteDataList5)),
-                                            BaseType: selectedData.ObjectType,
-                                            BaseEntry: selectedData.DocEntry,
-                                            TotalAmount: selectedData.Amount,
-                                            OpenAmount: selectedData.OpenAmount,
-                                            UIStatus: "New"
-                                        }, false, {
-                                            AmountChanged: function (line, newValue, arg2, arg3, arg4) {
-                                                if (line.OpenAmount() < newValue) {
-                                                    app.message("本次冲销款金额不能大于未清的金额");
-                                                    line.Amount(line.AmountOldValue);
-                                                    return false;
-                                                }
-                                                console.log(newValue);
-                                                return true;
-                                            }
-                                        });
-                                    });
-                                },
-                                noSelectedValueCallBack: function () {
-                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                    //    line.InvCompanyId(null);
-                                    //    line.InvCompanyName(null);
-                                    //}
-                                }
-                            };
-                            Common.ChooseFormList.show(app, args);
-
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    };
-
-                    //删除行
-                    self.deleteLineEvent5 = function () {
-                        try {
-                            var line = self.PurchaseOrderLineGridView5.selectedRow;
-                            if (Common.Utilities.isEmpty(line)) {
-                                app.message("未选中任何行");
-                                return;
-                            }
-                            //新添加的行可以直接删除，不需要传到后台
-                            if (line.UIStatus() !== "New") {
-                                line.UIStatus("Delete");
-                                DeleteDataList5.push(line);
-                                self.PurchaseOrder.UIStatus("Modify");
-                            }
-                            self.isSave(true);
-                            self.PurchaseOrderLineGridView5.deleteRow();
                         } catch (e) {
                             app.message(e);
                         }
@@ -847,281 +573,6 @@ define(['Enumerator', 'PurchaseOrderModel'],
                     }
                 };
 
-                //分摊报销功能按钮
-                {
-                    self.EditText = ko.observable(0);
-                    self.EditCount3 = function () {
-                        if (Common.Validate.isDouble(self.EditText())) {
-                            app.message("输入内容的格式不正确"); return false;
-                        }
-                        ko.utils.arrayForEach(self.PurchaseOrder.PurchaseOrderDividingLines(), function (item, index) {
-                            item.Count(self.EditText());
-                        });
-                    };
-                    self.EditAmount3 = function () {
-                        if (Common.Validate.isDouble(self.EditText())) {
-                            app.message("输入内容的格式不正确"); return false;
-                        }
-                        ko.utils.arrayForEach(self.PurchaseOrder.PurchaseOrderDividingLines(), function (item, index) {
-                            item.Amount(self.EditText());
-                        });
-                    };
-                    self.EditDate3 = function () {
-                        if (Common.Validate.IsDate(self.EditText())) {
-                            app.message("输入内容的格式不正确"); return false;
-                        }
-                        ko.utils.arrayForEach(self.PurchaseOrder.PurchaseOrderDividingLines(), function (item, index) {
-                            item.DocDate(self.EditText());
-                        });
-                    };
-                    //分摊明细选择组织机构
-                    {
-                        var eachOrganization = function (obj, array) {
-                            if (array === undefined) {
-                                array = [];
-                                array.push({ FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
-                                array.push({ FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" });
-                            }
-                            ko.utils.arrayForEach(obj, function (item, index) {
-
-                                array.push({ FieldName: "OrganizationCode", Operation: "EQUAL", ConditionValue: item.code, Relationship: "OR" });
-
-                                if (item.children.length > 0) {
-                                    eachOrganization(item.children, array);
-                                }
-
-                            });
-                            return array;
-                        }
-
-                        //分摊明细选择组织机构
-                        self.selectOrganizationEvent = function () {
-                            try {
-
-                                app.loading(true);
-                                var treeId = "#" + self.modelId + "-Organizationtree";
-                                MagicBox.Tree.initializer(treeId);
-                                var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
-                                //使用正则全部匹配
-                                var reg = new RegExp("HtmlStringTemplate", "g");
-                                var newString = self.modelId;
-                                htmlContent = htmlContent.replace(reg, newString);
-
-                                var criteria = {
-                                    type: "Search",
-                                    Parameter: {
-                                        LoadChildren: "NoLoad",
-                                        Conditions: [
-                                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                        ],
-                                    },
-                                };
-
-                                Common.Utilities.ajax("api/Organization/GetOrganizationTree", JSON.stringify(criteria), function (result) {
-                                    var organizationUser = ko.mapping.fromJS(result);
-
-                                    var args = {
-                                        init: {
-                                            title: "组织机构",
-                                            data: {
-                                                organizationUser: organizationUser,
-                                            },
-                                            htmlContent: htmlContent
-                                        },
-                                        bindEventHandle: {
-                                            confirm: function () {
-                                                var thisSelf = this;
-                                                var element = $(treeId + ".tree .selectedItem");
-                                                var line = ko.dataFor(element[0]);
-
-                                                app.loading(true);
-
-                                                //获取当前部门下的部门
-                                                {
-                                                    Common.Utilities.ajax("api/Organization/GetOrganizationTreeByParentId", JSON.stringify(line.code()),
-                                                        function (res) {
-                                                            if (res.length > 0) {
-
-                                                                var conds = eachOrganization(res);
-                                                                if (conds.length > 0) {
-                                                                    conds[2]["BracketOpenNum"] = 1;
-                                                                    conds[conds.length - 1]["BracketCloseNum"] = 1;
-                                                                }
-
-                                                                //获取组织下的人员
-                                                                {
-                                                                    var criteria = {
-                                                                        type: "Search",
-                                                                        Parameter: {
-                                                                            LoadChildren: "NoLoad",
-                                                                            Conditions: conds
-                                                                        }
-                                                                    };
-
-                                                                    Common.Utilities.ajax("api/Employee/GetRecords", JSON.stringify(criteria),
-                                                                        function (res) {
-                                                                            if (res.RecordCount > 0) {
-                                                                                var avgAmount = (self.PurchaseOrder.Amount() / res.RecordCount).Digits2();
-                                                                                var sumAvgAmount = 0.0;
-                                                                                //自动添加行
-                                                                                ko.utils.arrayForEach(res.data, function (item, index) {
-                                                                                    if (res.RecordCount === (index + 1)) {
-                                                                                        avgAmount = (self.PurchaseOrder.Amount() - sumAvgAmount).Digits2();
-                                                                                    }
-                                                                                    if (Common.Utilities.isEmpty(avgAmount) || avgAmount.toString() === "NaN") {
-                                                                                        avgAmount = 0;
-                                                                                    }
-                                                                                    self.PurchaseOrderLineGridView.addRow({
-                                                                                        DocEntry: self.PurchaseOrder.DocEntry(),
-                                                                                        LineNum: Common.Utilities.GetNextLineNum(self.PurchaseOrder.PurchaseOrderDividingLines().concat(DeleteDataList3)),
-                                                                                        VisibleOrder: Common.Utilities.GetNextLineNum(self.PurchaseOrder.PurchaseOrderDividingLines().concat(DeleteDataList3)),
-                                                                                        //InvCompanyCode: item.CompanyId,
-                                                                                        //InvCompanyName: item.CompanyName,
-                                                                                        InvOrganizationCode: item.OrganizationCode,
-                                                                                        InvOrganizationName: item.OrganizationName,
-                                                                                        EmployeeId: item.EmployeeId,
-                                                                                        EmployeeName: item.EmployeeName,
-                                                                                        Count: 1,
-                                                                                        Amount: avgAmount,
-                                                                                        DocDate: (new Date()).format("yyyy-MM-dd"),
-                                                                                        UIStatus: "New"
-                                                                                    });
-                                                                                    sumAvgAmount += avgAmount;
-                                                                                });
-
-                                                                                app.loading(false);
-                                                                            }
-
-                                                                        },
-                                                                        function (err) {
-                                                                            app.message(err);
-                                                                        });
-                                                                }
-
-
-                                                            }
-                                                        },
-                                                        function (err) {
-                                                            app.message(err);
-                                                        });
-                                                }
-
-                                                thisSelf.closing();
-                                            },
-                                            cancel: function () {
-                                                var thisSelf = this;
-                                                thisSelf.closing();
-                                            }
-                                        }
-                                    };
-                                    Common.message.ShowCustomer(app, args);
-
-                                }, function (error) {
-                                    app.message(error);
-                                });
-
-                            } catch (e) {
-                                app.message(e);
-                            }
-                        };
-                    }
-
-                    //excel导入功能
-                    self.excelImportToGridView3Event = function (files, gridViewId) {
-                        try {
-                            var file = files[0];
-                            var reader = new FileReader();
-
-                            reader.onload = function (e) {
-                                try {
-                                    var data = e.target.result;
-
-                                    var wb = XLSX.read(btoa(Common.Utilities.fixdata(data)), {//手动转化
-                                        type: 'base64'
-                                    });
-                                    app.loading(true);
-                                    //wb.SheetNames[0]是获取Sheets中第一个Sheet的名字
-                                    //wb.Sheets[Sheet名]获取第一个Sheet的数据
-                                    self.cn = 0;
-                                    var dataList = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
-                                    var recordCount = dataList.length;
-                                    for (var i = 0; i < recordCount; i++) {
-                                        var line = dataList[i];
-                                        if (Common.Utilities.isEmpty(line["姓名"])) {
-                                            app.message("EXCEL表中不存在【姓名】数据列，请检查");
-                                            return;
-                                        }
-
-                                        var newLine = self.PurchaseOrderLineGridView.addRow({
-                                            DocEntry: self.PurchaseOrder.DocEntry(),
-                                            LineNum: Common.Utilities.GetNextLineNum(self.PurchaseOrder.PurchaseOrderDividingLines().concat(DeleteDataList3)),
-                                            VisibleOrder: Common.Utilities.GetNextLineNum(self.PurchaseOrder.PurchaseOrderDividingLines().concat(DeleteDataList3)),
-                                            Count: parseFloat(line["数量"]),
-                                            Amount: parseFloat(line["金额"]),
-                                            DocDate: (new Date(line["分摊日期"])).format("yyyy-MM-dd"),
-                                            UIStatus: "New"
-                                        });
-
-                                        var InvOrganizationName = line["部门"];
-                                        var EmployeeName = line["姓名"];
-
-                                        var conditions = [
-                                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                        ];
-                                        if (Common.Utilities.isEmpty(InvOrganizationName) === false) {
-                                            conditions.push({ FieldName: "OrganizationName", Operation: "CONTAIN", ConditionValue: InvOrganizationName, Relationship: "AND" });
-                                        }
-                                        if (Common.Utilities.isEmpty(EmployeeName) === false) {
-                                            conditions.push({ FieldName: "EmployeeName", Operation: "CONTAIN", ConditionValue: EmployeeName, Relationship: "AND" });
-                                        }
-                                        //获取分支机构
-                                        var criteria = {
-                                            type: "Search",
-                                            Parameter: {
-                                                LoadChildren: "NoLoad",
-                                                Conditions: conditions
-                                            }
-                                        };
-                                        var requestData = {
-                                            newLine: newLine,
-                                            RecordCount: recordCount
-                                        };
-                                        Common.Utilities.ajaxWithData("api/Employee/GetRecords", criteria, requestData, function (response, requestData) {
-                                            if (response.RecordCount >= 1) {
-                                                requestData.newLine.InvOrganizationCode(response.data[0].OrganizationCode);
-                                                requestData.newLine.InvOrganizationName(response.data[0].OrganizationName);
-                                                requestData.newLine.EmployeeId(response.data[0].EmployeeId);
-                                                requestData.newLine.EmployeeName(response.data[0].EmployeeName);
-                                                self.cn++;
-                                                if (requestData.RecordCount === self.cn) {
-                                                    app.loading(false);
-                                                }
-                                            }
-                                        }, function (e) {
-                                            app.message(e);
-                                        });
-                                    }
-                                }
-                                catch (e) {
-                                    app.message(e);
-                                }
-                            };
-
-                            reader.onloadend = function (arg1) {
-                                console.log(arg1);
-                                app.loading(false);
-                            }
-
-                            reader.readAsArrayBuffer(file);
-
-                        } catch (e) {
-                            app.message(e);
-                        }
-
-                    }
-
-                }
-
                 //复制
                 self.copyEvent = function () {
                     try {
@@ -1144,17 +595,9 @@ define(['Enumerator', 'PurchaseOrderModel'],
                         self.PurchaseOrder.ApproveStatus(null);
                         self.PurchaseOrder.ApprovalCount(null);
 
-                        for (var i = 0; i < self.PurchaseOrder.PurchaseOrderDetailLines().length; i++) {
-                            var line = self.PurchaseOrder.PurchaseOrderDetailLines()[i];
+                        for (var i = 0; i < self.PurchaseOrder.PurchaseOrderLines().length; i++) {
+                            var line = self.PurchaseOrder.PurchaseOrderLines()[i];
                             line.UIStatus("New");
-                        }
-                        //for (var j = 0; j < self.PurchaseOrder.PurchaseOrderRepaymentLines().length; j++) {
-                        //    var line1 = self.PurchaseOrder.PurchaseOrderRepaymentLines()[j];
-                        //    line1.UIStatus("New");
-                        //}
-                        for (var n = 0; n < self.PurchaseOrder.PurchaseOrderDividingLines().length; n++) {
-                            var line2 = self.PurchaseOrder.PurchaseOrderDividingLines()[n];
-                            line2.UIStatus("New");
                         }
 
                     } catch (e) {
@@ -1360,112 +803,6 @@ define(['Enumerator', 'PurchaseOrderModel'],
                     }
                 }
 
-                /////////////费用类型/////////////////////////////////////////////////////////
-                {
-                    //费用类型
-                    self.selectCostTypeNameEvent = function (obj, conditions) {
-                        try {
-                            var conds = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
-
-                            ];
-                            if (conditions) {
-                                conds = conditions;
-                            }
-                            var args = {
-                                url: "api/CostType/GetRecords",
-                                isSingle: true,
-                                title: "费用类型",
-                                searchField: "费用名称",
-                                primaryKey: "Name",
-                                init: {
-                                    fields: [
-                                        { name: "Code", description: "费用编码", width: 80 },
-                                        { name: "Name", description: "费用名称", width: 250 }
-                                    ]
-                                },
-                                model: function (entity) {
-                                    var myself = this;
-                                    myself.Choosed = ko.observable(false);
-                                    myself.Code = ko.observable(entity.Code);
-                                    myself.Name = ko.observable(entity.Name);
-                                    myself.Type = ko.observable(entity.Type);
-                                },
-                                searchCriteria: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conds
-                                },
-                                selectedCallBack: function (selectedData) {
-                                    obj.CostTypeCode(selectedData.Code);
-                                    obj.CostTypeName(selectedData.Name);
-                                    obj.CostTypeType(selectedData.Type);
-                                },
-                                noSelectedValueCallBack: function () {
-                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        obj.CostTypeCode(null);
-                                        obj.CostTypeName(null);
-                                        obj.CostTypeType(null);
-                                    }
-                                }
-                            };
-                            Common.ChooseFormList.show(app, args);
-                        } catch (e) {
-                            app.message(e);
-                        }
-                    };
-
-                    //值改变时触发
-                    self.changeCostTypeNameEvent = function (obj, value) {
-                        try {
-                            if (Common.Utilities.isEmpty(value)) {
-                                obj.CostTypeCode(null);
-                                obj.CostTypeName(null);
-                                obj.CostTypeType(null);
-                                return;
-                            }
-                            app.loading(true);
-                            var conditions = [
-                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
-                            ];
-                            //获取执行人
-                            var criteria = {
-                                type: "Search",
-                                Parameter: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conditions
-                                }
-                            };
-                            var response = Common.Utilities.ajaxAsync("api/CostType/GetRecords", criteria);
-                            if (response.RecordCount >= 1) {
-                                if (response.RecordCount === 1) {
-                                    obj.CostTypeCode(response.data[0].Code);
-                                    obj.CostTypeName(response.data[0].Name);
-                                    obj.CostTypeType(response.data[0].Type);
-                                } else {
-                                    self.selectCostTypeNameEvent(obj, conditions);
-                                }
-                            } else {
-                                obj.CostTypeCode(null);
-                                obj.CostTypeName(null);
-                                obj.CostTypeType(null);
-                                app.message("您输入的值不存在，请重新输入");
-                            }
-                        }
-                        catch (e) {
-                            app.message(e);
-                        } finally {
-                            app.loading(false);
-                        }
-                    };
-                }
-
-
-                //
-                self.changePaymentInnerSettleEvent = function (conds) {
-
-
-                }
 
                 /////////////合作伙伴/////////////////////////////////////////////////////////
                 {
@@ -2124,115 +1461,6 @@ define(['Enumerator', 'PurchaseOrderModel'],
                 //表格 - 漏斗
                 {
 
-                    /////////////报销类型/////////////////////////////////////////////////////////
-                    {
-                        //获取执行人
-                        self.selectedReimbursementTypeNameEvent = function (line, conditions) {
-                            try {
-                                var conds = [
-                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
-                                ];
-                                if (conditions) {
-                                    conds = conditions;
-                                }
-                                var args = {
-                                    url: "api/ReimbursementType/GetRecords",
-                                    isSingle: true,
-                                    title: "报销类型",
-                                    searchField: "名称",
-                                    primaryKey: "ReimbursementTypeName",
-                                    init: {
-                                        fields: [
-                                            { name: "ReimbursementTypeCode", description: "代码", width: 70 },
-                                            { name: "ReimbursementTypeName", description: "名称", width: 140 }
-                                        ]
-                                    },
-                                    model: function (entity) {
-                                        var myself = this;
-                                        myself.Choosed = ko.observable(false);
-                                        myself.ReimbursementTypeCode = ko.observable(entity.ReimbursementTypeCode);
-                                        myself.ReimbursementTypeName = ko.observable(entity.ReimbursementTypeName);
-                                    },
-                                    searchCriteria: {
-                                        LoadChildren: "NoLoad",
-                                        Conditions: conds
-                                    },
-                                    selectedCallBack: function (selectedData) {
-                                        line.ReimbursementTypeCode(selectedData.ReimbursementTypeCode);
-                                        line.ReimbursementTypeName(selectedData.ReimbursementTypeName);
-                                        if (self.PurchaseOrder.PurchaseOrderDetailLines().length > 1) {
-                                            self.changeReim(line);
-                                        }
-
-                                    },
-                                    noSelectedValueCallBack: function () {
-                                        if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                            line.ReimbursementTypeCode(null);
-                                            line.ReimbursementTypeName(null);
-                                        }
-                                    }
-                                };
-                                Common.ChooseFormList.show(app, args);
-                            } catch (e) {
-                                app.message(e);
-                            }
-                        };
-
-                        //执行人的值改变时触发
-                        self.changeReimbursementTypeNameEvent = function (line, value) {
-                            try {
-                                if (Common.Utilities.isEmpty(value)) {
-                                    line.ReimbursementTypeCode(null);
-                                    line.ReimbursementTypeName(null);
-                                    return;
-                                }
-                                app.loading(true);
-                                var conditions = [
-                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                    { FieldName: "ReimbursementTypeName", Operation: "CONTAIN", ConditionValue: value }
-                                ];
-                                //获取执行人
-                                var criteria = {
-                                    type: "Search",
-                                    Parameter: {
-                                        LoadChildren: "NoLoad",
-                                        Conditions: conditions
-                                    }
-                                };
-                                var response = Common.Utilities.ajaxAsync("api/ReimbursementType/GetRecords", criteria);
-                                if (response.RecordCount >= 1) {
-                                    if (response.RecordCount === 1) {
-                                        line.ReimbursementTypeCode(response.data[0].ReimbursementTypeCode);
-                                        line.ReimbursementTypeName(response.data[0].ReimbursementTypeName);
-                                        if (self.PurchaseOrder.PurchaseOrderDetailLines().length > 1) {
-                                            self.changeReim(line);
-                                        }
-                                    } else {
-                                        self.selectedReimbursementTypeNameEvent(line, conditions);
-                                    }
-                                } else {
-                                    line.ReimbursementTypeCode(null);
-                                    line.ReimbursementTypeName(null);
-                                    app.message("您输入的值不存在，请重新输入");
-                                }
-                            }
-                            catch (e) {
-                                app.message(e);
-                            } finally {
-                                app.loading(false);
-                            }
-                        };
-
-                        //费用名称改变时统一
-                        self.changeReim = function (line) {
-                            if (self.PurchaseOrder.PurchaseOrderDetailLines().length > 1) {
-                                for (var m in self.PurchaseOrder.PurchaseOrderDetailLines()) {
-                                    self.PurchaseOrder.PurchaseOrderDetailLines()[m].ReimbursementTypeCode(line.ReimbursementTypeCode());
-                                    self.PurchaseOrder.PurchaseOrderDetailLines()[m].ReimbursementTypeName(line.ReimbursementTypeName());
-                                }
-                            }
-                        }
-                    }
 
                     /////////////发票类型/////////////////////////////////////////////////////////
                     {
@@ -2341,184 +1569,6 @@ define(['Enumerator', 'PurchaseOrderModel'],
                             }
                         };
                     }
-
-                    /////////////分摊明细选择所属部门/////////////////////////////////////////////////////////
-                    {
-                        //选择部门
-                        self.selectLineDepartmentEvent = function (obj) {
-                            try {
-                                app.loading(true);
-                                var treeId = "#" + self.modelId + "-Organizationtree";
-                                MagicBox.Tree.initializer(treeId);
-                                var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
-                                //使用正则全部匹配
-                                var reg = new RegExp("HtmlStringTemplate", "g");
-                                var newString = self.modelId;
-                                htmlContent = htmlContent.replace(reg, newString);
-
-                                var criteria = {
-                                    type: "Search",
-                                    Parameter: {
-                                        LoadChildren: "NoLoad",
-                                        Conditions: [
-                                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y" }
-                                        ]
-                                    }
-                                };
-
-                                var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTree", criteria);
-                                var organizationUser = ko.mapping.fromJS(result);
-
-                                var args = {
-                                    init: {
-                                        title: "组织机构",
-                                        data: {
-                                            organizationUser: organizationUser
-                                        },
-                                        htmlContent: htmlContent
-                                    },
-                                    bindEventHandle: {
-                                        confirm: function () {
-                                            var thisSelf = this;
-                                            var element = $(treeId + ".tree .selectedItem");
-                                            var line = ko.dataFor(element[0]);
-                                            obj.InvOrganizationCode(line.code());
-                                            obj.InvOrganizationName(line.name());
-                                            thisSelf.closing();
-                                        },
-                                        cancel: function () {
-                                            var thisSelf = this;
-                                            thisSelf.closing();
-                                        }
-                                    }
-                                };
-                                Common.message.ShowCustomer(app, args);
-                            } catch (e) {
-                                app.message(e);
-                            }
-                        };
-
-                        //清理选择部门
-                        self.changeLineDepartmentEvent = function (obj, value) {
-                            if (Common.Utilities.isEmpty(value)) {
-                                obj.InvOrganizationCode(null);
-                                obj.InvOrganizationName(null);
-                                return;
-                            }
-                        };
-                    }
-
-                    /////////////分摊选择人员/////////////////////////////////////////////////////////
-                    {
-                        //获取执行人
-                        self.selectUserEvent = function (line, conditions) {
-                            try {
-                                var conds = [
-                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
-                                ];
-                                if (conditions) {
-                                    conds = conditions;
-                                }
-                                var args = {
-                                    url: "api/Employee/GetRecords",
-                                    isSingle: true,
-                                    title: "选择分摊人员",
-                                    searchField: "姓名",
-                                    primaryKey: "EmployeeName",
-                                    init: {
-                                        fields: [
-                                            { name: "EmployeeName", description: "姓名", width: 100 },
-                                            { name: "OrganizationName", description: "部门名称", width: 100 }
-                                        ]
-                                    },
-                                    model: function (entity) {
-                                        var myself = this;
-                                        console.log(entity);
-                                        console.log(myself);
-                                        myself.Choosed = ko.observable(false);
-                                        myself.EmployeeId = ko.observable(entity.EmployeeId);
-                                        myself.EmployeeName = ko.observable(entity.EmployeeName);
-                                        myself.OrganizationCode = ko.observable(entity.OrganizationCode);
-                                        myself.OrganizationName = ko.observable(entity.OrganizationName);
-                                        //myself.CompanyId = ko.observable(entity.CompanyId);
-                                        //myself.CompanyName = ko.observable(entity.CompanyName);
-                                    },
-                                    searchCriteria: {
-                                        LoadChildren: "NoLoad",
-                                        Conditions: conds
-                                    },
-
-                                    selectedCallBack: function (selectedData) {
-
-                                        line.EmployeeId(selectedData.EmployeeId);
-                                        line.EmployeeName(selectedData.EmployeeName);
-                                        line.InvOrganizationCode(selectedData.OrganizationCode);
-                                        line.InvOrganizationName(selectedData.OrganizationName);
-                                    },
-                                    noSelectedValueCallBack: function () {
-                                        if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                            line.EmployeeId(null);
-                                            line.EmployeeName(null);
-                                            line.InvOrganizationCode(null);
-                                            line.InvOrganizationName(null);
-                                        }
-                                    }
-                                };
-                                Common.ChooseFormList.show(app, args);
-                            } catch (e) {
-                                app.message(e);
-                            }
-                        };
-
-                        //值改变时触发
-                        self.changeUserEvent = function (line, value) {
-                            try {
-                                if (Common.Utilities.isEmpty(value)) {
-                                    line.EmployeeId(null);
-                                    line.EmployeeName(null);
-                                    line.InvOrganizationCode(null);
-                                    line.InvOrganizationName(null);
-                                    return;
-                                }
-                                app.loading(true);
-                                var conditions = [
-                                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                    { FieldName: "EmployeeName", Operation: "CONTAIN", ConditionValue: value }
-                                ];
-                                //获取执行人
-                                var criteria = {
-                                    type: "Search",
-                                    Parameter: {
-                                        LoadChildren: "NoLoad",
-                                        Conditions: conditions
-                                    }
-                                };
-                                var response = Common.Utilities.ajaxAsync("api/Employee/GetRecords", criteria);
-                                if (response.RecordCount >= 1) {
-                                    if (response.RecordCount === 1) {
-                                        line.EmployeeId(response.data[0].EmployeeId);
-                                        line.EmployeeName(response.data[0].EmployeeName);
-                                        line.InvOrganizationCode(response.data[0].OrganizationCode);
-                                        line.InvOrganizationName(response.data[0].OrganizationName);
-                                    } else {
-                                        self.selectUserEvent(line, conditions);
-                                    }
-                                } else {
-                                    line.EmployeeId(null);
-                                    line.EmployeeName(null);
-                                    line.InvOrganizationCode(null);
-                                    line.InvOrganizationName(null);
-                                    app.message("您输入的值不存在，请重新输入");
-                                }
-                            }
-                            catch (e) {
-                                app.message(e);
-                            } finally {
-                                app.loading(false);
-                            }
-                        };
-                    }
-
                 }
 
             }

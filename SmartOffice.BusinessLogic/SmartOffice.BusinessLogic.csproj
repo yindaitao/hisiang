@@ -94,6 +94,7 @@
     <Compile Include="BankAccountManager.cs" />
     <Compile Include="BusinessObjectDateFieldManager.cs" />
     <Compile Include="Common\PePreobj.cs" />
+    <Compile Include="NewFixedAssets\PurchaseOrdertManager.cs" />
     <Compile Include="PePrePaymentManager.cs" />
     <Compile Include="PePrePaymentRequestManager.cs" />
     <Compile Include="V_PaymentManager.cs" />
