@@ -227,11 +227,12 @@
                                                                 <th width="30">#</th>
                                                                 <th width="100">资产编码</th>
                                                                 <th width="100">资产名称</th>
-                                                                <th width="70">含税金额</th>
+                                                                <th width="70">含税单价</th>
                                                                 <th width="60">税率</th>
                                                                 <th width="80">不含税金额</th>
                                                                 <th width="60">税额</th>
                                                                 <th width="40">数量</th>
+                                                                <th width="70">含税总价</th>
                                                                 <th width="100">备注</th>
                                                             </tr>
                                                         </thead>
@@ -258,6 +259,9 @@
                                                                 </td>
                                                                 <td width="40">
                                                                     <input type="text" class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'">
+                                                                </td>
+                                                                <td width="70">
+                                                                    <input type="text" class="input-xs" data-bind="value:AmountTotal,valueUpdate:'afterkeydown'">
                                                                 </td>
                                                                 <td width="100">
                                                                     <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'">

@@ -165,9 +165,9 @@ namespace SmartOffice.Models.Models
             get { return this.GetPropertyValue<System.Decimal?>("AmountVat"); }
             set { this.SetPropertyValue<System.Decimal?>("AmountVat", value); }
         }
-        
+
         /// <summary>
-        /// 含税金额
+        /// 含税单价
         /// </summary>
         [PropertyMapping(FieldName = "Amount", DbType = typeof(Decimal))]
         public System.Decimal? Amount
@@ -185,7 +185,18 @@ namespace SmartOffice.Models.Models
             get { return this.GetPropertyValue<System.Decimal?>("AmountBeforeVat"); }
             set { this.SetPropertyValue<System.Decimal?>("AmountBeforeVat", value); }
         }
-        
+
+        /// <summary>
+        /// 含税总价
+        /// </summary>
+        [PropertyMapping(FieldName = "AmountTotal", DbType = typeof(Decimal))]
+        public System.Decimal? AmountTotal
+        {
+            get { return this.GetPropertyValue<System.Decimal?>("AmountTotal"); }
+            set { this.SetPropertyValue<System.Decimal?>("AmountTotal", value); }
+        }
+
+
         /// <summary>
         /// UI状态
         /// </summary>

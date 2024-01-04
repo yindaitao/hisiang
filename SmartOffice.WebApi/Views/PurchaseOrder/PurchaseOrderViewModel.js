@@ -126,17 +126,14 @@ define(['Enumerator', 'PurchaseOrderModel'],
                     {
                         //总计金额
                         ko.computed(function () {
-                            //self.sum.writeOffAccountsPayable(0);
-                            //self.sum.writeOffAccountsPayableTotal(0);
 
-                            ////冲应付明细
-                            //for (var i in self.PurchaseOrder.PurchaseOrderLines()) {
-                            //    var line = self.PurchaseOrder.PurchaseOrderLines()[i];
-                            //    if (line.UIStatus() !== "Delete") {
-                            //        self.sum.writeOffAccountsPayable((self.sum.writeOffAccountsPayable() + Common.Convert.ToDouble(line.TotalAmount())).Digits2());
-                            //        self.sum.writeOffAccountsPayableTotal((self.sum.writeOffAccountsPayableTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
-                            //    }
-                            //}
+                            //采购明细
+                            for (var i in self.PurchaseOrder.PurchaseOrderLines()) {
+                                var line = self.PurchaseOrder.PurchaseOrderLines()[i];
+                                if (line.UIStatus() !== "Delete") {
+                                    self.PurchaseOrder.Amount((self.PurchaseOrder.Amount() + Common.Convert.ToDouble(line.AmountTotal())).Digits2());
+                                }
+                            }
 
                             //记录状态
                             var uiStatus = self.PurchaseOrder.UIStatus();
