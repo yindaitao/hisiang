@@ -190,11 +190,11 @@ define([], function () {
 			}, self.ItemName);
 			
 			//数量
-			self.Count = ko.observable(entity.Count);
-			self.Count.subscribe(function (oldValue) {
+			self.Qty = ko.observable(entity.Qty);
+			self.Qty.subscribe(function (oldValue) {
 				//todo
-			}, self.Count, "beforeChange");
-			self.Count.subscribe(function (newValue) {
+			}, self.Qty, "beforeChange");
+			self.Qty.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -202,7 +202,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.Count);
+			}, self.Qty);
 						
 			//税率
 			self.VatRate = ko.observable(entity.VatRate);

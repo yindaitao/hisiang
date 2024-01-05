@@ -95,7 +95,7 @@
                                             <label class="control-label">需支付金额</label>
                                         </div>
                                         <div class="col-sm-7">
-                                            <input class="form-control input-text input-xs" placeholder="需支付金额" data-bind="value:PurchaseOrder.Amount" />
+                                            <input class="form-control input-text input-xs" disabled placeholder="需支付金额" data-bind="value:PurchaseOrder.Amount" />
                                         </div>
                                     </div>
                                     <div class="row">
@@ -258,7 +258,7 @@
                                                                     <input type="text" class="input-xs" data-bind="value:AmountVat,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false" />
                                                                 </td>
                                                                 <td width="40">
-                                                                    <input type="text" class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'">
+                                                                    <input type="text" class="input-xs" data-bind="value:Qty,valueUpdate:'afterkeydown'">
                                                                 </td>
                                                                 <td width="70">
                                                                     <input type="text" class="input-xs" data-bind="value:AmountTotal,valueUpdate:'afterkeydown'">
@@ -268,6 +268,14 @@
                                                                 </td>
                                                             </tr>
                                                         </tbody>
+                                                        <tfoot>
+                                                            <tr>
+                                                                <td colspan="7"></td>
+                                                                <td data-bind="text:sum.costQtyTotal"></td>
+                                                                <td data-bind="text:sum.costAmountTotal"></td>
+                                                                <td colspan="1"></td>
+                                                            </tr>
+                                                        </tfoot>
                                                     </table>
                                                 </div>
                                             </div>

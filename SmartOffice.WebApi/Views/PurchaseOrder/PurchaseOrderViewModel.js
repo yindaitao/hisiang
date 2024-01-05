@@ -40,7 +40,7 @@ define(['Enumerator', 'PurchaseOrderModel'],
             //合计计算
             self.sum = {
                 
-                //费用明细金额
+                //明细金额
                 costAmountTotal: ko.observable(0),
                 //不含税金额
                 AmountBeforeVatTotal: ko.observable(0),
@@ -126,18 +126,29 @@ define(['Enumerator', 'PurchaseOrderModel'],
                     {
                         //总计金额
                         ko.computed(function () {
+                            self.sum.costAmountTotal(0);
+                            self.sum.costQtyTotal(0);
 
                             //采购明细
                             for (var i in self.PurchaseOrder.PurchaseOrderLines()) {
                                 var line = self.PurchaseOrder.PurchaseOrderLines()[i];
                                 if (line.UIStatus() !== "Delete") {
-                                    self.PurchaseOrder.Amount((self.PurchaseOrder.Amount() + Common.Convert.ToDouble(line.AmountTotal())).Digits2());
+                                    line.AmountTotal(Common.Convert.ToDouble((Common.Utilities.isEmpty(line.Amount()) === true ? 0 : line.Amount()) * line.Qty()).Digits2());
+                                    self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(line.AmountTotal())).Digits2());
+                                    self.sum.costQtyTotal((self.sum.costQtyTotal() + Common.Convert.ToDouble(line.Qty())).Digits2());
+                                    //如果税率和金额不为空，计算不含税金额和税额
+                                    if (!Common.Utilities.isEmpty(line.Amount()) && !Common.Utilities.isEmpty(line.VatRate())) {
+                                        line.AmountVat(Common.Convert.ToDouble(line.Amount() - line.Amount() / (1 + line.VatRate())).Digits2());
+                                        line.AmountBeforeVat(Common.Convert.ToDouble(line.Amount() / (1 + line.VatRate())).Digits2());
+                                    }
                                 }
                             }
 
                             //记录状态
                             var uiStatus = self.PurchaseOrder.UIStatus();
                             var status = self.PurchaseOrder.Status();
+
+                            self.PurchaseOrder.Amount(self.sum.costAmountTotal().Digits2());
 
                             //回写状态
                             self.PurchaseOrder.UIStatus(uiStatus);
@@ -206,6 +217,7 @@ define(['Enumerator', 'PurchaseOrderModel'],
                 bindUIModel.CompanyName(app.user.companyname());
                 bindUIModel.InvOrganizationCode(app.user.organization());
                 bindUIModel.InvOrganizationName(app.user.organizationname());
+                bindUIModel.Amount(0);
 
             };
 
@@ -235,19 +247,6 @@ define(['Enumerator', 'PurchaseOrderModel'],
                         app.loading(true);
                         //保存前验证
                         {
-                            if (Common.Utilities.isEmpty(self.PurchaseOrder.ItemCode())) {
-                                app.message("请填写资产编码");
-                                return false;
-                            }
-                            if (Common.Utilities.isEmpty(self.PurchaseOrder.ItemName())) {
-                                app.message("请填写资产名称");
-                                return false;
-                            }
-
-                            if (Common.Utilities.isEmpty(self.PurchaseOrder.Amount())) {
-                                app.message("请填写含税金额");
-                                return false;
-                            }
                             if (Common.Utilities.isEmpty(self.PurchaseOrder.InvCompanyId())) {
                                 app.message("请选择记账公司");
                                 return false;
@@ -268,6 +267,31 @@ define(['Enumerator', 'PurchaseOrderModel'],
                             if (self.PurchaseOrder.PurchaseOrderLines().length <= 0) {
                                 app.message("请添加采购明细");
                                 return false;
+                            }
+                            //验证明细内容-采购明细
+                            {
+                                var isNull = false;
+                                $.each(self.PurchaseOrder.PurchaseOrderLines(), function (index, data) {
+                                    
+                                    if (Common.Utilities.isEmpty(data.ItemCode())) {
+                                        app.message("采购明细,第" + (index + 1) + "行，请输入资产编码");
+                                        isNull = true;
+                                        return false;
+                                    }
+                                    if (Common.Utilities.isEmpty(data.ItemName())) {
+                                        app.message("采购明细,第" + (index + 1) + "行，请输入资产名称");
+                                        isNull = true;
+                                        return false;
+                                    }
+                                    if (Common.Utilities.isEmpty(data.Amount())) {
+                                        app.message("采购明细,第" + (index + 1) + "行，请输入含税金额");
+                                        isNull = true;
+                                        return false;
+                                    }
+                                });
+                                if (isNull) {
+                                    return false;
+                                }
                             }
                         }
                         self.DoSave();
@@ -397,7 +421,8 @@ define(['Enumerator', 'PurchaseOrderModel'],
                                 LineNum: Common.Utilities.GetNextLineNum(self.PurchaseOrder.PurchaseOrderLines().concat(DeleteDataList)),
                                 VisibleOrder: Common.Utilities.GetNextLineNum(self.PurchaseOrder.PurchaseOrderLines().concat(DeleteDataList)),
                                 Currency: "CNY",
-                                Count: 1,
+                                Qty: 1,
+                                AmountTotal: 0,
                                 UIStatus: "New",
                                 ObjectType: "PurchaseOrder"
                             });

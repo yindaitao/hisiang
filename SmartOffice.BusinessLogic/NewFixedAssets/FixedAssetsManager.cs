@@ -81,7 +81,7 @@ namespace SmartOffice.BusinessLogic
             var result = parser.Search<FixedAssets>(cri);
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
             var FixedAssets = result.BusinessObjects.FirstOrDefault();
-            if (FixedAssets != null&& FixedAssets.BPCode!= entity.BPCode) throw new Exception("资产名称重复，请检查");
+            if (FixedAssets != null&& FixedAssets.AssetCode != entity.AssetCode) throw new Exception("资产名称重复，请检查");
         }
     }
 }
