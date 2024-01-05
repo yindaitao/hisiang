@@ -138,8 +138,8 @@ define(['Enumerator', 'PurchaseOrderModel'],
                                     self.sum.costQtyTotal((self.sum.costQtyTotal() + Common.Convert.ToDouble(line.Qty())).Digits2());
                                     //如果税率和金额不为空，计算不含税金额和税额
                                     if (!Common.Utilities.isEmpty(line.Amount()) && !Common.Utilities.isEmpty(line.VatRate())) {
-                                        line.AmountVat(Common.Convert.ToDouble(line.Amount() - line.Amount() / (1 + line.VatRate())).Digits2());
-                                        line.AmountBeforeVat(Common.Convert.ToDouble(line.Amount() / (1 + line.VatRate())).Digits2());
+                                        line.AmountVat(Common.Convert.ToDouble((line.Amount() - line.Amount() / (1 + line.VatRate())) * line.Qty()).Digits2());
+                                        line.AmountBeforeVat(Common.Convert.ToDouble((line.Amount() / (1 + line.VatRate())) * line.Qty()).Digits2());
                                     }
                                 }
                             }
@@ -217,7 +217,6 @@ define(['Enumerator', 'PurchaseOrderModel'],
                 bindUIModel.CompanyName(app.user.companyname());
                 bindUIModel.InvOrganizationCode(app.user.organization());
                 bindUIModel.InvOrganizationName(app.user.organizationname());
-                bindUIModel.Amount(0);
 
             };
 
@@ -332,6 +331,7 @@ define(['Enumerator', 'PurchaseOrderModel'],
                                     self.isSave(false);
                                 }
                                 toastr.success('保存成功!');
+                                DeleteDataList = [];
                                 app.loading(false);
                             }
                             else {
@@ -367,7 +367,7 @@ define(['Enumerator', 'PurchaseOrderModel'],
                                             self.isSave(false);
                                         }
                                         toastr.success('保存成功!');
-                                        DeleteDataList5 = [];
+                                        DeleteDataList = [];
                                         app.loading(false);
                                     }
                                     else {
@@ -376,7 +376,6 @@ define(['Enumerator', 'PurchaseOrderModel'],
                                 },
                                 //执行错误
                                 function (e) {
-                                    self.PurchaseOrder.IsWaitInvoice('Yes');
                                     app.message(e);
                                 }
                             );
@@ -616,6 +615,7 @@ define(['Enumerator', 'PurchaseOrderModel'],
                         self.PurchaseOrder.Approve(null);
                         self.PurchaseOrder.ApproveStatus(null);
                         self.PurchaseOrder.ApprovalCount(null);
+                        self.PurchaseOrder.ApproveNoteEntry(null);
 
                         for (var i = 0; i < self.PurchaseOrder.PurchaseOrderLines().length; i++) {
                             var line = self.PurchaseOrder.PurchaseOrderLines()[i];

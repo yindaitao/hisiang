@@ -54,7 +54,16 @@ namespace SmartOffice.BusinessLogic
         private string approveContent(PurchaseOrder entity)
         {
             //审核内容
-            var content = $@"";
+            var approveCount = SmartOffice.Common.GetApprovalCountString(entity.ApprovalCount);
+            var creator = UserManager.GetUser(entity.CreatorId).UserName;
+
+            var content = $@"{approveCount}采购申请：{entity.DocEntry.ToString()};
+付款日期：{entity.DocDate.ToString("yyyy-MM-dd")}
+需支付金额：{entity.Amount.ToString()}
+备注：{entity.Remarks} - {entity.OtherTip}
+申请人：{creator}
+所属公司：{entity.InvCompanyName}；所属部门：{entity.InvOrganizationName}
+提交日期：{entity.CreateDate.ToString("yyyy-MM-dd HH:mm:ss.fff")}";
             return content;
         }
 
