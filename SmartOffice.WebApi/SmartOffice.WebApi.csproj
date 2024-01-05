@@ -669,6 +669,7 @@
     <Content Include="Views\Models\PePrePaymentModel.js" />
     <Content Include="Views\Models\PePrePaymentRequestModel.js" />
     <Content Include="Views\Models\PurchaseOrderModel.js" />
+    <Content Include="Views\Models\PurchasePaymentModel.js" />
     <Content Include="Views\Models\ReceiptInvoiceModel.js" />
     <Content Include="Views\Models\ReceiptInvoiceRequestModel.js" />
     <Content Include="Views\Models\RemainSalaryHolidayLogModel.js" />
@@ -712,6 +713,11 @@
     <Content Include="Views\PurchaseOrder\PurchaseOrderList.html" />
     <Content Include="Views\PurchaseOrder\PurchaseOrderListViewModel.js" />
     <Content Include="Views\PurchaseOrder\PurchaseOrderViewModel.js" />
+    <Content Include="Views\PurchasePayment\PurchasePayment.css" />
+    <Content Include="Views\PurchasePayment\PurchasePayment.html" />
+    <Content Include="Views\PurchasePayment\PurchasePaymentList.html" />
+    <Content Include="Views\PurchasePayment\PurchasePaymentListViewModel.js" />
+    <Content Include="Views\PurchasePayment\PurchasePaymentViewModel.js" />
     <Content Include="Views\ReceiptInvoiceRequest\ReceiptInvoiceRequest.css" />
     <Content Include="Views\ReceiptInvoiceRequest\ReceiptInvoiceRequest.html" />
     <Content Include="Views\ReceiptInvoiceRequest\ReceiptInvoiceRequestList.html" />

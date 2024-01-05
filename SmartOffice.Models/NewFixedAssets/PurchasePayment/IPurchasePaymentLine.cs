@@ -45,10 +45,15 @@ namespace SmartOffice.Models.Models
         /// 不含税金额
         /// </summary>
         System.Decimal?  AmountBeforeVat { get; set; }
-        
+
+        /// <summary>
+        /// 含税总价
+        /// </summary>
+        System.Decimal? AmountTotal { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

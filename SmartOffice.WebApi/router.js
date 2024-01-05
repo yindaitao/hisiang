@@ -86,6 +86,7 @@
         CashListViewModel: "Views/Cash/CashListViewModel",
         AccountsPayableListViewModel: "Views/AccountsPayable/AccountsPayableListViewModel",
         PurchaseOrderListViewModel: "Views/PurchaseOrder/PurchaseOrderListViewModel",
+        PurchasePaymentListViewModel: "Views/PurchasePayment/PurchasePaymentListViewModel",
         FixedAssetsListViewModel: "Views/FixedAssets/FixedAssetsListViewModel",
     }
 });
@@ -174,6 +175,7 @@ define([
     'CashListViewModel',
     'AccountsPayableListViewModel',
     'PurchaseOrderListViewModel',
+    'PurchasePaymentListViewModel',
     'FixedAssetsListViewModel',
     'Views/Common.js'
 ], function (
@@ -261,6 +263,7 @@ define([
     CashListViewModel,
     AccountsPayableListViewModel,
     PurchaseOrderListViewModel,
+    PurchasePaymentListViewModel,
     FixedAssetsListViewModel
 ) {
     return new function () {
@@ -1327,6 +1330,18 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/PurchaseOrder/PurchaseOrderList.html",
                         factory: PurchaseOrderListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "PurchasePaymentList":
+                    //采购付款
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/PurchasePayment/PurchasePaymentList.html",
+                        factory: PurchasePaymentListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }
