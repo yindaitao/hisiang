@@ -3,29 +3,29 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        BusinessPartnerModel: "Views/Models/BusinessPartnerModel",
-        BusinessPartnerViewModel: "Views/BusinessPartner/BusinessPartnerViewModel"
+        FixedAssetsModel: "Views/Models/FixedAssetsModel",
+        FixedAssetsViewModel: "Views/FixedAssets/FixedAssetsViewModel"
     },
 });
-define(['Enumerator', 'BusinessPartnerModel', 'BusinessPartnerViewModel'],
-    function (Enumerator, BusinessPartnerModel, BusinessPartnerViewModel) {
-        var BusinessPartnerListViewModel = function (app, options) {
+define(['Enumerator', 'FixedAssetsModel', 'FixedAssetsViewModel'],
+    function (Enumerator, FixedAssetsModel, FixedAssetsViewModel) {
+        var FixedAssetsListViewModel = function (app, options) {
             var self = this;
 
             //模块信息
-            self.myName = "BusinessPartnerListInfo";
+            self.myName = "FixedAssetsListInfo";
 
             //模块Id
             self.modelId = options.modelId;
 
             //Model
-            var myBusinessPartnerModel = new BusinessPartnerModel();
+            var myFixedAssetsModel = new FixedAssetsModel();
 
             //列表
-            self.BusinessPartnerListGridView = new MagicBox.GridView();
+            self.FixedAssetsListGridView = new MagicBox.GridView();
 
             //绑定对象到UI
-            self.BusinessPartnerList = ko.observableArray();
+            self.FixedAssetsList = ko.observableArray();
 
             //通用查询条件
             self.Conditions = [];
@@ -35,14 +35,14 @@ define(['Enumerator', 'BusinessPartnerModel', 'BusinessPartnerViewModel'],
                 try {
 
                     //gridView 初始化
-                    self.BusinessPartnerListGridView.initializer({
-                        objectName: "BusinessPartnerListGridView",
+                    self.FixedAssetsListGridView.initializer({
+                        objectName: "FixedAssetsListGridView",
                         tableId: self.modelId + "-gridview",
                     });
 
                     //gridView 加载数据状态
                     ko.computed(function () {
-                        var State = self.BusinessPartnerListGridView.loading();
+                        var State = self.FixedAssetsListGridView.loading();
                         if (State === false)
                             app.loading(false);
                         else
@@ -50,10 +50,10 @@ define(['Enumerator', 'BusinessPartnerModel', 'BusinessPartnerViewModel'],
                     });
 
                     //gridView 加载数据
-                    self.BusinessPartnerListGridView.dataLoading({
-                        url: "api/BusinessPartner/GetRecords",
-                        model: myBusinessPartnerModel.BusinessPartner,
-                        models: self.BusinessPartnerList,
+                    self.FixedAssetsListGridView.dataLoading({
+                        url: "api/FixedAssets/GetRecords",
+                        model: myFixedAssetsModel.FixedAssets,
+                        models: self.FixedAssetsList,
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: self.Conditions
@@ -74,7 +74,7 @@ define(['Enumerator', 'BusinessPartnerModel', 'BusinessPartnerViewModel'],
                 var args = {
                     modelId: options.modelId,
                 };
-                app.BusinessPartnerClose(args);
+                app.FixedAssetsClose(args);
             };
 
 
@@ -85,13 +85,13 @@ define(['Enumerator', 'BusinessPartnerModel', 'BusinessPartnerViewModel'],
                     var args = {
                         app: app,
                         Method: "Search",
-                        BusinessObjectName: "BusinessPartner",
-                        BusinessObjectType: BusinessPartnerViewModel,
-                        html: "Views/BusinessPartner/BusinessPartner.html",
-                        Models: self.BusinessPartnerList,
+                        BusinessObjectName: "FixedAssets",
+                        BusinessObjectType: FixedAssetsViewModel,
+                        html: "Views/FixedAssets/FixedAssets.html",
+                        Models: self.FixedAssetsList,
                         baseObject: value,
                         callback: function () {
-                            self.BusinessPartnerListGridView.refresh();
+                            self.FixedAssetsListGridView.refresh();
                         }
                     };
                     Common.Utilities.show(args);
@@ -107,16 +107,16 @@ define(['Enumerator', 'BusinessPartnerModel', 'BusinessPartnerViewModel'],
                 try {
                     app.loading(true);
                     //获取选中行的 DocEntry
-                    var BusinessPartner = self.BusinessPartnerListGridView.selectedRow;
-                    BusinessPartner.UIStatus("Delete");
-                    Common.Utilities.ajax("/api/BusinessPartner/Save", ko.toJSON(BusinessPartner), function (response) {
+                    var FixedAssets = self.FixedAssetsListGridView.selectedRow;
+                    FixedAssets.UIStatus("Delete");
+                    Common.Utilities.ajax("/api/FixedAssets/Save", ko.toJSON(FixedAssets), function (response) {
                         if (response.RecordCount >= 1) {
 
                             //gridView 加载数据
-                            self.BusinessPartnerListGridView.dataLoading({
-                                url: "api/BusinessPartner/GetRecords",
-                                model: myBusinessPartnerModel.BusinessPartner,
-                                models: self.BusinessPartnerList,
+                            self.FixedAssetsListGridView.dataLoading({
+                                url: "api/FixedAssets/GetRecords",
+                                model: myFixedAssetsModel.FixedAssets,
+                                models: self.FixedAssetsList,
                                 data: {
                                     LoadChildren: "NoLoad",
                                     Conditions: self.Conditions,
@@ -140,14 +140,14 @@ define(['Enumerator', 'BusinessPartnerModel', 'BusinessPartnerViewModel'],
                     app.loading(true);
                     var args = {
                         app: app,
-                        BusinessObjectName: "BusinessPartner",
-                        BusinessObjectType: BusinessPartnerViewModel,
-                        html: "Views/BusinessPartner/BusinessPartner.html",
+                        BusinessObjectName: "FixedAssets",
+                        BusinessObjectType: FixedAssetsViewModel,
+                        html: "Views/FixedAssets/FixedAssets.html",
                         Method: "New",//New And Search
-                        Models: self.BusinessPartnerList,
+                        Models: self.FixedAssetsList,
                         baseObject: null,
                         callback: function () {
-                            self.BusinessPartnerListGridView.refresh();
+                            self.FixedAssetsListGridView.refresh();
                         }
                     };
                     Common.Utilities.show(args);
@@ -169,10 +169,10 @@ define(['Enumerator', 'BusinessPartnerModel', 'BusinessPartnerViewModel'],
                     }
                     self.Conditions.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" });
                     //gridView 加载数据
-                    self.BusinessPartnerListGridView.dataLoading({
-                        url: "api/BusinessPartner/GetRecords",
-                        model: myBusinessPartnerModel.BusinessPartner,
-                        models: self.BusinessPartnerList,
+                    self.FixedAssetsListGridView.dataLoading({
+                        url: "api/FixedAssets/GetRecords",
+                        model: myFixedAssetsModel.FixedAssets,
+                        models: self.FixedAssetsList,
                         data: {
                             LoadChildren: "NoLoad",
                             Conditions: conds,
@@ -188,10 +188,10 @@ define(['Enumerator', 'BusinessPartnerModel', 'BusinessPartnerViewModel'],
                 try {
                     cons = Common.Utilities.ConnectConditions(self.Conditions, ko.toJS(cons));
                     //gridView 加载数据
-                    self.BusinessPartnerListGridView.dataLoading({
-                        url: "api/BusinessPartner/GetRecords",
-                        model: myBusinessPartnerModel.BusinessPartner,
-                        models: self.BusinessPartnerList,
+                    self.FixedAssetsListGridView.dataLoading({
+                        url: "api/FixedAssets/GetRecords",
+                        model: myFixedAssetsModel.FixedAssets,
+                        models: self.FixedAssetsList,
                         data: {
 
                             LoadChildren: "NoLoad",
@@ -207,7 +207,7 @@ define(['Enumerator', 'BusinessPartnerModel', 'BusinessPartnerViewModel'],
             self.exportEvent = function () {
                 try {
                     /* get array of arrays */
-                    var data = ko.toJS(self.BusinessPartnerList());
+                    var data = ko.toJS(self.FixedAssetsList());
 
                     Common.Utilities.downloadForJS(data);
 
@@ -218,5 +218,5 @@ define(['Enumerator', 'BusinessPartnerModel', 'BusinessPartnerViewModel'],
 
 
         }
-        return BusinessPartnerListViewModel;
+        return FixedAssetsListViewModel;
     });

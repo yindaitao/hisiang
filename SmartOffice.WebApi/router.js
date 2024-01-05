@@ -86,7 +86,7 @@
         CashListViewModel: "Views/Cash/CashListViewModel",
         AccountsPayableListViewModel: "Views/AccountsPayable/AccountsPayableListViewModel",
         PurchaseOrderListViewModel: "Views/PurchaseOrder/PurchaseOrderListViewModel",
-
+        FixedAssetsListViewModel: "Views/FixedAssets/FixedAssetsListViewModel",
     }
 });
 define([
@@ -174,6 +174,7 @@ define([
     'CashListViewModel',
     'AccountsPayableListViewModel',
     'PurchaseOrderListViewModel',
+    'FixedAssetsListViewModel',
     'Views/Common.js'
 ], function (
     ReimbursementRequestListViewModel,
@@ -259,7 +260,8 @@ define([
     FI_PrjItemListViewModel,
     CashListViewModel,
     AccountsPayableListViewModel,
-    PurchaseOrderListViewModel
+    PurchaseOrderListViewModel,
+    FixedAssetsListViewModel
 ) {
     return new function () {
         var self = this;
@@ -1325,6 +1327,18 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/PurchaseOrder/PurchaseOrderList.html",
                         factory: PurchaseOrderListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "FixedAssetsList":
+                    //固定资产
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/FixedAssets/FixedAssetsList.html",
+                        factory:FixedAssetsListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }

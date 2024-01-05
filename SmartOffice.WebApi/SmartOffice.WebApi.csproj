@@ -564,11 +564,11 @@
     <Content Include="Views\BD_AcctPeriod\BD_AcctPeriod.css" />
     <Content Include="Views\BD_AcctPeriod\BD_AcctPeriodList.html" />
     <Content Include="Views\BD_AcctPeriod\BD_AcctPeriodListViewModel.js" />
-    <Content Include="Views\FixedAssets\BusinessPartner.css" />
-    <Content Include="Views\FixedAssets\BusinessPartner.html" />
-    <Content Include="Views\FixedAssets\BusinessPartnerList.html" />
-    <Content Include="Views\FixedAssets\BusinessPartnerListViewModel.js" />
-    <Content Include="Views\FixedAssets\BusinessPartnerViewModel.js" />
+    <Content Include="Views\FixedAssets\FixedAssets.css" />
+    <Content Include="Views\FixedAssets\FixedAssets.html" />
+    <Content Include="Views\FixedAssets\FixedAssetsList.html" />
+    <Content Include="Views\FixedAssets\FixedAssetsListViewModel.js" />
+    <Content Include="Views\FixedAssets\FixedAssetsViewModel.js" />
     <Content Include="Views\Cash\Cash.css" />
     <Content Include="Views\Cash\Cash.html" />
     <Content Include="Views\Cash\CashList.html" />
@@ -1335,6 +1335,7 @@
     <Compile Include="Controllers\MagicBox.System\SerialNumberController.cs" />
     <Compile Include="Controllers\MagicBox.System\DataAuthorizationController.cs" />
     <Compile Include="Controllers\MagicBox.System\DepBaseAuthorizationController.cs" />
+    <Compile Include="Controllers\NewFixedAssets\FixedAssetsController.cs" />
     <Compile Include="Controllers\NewFixedAssets\PurchasePaymentController.cs" />
     <Compile Include="Controllers\NewFixedAssets\PurchaseOrderController.cs" />
     <Compile Include="Controllers\PePrePaymentController.cs" />
@@ -1463,6 +1464,7 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="components\MagicBox\gridView\img\" />
+    <Folder Include="Views\NewFolder1\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
