@@ -91,6 +91,7 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Finance", "Finance", "{2E26
 	ProjectSection(SolutionItems) = preProject
 		DataStructures\Finance\AccountingCompany.xml = DataStructures\Finance\AccountingCompany.xml
 		DataStructures\Finance\AccountsPayable.xml = DataStructures\Finance\AccountsPayable.xml
+		DataStructures\Finance\AdvanceReceive.xml = DataStructures\Finance\AdvanceReceive.xml
 		DataStructures\Finance\Bank.xml = DataStructures\Finance\Bank.xml
 		DataStructures\Finance\BankAccount.xml = DataStructures\Finance\BankAccount.xml
 		DataStructures\Finance\BD_AcctPeriod.xml = DataStructures\Finance\BD_AcctPeriod.xml

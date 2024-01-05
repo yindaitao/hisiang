@@ -221,6 +221,16 @@ namespace SmartOffice.Models
         /// </summary>
         System.String EmployeePersonName { get; set; }
 
+        /// <summary>
+        /// 是否记账
+        /// </summary>
+        Enumerator.emYesOrNo IsJE { get; set; }
+
+        /// <summary>
+        /// 财务凭证号
+        /// </summary>
+        System.String JournalEntry { get; set; }
+
         #endregion
     }
 }

@@ -23,6 +23,7 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:finalEvent">完 结</button>
                                 <!-- /ko -->
                                 <!-- ko if:(AdvanceReceive.Closed()==='Yes' && AdvanceReceive.DocStatus()==='Close'&&AdvanceReceive.Canceled()==='No') -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="text:AdvanceReceive.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent">记账</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:printEvent">打印</button>
                                 <!-- /ko -->
                                 <!-- /ko -->
