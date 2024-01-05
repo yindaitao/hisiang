@@ -1862,6 +1862,9 @@ define(['Enumerator', 'BusinessTravelModel', 'JournalEntryViewModel', 'FI_Journa
                                 { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
 
                             ];
+                            if (self.BusinessTravel.ReimbursementType() === 'Person') {
+                                conds.push({ FieldName: "IsPrivate", Operation: "EQUAL", ConditionValue: 'Y', Relationship: "AND" });
+                            }
                             if (conditions) {
                                 conds = conditions;
                             }

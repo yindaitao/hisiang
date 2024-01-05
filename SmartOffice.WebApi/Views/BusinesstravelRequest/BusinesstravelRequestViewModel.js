@@ -1753,6 +1753,9 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                 { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
 
                             ];
+                            if (self.BusinessTravelRequest.ReimbursementType() === 'Person') {
+                                conds.push({ FieldName: "IsPrivate", Operation: "EQUAL", ConditionValue: 'Y', Relationship: "AND" });
+                            }
                             if (conditions) {
                                 conds = conditions;
                             }

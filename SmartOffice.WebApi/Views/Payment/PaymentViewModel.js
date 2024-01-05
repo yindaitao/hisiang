@@ -2215,6 +2215,9 @@ define(['Enumerator', 'PaymentModel', 'JournalEntryViewViewModel', 'FI_JournalEn
                                 { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
 
                             ];
+                            if (self.Payment.ReimbursementType() === 'Person') {
+                                conds.push({ FieldName: "IsPrivate", Operation: "EQUAL", ConditionValue: 'Y', Relationship: "AND" });
+                            }
                             if (conditions) {
                                 conds = conditions;
                             }
