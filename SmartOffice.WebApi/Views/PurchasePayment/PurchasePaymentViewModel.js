@@ -82,8 +82,6 @@ define(['Enumerator', 'PurchasePaymentModel', 'JournalEntryViewModel', 'FI_Journ
                             if (self.PurchasePayment.Canceled() === "Yes"//单据已取消
                                 || self.PurchasePayment.DocStatus() === "Close"//单据已关闭
                                 || self.PurchasePayment.IsJE() === 'Yes' //已记账
-                                || self.PurchasePayment.IsPayment() === 'Yes'
-                                || self.PurchasePayment.Amount() !== self.PurchasePayment.OpenPurchasePaymentAmount()
                             ) {
                                 self.OrderDisable(true);
                             } else {
@@ -125,7 +123,7 @@ define(['Enumerator', 'PurchasePaymentModel', 'JournalEntryViewModel', 'FI_Journ
                                     self.sum.costAmountTotal((self.sum.costAmountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
                                     self.sum.AmountBeforeVatTotal((self.sum.AmountBeforeVatTotal() + Common.Convert.ToDouble(line.AmountBeforeVat())).Digits2());
                                     self.sum.AmountVatTotal((self.sum.AmountVatTotal() + Common.Convert.ToDouble(line.AmountVat())).Digits2());
-                                    self.sum.costQtyTotal((self.sum.costQtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
+                                    self.sum.costQtyTotal((self.sum.costQtyTotal() + Common.Convert.ToDouble(line.Qty())).Digits2());
                                 }
                                 //如果税率和金额不为空，计算不含税金额和税额
                                 if (!Common.Utilities.isEmpty(line.Amount()) && !Common.Utilities.isEmpty(line.VatRate())) {
@@ -200,39 +198,6 @@ define(['Enumerator', 'PurchasePaymentModel', 'JournalEntryViewModel', 'FI_Journ
 
             //事件处理
             {
-                //锁单
-                self.PaymentEvent = function () {
-                    
-                    app.message("是否确定已付款？", "YesNo", function (result) {
-                        if (result) {
-                            self.PurchasePayment.IsPayment("Yes");
-                            self.PurchasePayment.UpdatorId(app.user.userId());
-                            self.PurchasePayment.UpdateDate(new Date().format("yyyy-MM-dd"));
-                            self.PurchasePayment.UIStatus("Modify");
-                            self.PurchasePayment.OpenPurchasePaymentAmount(self.PurchasePayment.Amount());
-                            Common.Utilities.ajax("api/PurchasePayment/Save", ko.toJSON(self.PurchasePayment),
-                                //执行成功
-                                function (response) {
-                                    if (response.RecordCount >= 1) {
-
-                                        dataloading(response.data.DocEntry);
-                                        toastr.success('保存成功!');
-                                        app.loading(false);
-                                    }
-                                    else {
-                                        app.message(response.data);
-                                    }
-                                },
-                                //执行错误
-                                function (e) {
-                                    app.message(e);
-                                }
-                            );
-                        } else {
-                            toastr.error("付款失败");
-                        }
-                    });
-                };
 
                 //删除事件
                 self.cancelEvent = function () {

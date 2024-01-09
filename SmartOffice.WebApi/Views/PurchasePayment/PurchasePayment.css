@@ -1,28 +1,28 @@
 ﻿
-.ReimbursementList {
+.PurchasePaymentList {
     width: 850px;
 }
-.ReimbursementList-gridview {
+.PurchasePaymentList-gridview {
     height: 500px;
 }
 
-.Reimbursement-frame {
+.PurchasePayment-frame {
     width: 950px;
 }
 
-.Reimbursement-batch-frame {
+.PurchasePayment-batch-frame {
     width: 650px;
 }
 
-.ReimbursementLines-gridview {
+.PurchasePaymentLines-gridview {
     height: 150px;
 }
 
-.ReimbursementStatements-gridview {
+.PurchasePaymentStatements-gridview {
     height: 150px;
 }
 
-.ReimbursementImage {
+.PurchasePaymentImage {
     height: 92px !important;
     width: 92px !important;
 }
