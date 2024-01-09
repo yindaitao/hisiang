@@ -4,12 +4,11 @@
     paths: {
         Enumerator: "Common/Enumerator",
         PurchasePaymentModel: "Views/Models/PurchasePaymentModel",
-        PurchasePaymentViewModel: "Views/PurchasePayment/PurchasePaymentViewModel",
-        batchFinal: "Views/PurchasePayment/batchFinal",
+        PurchasePaymentViewModel: "Views/PurchasePayment/PurchasePaymentViewModel"
     },
 });
-define(['Enumerator', 'PurchasePaymentModel', 'PurchasePaymentViewModel', 'batchFinal'],
-    function (Enumerator, PurchasePaymentModel, PurchasePaymentViewModel, batchFinal) {
+define(['Enumerator', 'PurchasePaymentModel', 'PurchasePaymentViewModel'],
+    function (Enumerator, PurchasePaymentModel, PurchasePaymentViewModel) {
         var PurchasePaymentListViewModel = function (app, options) {
             var self = this;
 
@@ -29,10 +28,7 @@ define(['Enumerator', 'PurchasePaymentModel', 'PurchasePaymentViewModel', 'batch
             self.PurchasePaymentList = ko.observableArray();
 
             //通用查询条件
-            self.Conditions = [
-                //{ FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" }
-                //{ FieldName: "Code", Operation: "NOT_EQUAL", ConditionValue: "top" }
-            ];
+            self.Conditions = [];
 
             //ViewModel初始化
             self.initialize = function () {
@@ -52,11 +48,7 @@ define(['Enumerator', 'PurchasePaymentModel', 'PurchasePaymentViewModel', 'batch
                             app.loading(true);
                     });
 
-                    var cons = [
-                        { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                        { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                        { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" },
-                    ];
+                    var cons = [];
 
                     self.Conditions = cons;
 
