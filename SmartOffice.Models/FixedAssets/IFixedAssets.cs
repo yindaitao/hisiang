@@ -45,11 +45,11 @@ namespace SmartOffice.Models
         /// 外文名称
         /// </summary>
         System.String  ForeignName { get; set; }
-        
+
         /// <summary>
         /// 资产类别
         /// </summary>
-        System.String  AssetTypeCode { get; set; }
+        Enumerator.emAssetType AssetTypeCode { get; set; }
         
         /// <summary>
         /// 资产类别
@@ -105,12 +105,28 @@ namespace SmartOffice.Models
         /// 存放位置
         /// </summary>
         System.String  Location { get; set; }
-        
+
+
         /// <summary>
-        /// 存放部门
+        /// 所属公司Id
         /// </summary>
-        System.String  Department { get; set; }
-        
+        System.String InvCompanyId { get; set; }
+
+        /// <summary>
+        /// 记账公司
+        /// </summary>
+        System.String InvCompanyName { get; set; }
+
+        /// <summary>
+        /// 所属部门Id
+        /// </summary>
+        System.String InvOrganizationCode { get; set; }
+
+        /// <summary>
+        /// 所属部门名称
+        /// </summary>
+        System.String InvOrganizationName { get; set; }
+
         /// <summary>
         /// ref
         /// </summary>

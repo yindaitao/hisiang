@@ -1,25 +1,25 @@
 ﻿
-.BusinessPartnerList {
+.FixedAssetsList {
     width: 700px;
 }
 
-.BusinessPartnerList-gridview {
+.FixedAssetsList-gridview {
     height: 460px;
 }
 
-.BusinessPartner-frame {
+.FixedAssets-frame {
     width: 800px;
 }
 
-.BusinessPartnerLines-gridview {
+.FixedAssetImageLines-gridview {
     height: 150px;
 }
 
-.BusinessPartnerStatements-gridview {
+.FixedAssetsStatements-gridview {
     height: 150px;
 }
 
-.BusinessPartnerImage {
+.FixedAssetsImage {
     height: 92px !important;
     width: 92px !important;
 }

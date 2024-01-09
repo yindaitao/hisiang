@@ -176,16 +176,27 @@ namespace SmartOffice.Models
             set { this.SetPropertyValue<System.String>("ForeignName", value); }
         }
         
+        ///// <summary>
+        ///// 资产类别
+        ///// </summary>
+        //[PropertyMapping(FieldName = "AssetTypeCode", DbType = typeof(String))]
+        //public System.String AssetTypeCode
+        //{
+        //    get { return this.GetPropertyValue<System.String>("AssetTypeCode"); }
+        //    set { this.SetPropertyValue<System.String>("AssetTypeCode", value); }
+        //}
+
         /// <summary>
         /// 资产类别
         /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "AssetTypeCode", DbType = typeof(String))]
-        public System.String AssetTypeCode
+        public Enumerator.emAssetType AssetTypeCode
         {
-            get { return this.GetPropertyValue<System.String>("AssetTypeCode"); }
-            set { this.SetPropertyValue<System.String>("AssetTypeCode", value); }
+            get { return this.GetPropertyValue<Enumerator.emAssetType>("AssetTypeCode"); }
+            set { this.SetPropertyValue<Enumerator.emAssetType>("AssetTypeCode", value); }
         }
-        
+
         /// <summary>
         /// 资产类别
         /// </summary>
@@ -298,17 +309,47 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Location"); }
             set { this.SetPropertyValue<System.String>("Location", value); }
         }
-        
+
         /// <summary>
-        /// 存放部门
+        /// 所属公司Id
         /// </summary>
-        [PropertyMapping(FieldName = "Department", DbType = typeof(String))]
-        public System.String Department
+        [PropertyMapping(FieldName = "InvCompanyId", DbType = typeof(String))]
+        public System.String InvCompanyId
         {
-            get { return this.GetPropertyValue<System.String>("Department"); }
-            set { this.SetPropertyValue<System.String>("Department", value); }
+            get { return this.GetPropertyValue<System.String>("InvCompanyId"); }
+            set { this.SetPropertyValue<System.String>("InvCompanyId", value); }
         }
-        
+
+        /// <summary>
+        /// 记账公司
+        /// </summary>
+        [PropertyMapping(FieldName = "InvCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "AccountingCompany", ShowField = "ACName", LeftField = "InvCompanyId", RightField = "ACCode")]
+        public System.String InvCompanyName
+        {
+            get { return this.GetPropertyValue<System.String>("InvCompanyName"); }
+            set { this.SetPropertyValue<System.String>("InvCompanyName", value); }
+        }
+
+        /// <summary>
+        /// 部门编码
+        /// </summary>
+        [PropertyMapping(FieldName = "InvOrganizationCode", DbType = typeof(String))]
+        public System.String InvOrganizationCode
+        {
+            get { return this.GetPropertyValue<System.String>("InvOrganizationCode"); }
+            set { this.SetPropertyValue<System.String>("InvOrganizationCode", value); }
+        }
+
+        /// <summary>
+        /// 部门名称
+        /// </summary>
+        [PropertyMapping(FieldName = "InvOrganizationName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "InvOrganizationCode", RightField = "Code")]
+        public System.String InvOrganizationName
+        {
+            get { return this.GetPropertyValue<System.String>("InvOrganizationName"); }
+            set { this.SetPropertyValue<System.String>("InvOrganizationName", value); }
+        }
+
         /// <summary>
         /// ref
         /// </summary>

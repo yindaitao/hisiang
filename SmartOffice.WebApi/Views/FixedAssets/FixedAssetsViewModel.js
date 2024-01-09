@@ -3,24 +3,24 @@
     urlArgs: "bust=" + (new Date()).getTime(),
     paths: {
         Enumerator: "Common/Enumerator",
-        BusinessPartnerModel: "Views/Models/BusinessPartnerModel",
+        FixedAssetsModel: "Views/Models/FixedAssetsModel",
         ContractModel: "Views/Contract/ContractViewModel",
         
     },
 });
-define(['Enumerator', 'BusinessPartnerModel', 'ContractViewModel','ContractModel'],
-    function (Enumerator, BusinessPartnerModel, ContractViewModel, ContractModel) {
-        var BusinessPartnerViewModel = function (app, options) {
+define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel','ContractModel'],
+    function (Enumerator, FixedAssetsModel, ContractViewModel, ContractModel) {
+        var FixedAssetsViewModel = function (app, options) {
             var self = this;
 
             //对象名称
-            self.myName = "BusinessPartnerInfo";
+            self.myName = "FixedAssetsInfo";
 
             //对象的唯一Id
             self.modelId = options.modelId;
 
             //业务Model
-            var myModel = new BusinessPartnerModel();
+            var myModel = new FixedAssetsModel();
 
             //有需要保存的数据
             self.isSave = myModel.Status;
@@ -28,14 +28,14 @@ define(['Enumerator', 'BusinessPartnerModel', 'ContractViewModel','ContractModel
             //单据是否可编辑
             self.OrderEdit = ko.observable(false);
 
-            //收款核销
-            self.BusinessPartner = new myModel.BusinessPartner({});
+            //
+            self.FixedAssets = new myModel.FixedAssets({});
 
             //列表
-            self.BusinessPartnerLineGridView = new MagicBox.GridView();
+            self.FixedAssetsLineGridView = new MagicBox.GridView();
 
-            //合同列表
-            self.ContractListGridView = new MagicBox.GridView();
+            //单据是否可编辑
+            self.OrderDisable = ko.observable(false);
 
             //合同列表绑定ko
             self.ContractList = ko.observableArray([]);
@@ -51,7 +51,7 @@ define(['Enumerator', 'BusinessPartnerModel', 'ContractViewModel','ContractModel
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {
-                                    CreateNewObject(myModel.BusinessPartner, "", self.BusinessPartner);
+                                    CreateNewObject(myModel.FixedAssets, "", self.FixedAssets);
 
                                     flagData(true);
                                 }
@@ -62,15 +62,14 @@ define(['Enumerator', 'BusinessPartnerModel', 'ContractViewModel','ContractModel
                                         type: "Search",
                                         Parameter: {
                                             Conditions: [
-                                                { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: options.baseObject.BPCode() }
+                                                { FieldName: "AssetCode", Operation: "EQUAL", ConditionValue: options.baseObject.AssetCode() }
                                             ]
                                         }
                                     };
-                                    Common.Utilities.ajax("api/BusinessPartner/GetRecords", JSON.stringify(criteria), function (response) {
+                                    Common.Utilities.ajax("api/FixedAssets/GetRecords", JSON.stringify(criteria), function (response) {
                                         if (response.RecordCount >= 1) {
-                                            Common.Utilities.InitNewObject(myModel.BusinessPartner, response.data[0], self.BusinessPartner);
-
-                                            self.ContractListDataLoading();
+                                            Common.Utilities.InitNewObject(myModel.FixedAssets, response.data[0], self.FixedAssets);
+                                            
                                         }
                                         flagData(true);
                                     }, function (error) {
@@ -86,34 +85,32 @@ define(['Enumerator', 'BusinessPartnerModel', 'ContractViewModel','ContractModel
                     {
 
                         //gridView 初始化
-                        self.BusinessPartnerLineGridView.initializer({
-                            objectName: "BusinessPartnerLineGridView",
+                        self.FixedAssetsLineGridView.initializer({
+                            objectName: "FixedAssetsLineGridView",
                             tableId: self.modelId + "-gridview",
                             isNavigator: false,
-                            model: myModel.BusinessPartnerLine,
-                            models: self.BusinessPartner.BusinessPartnerLines,
+                            model: myModel.FixedAssetImageLine,
+                            models: self.FixedAssets.FixedAssetImageLines,
                         });
-
-                        //gridView 初始化 合同列表
-                        self.ContractListGridView.initializer({
-                            objectName: "ContractListGridView",
-                            tableId: self.modelId + "-contractlists-gridview",
-                            //isNavigator: false
-                            //model: myContractModel.Contract,
-                            //models: self.ContactList,
-                        });
-
 
                         //gridView 加载数据状态
                         ko.computed(function () {
-                            var State = self.BusinessPartnerLineGridView.loading();
+                            var State = self.FixedAssetsLineGridView.loading();
                             if (flagData() === true && State === false) {
+                                if (self.FixedAssets.Activated() === "No"//单据已取消
+                                ) {
+                                    self.OrderDisable(true);
+                                } else {
+                                    self.OrderDisable(false);
+
+                                }
                                 app.loading(false);
                             }
                             else {
                                 app.loading(true);
                             }
                         });
+                       
                     }
 
                     /*-------------------------------------------------------------*/
@@ -126,55 +123,6 @@ define(['Enumerator', 'BusinessPartnerModel', 'ContractViewModel','ContractModel
             /*=================================================================================================*/
 
 
-            self.ContractListDataLoading = function () {
-                try {
-                    var criteria = {
-                        type: "Search",
-                        Parameter: {
-                            Conditions: [
-                                { FieldName: "BaseEntry", Operation: "EQUAL", ConditionValue: self.BusinessPartner.BPCode(), Relationship: "AND" },
-                                { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'BusinessPartner', Relationship: "AND" },
-                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() }
-                            ]
-                        }
-                    };
-                    Common.Utilities.ajax("api/Contract/GetRecords", JSON.stringify(criteria), function (response) {
-                        if (response.RecordCount >= 1) {
-                            //
-                            ko.utils.arrayForEach(response.data, function (item, index) {
-                                self.ContractList.push(item);
-
-                            });
-                            /**/
-                        }
-
-                    }, function (error) {
-                        throw error;
-                    });
-
-                } catch (e) {
-                    /**/
-                }
-            };
-
-            //合同详情
-            self.showContractListDetail = function (line) {
-                try {
-                    app.loading(true);
-                    var args = {
-                        app: app,
-                        Method: "BusinessSeach",
-                        BusinessObjectName: "Contract",
-                        BusinessObjectType: ContractViewModel,
-                        html: "Views/Contract/Contract.html",
-                        Models: self.ContractList,
-                        baseObject: line
-                    };
-                    Common.Utilities.show(args);
-                } catch (e) {
-                    app.message(e);
-                }
-            };
 
 
             //关闭
@@ -185,12 +133,12 @@ define(['Enumerator', 'BusinessPartnerModel', 'ContractViewModel','ContractModel
                 if (self.isSave()) {
                     app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
                         if (result) {
-                            app.BusinessPartnerClose(args);
+                            app.FixedAssetsClose(args);
                         }
                     });
                 }
                 else {
-                    app.BusinessPartnerClose(args);
+                    app.FixedAssetsClose(args);
                 }
             };
             /*==============================================================================*/
@@ -199,6 +147,7 @@ define(['Enumerator', 'BusinessPartnerModel', 'ContractViewModel','ContractModel
             var CreateNewObject = function (jsModel, data, bindUIModel) {
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
                 bindUIModel.UIStatus("New");
+                getNewAssetCode();
                 bindUIModel.CreatorId(app.user.userId());
                 bindUIModel.Creator(app.user.userName());
                 bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
@@ -216,7 +165,7 @@ define(['Enumerator', 'BusinessPartnerModel', 'ContractViewModel','ContractModel
                         app.message("确认要作废此数据？", "YesNo", function (result) {
                             if (result) {
                                 app.loading(true);
-                                self.BusinessPartner.UIStatus("Delete");
+                                self.FixedAssets.UIStatus("Delete");
                                 self.saveEvent();
                             }
                         });
@@ -229,32 +178,32 @@ define(['Enumerator', 'BusinessPartnerModel', 'ContractViewModel','ContractModel
                 self.saveEvent = function (myself, event, callback) {
                     try {
                         app.loading(true);
-                        if (Common.Utilities.isEmpty(self.BusinessPartner.BPCode())) {
-                            app.message("请输入公司编码");
+                        if (Common.Utilities.isEmpty(self.FixedAssets.AssetCode())) {
+                            app.message("请输入资产编码");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.BusinessPartner.BPName())) {
-                            app.message("请输入公司名称");
+                        if (Common.Utilities.isEmpty(self.FixedAssets.AssetName())) {
+                            app.message("请输入资产名称");
                             return false;
                         }
                         //子对象删除行处理
                         DeleteDataList.forEach(function (line) {
-                            self.BusinessPartner.BusinessPartnerLines().push(line);
+                            self.FixedAssets.FixedAssetsLines().push(line);
                         });
 
 
-                        Common.Utilities.ajax("api/BusinessPartner/Save", ko.toJSON(self.BusinessPartner),
+                        Common.Utilities.ajax("api/FixedAssets/Save", ko.toJSON(self.FixedAssets),
                             //执行成功
                             function (response) {
                                 if (response.RecordCount >= 1) {
-                                    Common.Utilities.InitNewObject(myModel.BusinessPartner, response.data, self.BusinessPartner);
-                                    self.BusinessPartner.UIStatus("Modify");
+                                    Common.Utilities.InitNewObject(myModel.FixedAssets, response.data, self.FixedAssets);
+                                    self.FixedAssets.UIStatus("Modify");
                                     if (options.Method === "Search") {
                                         self.isSave(false);
                                         app.loading(false);
                                     }
                                     else {
-                                        options.Models.splice(0, 0, new myModel.BusinessPartner(response.data));
+                                        options.Models.splice(0, 0, new myModel.FixedAssets(response.data));
                                         self.isSave(false);
                                     }
                                     toastr.success('保存成功!');
@@ -277,10 +226,23 @@ define(['Enumerator', 'BusinessPartnerModel', 'ContractViewModel','ContractModel
                     }
                 };
 
+                //获取一个新编码
+                self.getNewAssetCodeEvent = function () {
+                    getNewAssetCode();
+                }
+
+                var getNewAssetCode = function () {
+                    try {
+                        var newCode = Common.Utilities.ajaxAsync("api/FixedAssets/GetAssetCode", null);
+                        self.FixedAssets.AssetCode(newCode);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
                 //添加事件
                 self.newEvent = function () {
                     try {
-                        CreateNewObject(myModel.BusinessPartner, "", self.BusinessPartner);
+                        CreateNewObject(myModel.FixedAssets, "", self.FixedAssets);
                     } catch (e) {
                         app.message(e);
                     }
@@ -294,12 +256,22 @@ define(['Enumerator', 'BusinessPartnerModel', 'ContractViewModel','ContractModel
                     //添加行
                     self.newLineEvent = function () {
                         try {
-                            self.BusinessPartnerLineGridView.addRow({
-                                BPCode: self.BusinessPartner.BPCode(),
-                                LineNum: Common.Utilities.GetNextLineNum(self.BusinessPartner.BusinessPartnerLines().concat(DeleteDataList)),
-                                VisibleOrder: Common.Utilities.GetNextLineNum(self.BusinessPartner.BusinessPartnerLines().concat(DeleteDataList)),
-                                UIStatus: "New"
+                            self.FixedAssetsLineGridView.addRow({
+                                AssetCode: self.FixedAssets.AssetCode(),
+                                CompanyId: "seajet",
+                                LineNum: Common.Utilities.GetNextLineNum(self.FixedAssets.FixedAssetImageLines().concat(DeleteDataList)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.FixedAssets.FixedAssetImageLines().concat(DeleteDataList)),
+                                UploadDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
+                                UploadUserId: app.user.userId(),
+                                UploadUser: app.user.userName(),
+                                Imgs: "",
+                                ImgName: "",
+                                UIStatus: "New",
+                                ObjectType: "FixedAssets"
                             });
+                            if (self.FixedAssets.UIStatus() === "Original")
+                                self.FixedAssets.UIStatus("Modify");
+                            self.isSave(true);
                         } catch (e) {
                             app.message(e);
                         }
@@ -309,7 +281,7 @@ define(['Enumerator', 'BusinessPartnerModel', 'ContractViewModel','ContractModel
                     //删除行-销售订单行
                     self.deleteLineEvent = function () {
                         try {
-                            var line = self.BusinessPartnerLineGridView.selectedRow;
+                            var line = self.FixedAssetsLineGridView.selectedRow;
                             if (Common.Utilities.isEmpty(line)) {
                                 app.message("未选中任何行");
                                 return;
@@ -318,50 +290,13 @@ define(['Enumerator', 'BusinessPartnerModel', 'ContractViewModel','ContractModel
                             if (line.UIStatus() !== "New") {
                                 line.UIStatus("Delete");
                                 DeleteDataList.push(line);
-                                self.BusinessPartner.UIStatus("Modify");
+                                self.FixedAssets.UIStatus("Modify");
                             }
                             self.isSave(true);
-                            self.BusinessPartnerLineGridView.deleteRow();
+                            self.FixedAssetsLineGridView.deleteRow();
                         } catch (e) {
                             app.message(e);
                         }
-                    }
-                }
-
-                //获取一个新编码
-                self.getNewCodeEvent = function () {
-                    try {
-                        var newCcde = Common.Utilities.ajaxAsync("api/BusinessPartner/GetNewCode", null);
-                        self.BusinessPartner.BPCode(newCcde);
-                    } catch (e) {
-                        app.message(e);
-                    }
-                }
-
-                //添加合同
-                self.NewContractEvent = function () {
-                    try {
-                        var bpn = self.BusinessPartner.BPName();
-                        var bpc = self.BusinessPartner.BPCode();
-                        var bpsn = self.BusinessPartner.ShortName();
-                        var basetype = "BusinessPartner";
-                        var obje = { bpn: bpn, bpc: bpc, bpsn: bpsn, basetype: basetype };
-                        app.loading(true);
-                        var args = {
-                            app: app,
-                            BusinessObjectName: "Contract",
-                            BusinessObjectType: ContractViewModel,
-                            html: "Views/Contract/Contract.html",
-                            Method: "BusinessPartner",//New And Search
-                            Models: self.ContractList,
-                            baseObject: obje,
-                            callback: function () {
-                                //self.ContactListGridView.refresh();
-                            }
-                        };
-                        Common.Utilities.show(args);
-                    } catch (e) {
-                        app.message(e);
                     }
                 }
             }
@@ -469,6 +404,99 @@ define(['Enumerator', 'BusinessPartnerModel', 'ContractViewModel','ContractModel
                     };
                 }
 
+                /////////////所属部门/////////////////////////////////////////////////////////
+                {
+                    //选择部门
+                    self.selectDepartmentEvent = function (obj) {
+                        try {
+                            app.loading(true);
+                            var treeId = "#" + self.modelId + "-Organizationtree";
+                            MagicBox.Tree.initializer(treeId);
+                            var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
+                            //使用正则全部匹配
+                            var reg = new RegExp("HtmlStringTemplate", "g");
+                            var newString = self.modelId;
+                            htmlContent = htmlContent.replace(reg, newString);
+
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: [
+                                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
+                                    ],
+                                },
+                            };
+
+                            var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTree", criteria);
+                            var organizationUser = ko.mapping.fromJS(result);
+
+                            var args = {
+                                init: {
+                                    title: "组织机构",
+                                    data: {
+                                        organizationUser: organizationUser,
+                                    },
+                                    htmlContent: htmlContent
+                                },
+                                bindEventHandle: {
+                                    confirm: function () {
+                                        var thisSelf = this;
+                                        var element = $(treeId + ".tree .selectedItem");
+                                        var line = ko.dataFor(element[0]);
+                                        obj.InvOrganizationCode(line.code());
+                                        obj.InvOrganizationName(line.name());
+                                        thisSelf.closing();
+                                    },
+                                    cancel: function () {
+                                        var thisSelf = this;
+                                        thisSelf.closing();
+                                    }
+                                }
+                            };
+                            Common.message.ShowCustomer(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+
+                    //清理选择部门
+                    self.changeDepartmentEvent = function (obj, value) {
+                        if (Common.Utilities.isEmpty(value)) {
+                            obj.InvOrganizationCode(null);
+                            obj.InvOrganizationName(null);
+                            return;
+                        }
+                        app.loading(true);
+                        var conditions = [
+                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                            { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
+                        ];
+                        //获取执行人
+                        var criteria = {
+                            type: "Search",
+                            Parameter: {
+                                LoadChildren: "NoLoad",
+                                Conditions: conditions,
+                            },
+                        };
+                        var response = Common.Utilities.ajaxAsync("api/Organization/GetOrganizations", criteria);
+                        if (response.RecordCount >= 1) {
+                            if (response.RecordCount === 1) {
+                                obj.InvOrganizationCode(response.data[0].Code);
+                                obj.InvOrganizationName(response.data[0].Name);
+                                app.loading(false);
+                            } else {
+                                self.selectDepartmentEvent(obj, conditions);
+                            }
+                        } else {
+                            obj.InvOrganizationCode(null);
+                            obj.InvOrganizationName(null);
+                            app.message("您输入的值不存在，请重新输入");
+                        }
+                    }
+                }
                 {
                     //汇报对象
                     self.selectBankEvent = function (obj, conditions) {
@@ -543,5 +571,5 @@ define(['Enumerator', 'BusinessPartnerModel', 'ContractViewModel','ContractModel
             }
 
         };
-        return BusinessPartnerViewModel;
+        return FixedAssetsViewModel;
     });

@@ -74,7 +74,7 @@ define(['Enumerator', 'FixedAssetsModel', 'FixedAssetsViewModel'],
                 var args = {
                     modelId: options.modelId,
                 };
-                app.FixedAssetsClose(args);
+                app.FixedAssetsListClose(args);
             };
 
 

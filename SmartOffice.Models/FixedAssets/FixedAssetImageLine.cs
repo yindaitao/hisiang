@@ -82,21 +82,73 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Remarks"); }
             set { this.SetPropertyValue<System.String>("Remarks", value); }
         }
-        
+
         /// <summary>
-        /// 存储路径
+        /// 付费的客户公司
         /// </summary>
-        [PropertyMapping(FieldName = "ImagePath", DbType = typeof(String))]
-        public System.String ImagePath
+        [PropertyMapping(FieldName = "CompanyId", DbType = typeof(String), IsLink = true, LinkTable = "ReimbursementRequest", ShowField = "CompanyId", LeftField = "DocEntry", RightField = "DocEntry")]
+        public System.String CompanyId
         {
-            get { return this.GetPropertyValue<System.String>("ImagePath"); }
-            set { this.SetPropertyValue<System.String>("ImagePath", value); }
+            get { return this.GetPropertyValue<System.String>("CompanyId"); }
+            set { this.SetPropertyValue<System.String>("CompanyId", value); }
         }
-        
+
         /// <summary>
-        /// UI状态
+        /// 上传时间
         /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
+        [PropertyMapping(FieldName = "UploadDate", DbType = typeof(DateTime))]
+        public System.DateTime? UploadDate
+        {
+            get { return this.GetPropertyValue<System.DateTime?>("UploadDate"); }
+            set { this.SetPropertyValue<System.DateTime?>("UploadDate", value); }
+        }
+
+        /// <summary>
+        /// 上传人Id
+        /// </summary>
+        [PropertyMapping(FieldName = "UploadUserId", DbType = typeof(Int32))]
+        public System.Int32 UploadUserId
+        {
+            get { return this.GetPropertyValue<System.Int32>("UploadUserId"); }
+            set { this.SetPropertyValue<System.Int32>("UploadUserId", value); }
+        }
+
+        /// <summary>
+        /// 上传人名称
+        /// </summary>
+        [PropertyMapping(FieldName = "UploadUser", DbType = typeof(String), IsLink = true, LinkTable = "User", ShowField = "UserName", LeftField = "UploadUserId", RightField = "UserId")]
+        public System.String UploadUser
+        {
+            get { return this.GetPropertyValue<System.String>("UploadUser"); }
+            set { this.SetPropertyValue<System.String>("UploadUser", value); }
+        }
+
+        /// <summary>
+        /// 附件名称
+        /// </summary>
+        [PropertyMapping(FieldName = "ImgName", DbType = typeof(String))]
+        public System.String ImgName
+        {
+            get { return this.GetPropertyValue<System.String>("ImgName"); }
+            set { this.SetPropertyValue<System.String>("ImgName", value); }
+        }
+
+        /// <summary>
+        /// 附件路径
+        /// </summary>
+        [PropertyMapping(FieldName = "Imgs", DbType = typeof(String))]
+        public System.String Imgs
+        {
+            get { return this.GetPropertyValue<System.String>("Imgs"); }
+            set { this.SetPropertyValue<System.String>("Imgs", value); }
+        }
+
+
+            /// <summary>
+            /// UI状态
+            /// </summary>
+            [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         public Enumerator.emUIStatus UIStatus
         {
             get

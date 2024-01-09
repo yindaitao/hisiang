@@ -114,20 +114,95 @@ define([], function () {
 				}
 			}, self.Remarks);
 			
-			//存储路径
-			self.ImagePath = ko.observable(entity.ImagePath);
-			self.ImagePath.subscribe(function (oldValue) {
+			//付费的客户公司
+			self.CompanyId = ko.observable(entity.CompanyId);
+			self.CompanyId.subscribe(function (oldValue) {
 				//todo
-			}, self.ImagePath, "beforeChange");
-			self.ImagePath.subscribe(function (newValue) {
+			}, self.CompanyId, "beforeChange");
+			self.CompanyId.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
+					if (self.UIStatus() === "Original") {
 						self.UIStatus("Modify");
 						self.Status(true);
 						myModel.Status(true);
 					}
 				}
-			}, self.ImagePath);
+			}, self.CompanyId);
+
+			//上传时间
+			self.UploadDate = ko.observable(entity.UploadDate);
+			self.UploadDate.subscribe(function (oldValue) {
+				//todo
+			}, self.UploadDate, "beforeChange");
+			self.UploadDate.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.UploadDate);
+
+			//上传人Id
+			self.UploadUserId = ko.observable(entity.UploadUserId);
+			self.UploadUserId.subscribe(function (oldValue) {
+				//todo
+			}, self.UploadUserId, "beforeChange");
+			self.UploadUserId.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.UploadUserId);
+
+			//上传人名称
+			self.UploadUser = ko.observable(entity.UploadUser);
+			self.UploadUser.subscribe(function (oldValue) {
+				//todo
+			}, self.UploadUser, "beforeChange");
+			self.UploadUser.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.UploadUser);
+
+			//附件名称
+			self.ImgName = ko.observable(entity.ImgName);
+			self.ImgName.subscribe(function (oldValue) {
+				//todo
+			}, self.ImgName, "beforeChange");
+			self.ImgName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ImgName);
+
+			//附件路径
+			self.Imgs = ko.observable(entity.Imgs);
+			self.Imgs.subscribe(function (oldValue) {
+				//todo
+			}, self.Imgs, "beforeChange");
+			self.Imgs.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Imgs);
 					
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
@@ -577,21 +652,66 @@ define([], function () {
 					}
 				}
 			}, self.Location);
-			
-			//存放部门
-			self.Department = ko.observable(entity.Department);
-			self.Department.subscribe(function (oldValue) {
+
+			//记账公司Id
+			self.InvCompanyId = ko.observable(entity.InvCompanyId);
+			self.InvCompanyId.subscribe(function (oldValue) {
 				//todo
-			}, self.Department, "beforeChange");
-			self.Department.subscribe(function (newValue) {
+			}, self.InvCompanyId, "beforeChange");
+			self.InvCompanyId.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
-					if (self.UIStatus() === "Original"){
+					if (self.UIStatus() === "Original") {
 						self.UIStatus("Modify");
 						self.Status(true);
 						myModel.Status(true);
 					}
 				}
-			}, self.Department);
+			}, self.InvCompanyId);
+
+			//记账公司
+			self.InvCompanyName = ko.observable(entity.InvCompanyName);
+			self.InvCompanyName.subscribe(function (oldValue) {
+				//todo
+			}, self.InvCompanyName, "beforeChange");
+			self.InvCompanyName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.InvCompanyName);
+			
+			//所属部门Id
+			self.InvOrganizationCode = ko.observable(entity.InvOrganizationCode);
+			self.InvOrganizationCode.subscribe(function (oldValue) {
+				//todo
+			}, self.InvOrganizationCode, "beforeChange");
+			self.InvOrganizationCode.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.InvOrganizationCode);
+
+			//所属部门名称
+			self.InvOrganizationName = ko.observable(entity.InvOrganizationName);
+			self.InvOrganizationName.subscribe(function (oldValue) {
+				//todo
+			}, self.InvOrganizationName, "beforeChange");
+			self.InvOrganizationName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.InvOrganizationName);
 			
 			//ref
 			self.ref1 = ko.observable(entity.ref1);

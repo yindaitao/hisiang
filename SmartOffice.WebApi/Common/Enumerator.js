@@ -830,5 +830,13 @@ var Enumerator = {
         { Code: "北京竟成国际物流有限公司", Value: "北京竟成国际物流有限公司", Name: "北京竟成", },
         { Code: "上海恺韦翔供应链管理有限公司", Value: "上海恺韦翔供应链管理有限公司", Name: "上海恺韦翔", },
     ]),
+
+    //资产类别（汽车，电子，家具，房屋建筑物）
+    emTripType: ko.observableArray([
+        { Code: "Automobile", Value: "A", Name: "汽车", },
+        { Code: "Electron", Value: "E", Name: "电子", },
+        { Code: "Furniture", Value: "F", Name: "家具", },
+        { Code: "Building", Value: "B", Name: "房屋建筑物", },
+    ]),
 };
 

@@ -75,9 +75,9 @@ namespace SmartOffice.BusinessLogic
             con.ConditionValue = entity.AssetName;
             con.Relationship = Relationship.AND;
             con = cri.Conditions.New();
-            con.FieldName = "CompanyId";
+            con.FieldName = "InvCompanyId";
             con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = entity.CompanyId;
+            con.ConditionValue = entity.InvCompanyId;
             var result = parser.Search<FixedAssets>(cri);
             if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
             var FixedAssets = result.BusinessObjects.FirstOrDefault();
