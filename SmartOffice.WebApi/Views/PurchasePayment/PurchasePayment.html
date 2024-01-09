@@ -83,10 +83,10 @@
                                         </div>
                                         <div class="row">
                                             <div class="col-sm-2">
-                                                <label class="control-label">付款日期</label>
+                                                <label class="control-label">需支付</label>
                                             </div>
                                             <div class="col-sm-10">
-                                                <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="采购付款日期" data-bind="value:PurchasePayment.DocDate,valueUpdate:'afterkeydown'" />
+                                                <input class="form-control input-text input-xs" type="text" disabled="disabled" placeholder="需支付金额" data-bind="value:PurchasePayment.Amount,valueUpdate:'afterkeydown'" />
                                             </div>
                                         </div>
                                         <div class="row">
@@ -294,7 +294,7 @@
                                                 </my-fileuri>
                                             </div>
                                         </div>
-                                        <div class="col-sm-4">
+                                        <!--<div class="col-sm-4">
                                             <div class="col-sm-8">
                                                 <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-IsWaitInvoice',
                                                           bindTrueValue:'Yes',
@@ -302,7 +302,7 @@
                                                           bindTitle:'后补发票'">
                                                 </my-inputcheckbox>
                                             </div>
-                                        </div>
+                                        </div>-->
                                     </div>
 
                                 </div>
@@ -341,31 +341,31 @@
                                                         <th width="30" data-bind="text:$index()+1"></th>
 
                                                         <td width="100">
-                                                            <input type="text" class="input-xs" data-bind="value:ItemCode,valueUpdate:'afterkeydown'">
+                                                            <input type="text" class="input-xs" disabled data-bind="value:ItemCode,valueUpdate:'afterkeydown'">
                                                         </td>
                                                         <td width="100">
-                                                            <input type="text" class="input-xs" data-bind="value:ItemName,valueUpdate:'afterkeydown'">
+                                                            <input type="text" class="input-xs" disabled data-bind="value:ItemName,valueUpdate:'afterkeydown'">
                                                         </td>
                                                         <td width="70">
-                                                            <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'">
+                                                            <input type="text" class="input-xs" disabled data-bind="value:Amount,valueUpdate:'afterkeydown'">
                                                         </td>
                                                         <td width="40">
-                                                            <input type="text" class="input-xs" data-bind="value:Qty,valueUpdate:'afterkeydown'">
+                                                            <input type="text" class="input-xs" disabled data-bind="value:Qty,valueUpdate:'afterkeydown'">
                                                         </td>
                                                         <td width="70">
-                                                            <input type="text" class="input-xs" data-bind="value:AmountTotal,valueUpdate:'afterkeydown'">
+                                                            <input type="text" class="input-xs" disabled data-bind="value:AmountTotal,valueUpdate:'afterkeydown'">
                                                         </td>
                                                         <td width="60">
-                                                            <input type="text" class="input-xs" data-bind="value:VatRate,valueUpdate:'afterkeydown',enable:$parent.OrderDisable()===false" />
+                                                            <input type="text" class="input-xs" disabled data-bind="value:VatRate,valueUpdate:'afterkeydown'" />
                                                         </td>
                                                         <td width="80">
-                                                            <input type="text" class="input-xs" data-bind="value:AmountBeforeVat,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false" />
+                                                            <input type="text" class="input-xs" disabled data-bind="value:AmountBeforeVat,valueUpdate:'afterkeydown'" />
                                                         </td>
                                                         <td width="60">
-                                                            <input type="text" class="input-xs" data-bind="value:AmountVat,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false" />
+                                                            <input type="text" class="input-xs" disabled data-bind="value:AmountVat,valueUpdate:'afterkeydown'" />
                                                         </td>
                                                         <td width="100">
-                                                            <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'">
+                                                            <input type="text" class="input-xs" disabled data-bind="value:Remarks,valueUpdate:'afterkeydown'">
                                                         </td>
                                                     </tr>
                                                 </tbody>
@@ -385,43 +385,29 @@
                         </div>
                         <hr />
                         <div class="row">
-                            <div class="col-sm-8">
-                                <div class="col-sm-6">
-                                    <div class="row">
-                                        <div class="col-sm-12">
-                                            <label class="control-label">凭单备注</label>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-sm-12">
-                                            <textarea class="form-control input-xs" rows="3" data-bind="value:PurchasePayment.Remarks,valueUpdate:'afterkeydown'" placeholder="凭单备注"></textarea>
-                                        </div>
+                            <div class="col-sm-6">
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <label class="control-label">凭单备注</label>
                                     </div>
                                 </div>
-                                <div class="col-sm-6">
-                                    <div class="row">
-                                        <div class="col-sm-12">
-                                            <label class="control-label">其他提示</label>
-                                        </div>
-                                    </div>
-                                    <div class="row">
-                                        <div class="col-sm-12">
-                                            <textarea class="form-control input-xs" rows="3" data-bind="value:PurchasePayment.OperatingRemarks,valueUpdate:'afterkeydown'" placeholder="其他提示"></textarea>
-                                        </div>
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <textarea class="form-control input-xs" rows="3" data-bind="value:PurchasePayment.Remarks,valueUpdate:'afterkeydown'" placeholder="凭单备注"></textarea>
                                     </div>
                                 </div>
                             </div>
-                            <div class="col-md-4" data-bind="allDisable:OrderDisable">
-                                <!-- ko if:PurchasePayment.CostTypeType() !== 'BackupCash' -->
+                            <div class="col-sm-6">
                                 <div class="row">
-                                    <div class="col-sm-4">
-                                        <label class="control-label">需支付金额</label>
-                                    </div>
-                                    <div class="col-sm-8">
-                                        <input class="form-control input-xs" type="text" placeholder="需支付金额" data-bind="value:PurchasePayment.Amount,disable:true">
+                                    <div class="col-sm-12">
+                                        <label class="control-label">其他提示</label>
                                     </div>
                                 </div>
-                                <!-- /ko -->
+                                <div class="row">
+                                    <div class="col-sm-12">
+                                        <textarea class="form-control input-xs" rows="3" data-bind="value:PurchasePayment.OperatingRemarks,valueUpdate:'afterkeydown'" placeholder="其他提示"></textarea>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>

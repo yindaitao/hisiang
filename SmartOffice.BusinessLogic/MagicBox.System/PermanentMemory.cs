@@ -816,6 +816,7 @@ namespace MagicBox.BusinessLogic
                                         newItem.Amount = item.Amount;
                                         newItem.AmountBeforeVat = item.AmountBeforeVat;
                                         newItem.AmountVat = item.AmountVat;
+                                        newItem.AmountTotal = item.AmountTotal;
                                         newItem.ItemCode = item.ItemCode;
                                         newItem.ItemName = item.ItemName;
                                         newItem.Qty = item.Qty;
