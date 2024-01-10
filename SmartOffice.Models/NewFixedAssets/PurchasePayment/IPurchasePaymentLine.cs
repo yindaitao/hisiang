@@ -2,7 +2,7 @@ using System;
 using MagicBox;
 using MagicBox.Core;
 
-namespace SmartOffice.Models.Models
+namespace SmartOffice.Models
 {
     /// <summary>
     /// 付款单明细

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using MagicBox.Core;
 
-namespace SmartOffice.Models.Models
+namespace SmartOffice.Models
 {
     /// <summary>
     /// 付款单明细集合
