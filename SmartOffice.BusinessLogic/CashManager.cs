@@ -828,6 +828,81 @@ namespace SmartOffice.BusinessLogic
                                     //var PePreResult = AutoReceipt(Pepre, currentUserId, parser);
                                     //if (PePreResult.RecordCount < 0) throw new Exception(PePreResult.data.ToString());
                                     break;
+                                case "PurchasePayment":
+                                    var cri_Pur = new Criteria();
+                                    var con_Pur = cri_Pur.Conditions.New();
+                                    con_Pur.FieldName = "DocEntry";
+                                    con_Pur.Operation = emOperateSymbol.EQUAL;
+                                    con_Pur.ConditionValue = line.BaseEntry;
+                                    con_Pur.Relationship = Relationship.AND;
+                                    var res_Pur = parser.Search<PurchasePayment>(cri_Pur);
+                                    if (res_Pur.ResultFlag == false) throw new Exception(res_Pur.ResultMessage);
+                                    var Pur = res_Pur.BusinessObjects.FirstOrDefault();
+                                    if (Pur.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                                    {
+                                        int lineIndex = Entity.CashLines.IndexOf(line);
+                                        throw new Exception($"第【{lineIndex + 1}】行 已作废，请确认");
+                                    }
+                                    Pur.PayType = Entity.PayType;
+                                    Pur.PaymentType = Entity.PaymentType;
+                                    Pur.VoucherNo = Entity.VoucherNo;
+                                    Pur.PayDate = Entity.PayDate;
+                                    Pur.BankCode = Entity.BankCode;
+                                    Pur.BankAccount = Entity.BankAccount;
+                                    Pur.CommiessionCurrency = Entity.CommiessionCurrency;
+                                    if (Entity.CashLines.IndexOf(line) == 0)
+                                    {
+                                        Pur.Commiession = Entity.Commiession == null ? 0 : (decimal)Entity.Commiession;
+                                    }
+                                    Pur.Attachments = Entity.Attachments;
+                                    Pur.PayDate = Entity.PayDate;
+                                    Pur.BPCode = Entity.BPCode;
+                                    Pur.Bank = Entity.Bank;
+                                    Pur.AccountCode = Entity.AccountCode;
+                                    Pur.AccountName = Entity.AccountName;
+                                    Pur.Currency = Entity.Currency;
+                                    Pur.PaymentType = Entity.PaymentType;
+
+                                    Pur.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                                    Pur.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                    Pur.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                                    Pur.FinalState = Enumerator.emFinalState.Finish;
+                                    var savePur = parser.Save<PurchasePayment>(Pur);
+                                    if (savePur.ResultFlag == false) { throw new Exception("错误:" + savePur.ResultMessage); }
+                                    //生成资产卡片
+                                    foreach (var item in Pur.PurchasePaymentLines) {
+                                        var newObj = new FixedAssets();
+                                        newObj.Activated = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                        newObj.AssetCode = item.ItemCode;
+                                        newObj.AssetName = item.ItemName;
+                                        newObj.Qty = item.Qty;
+                                        newObj.APC = (decimal)item.AmountBeforeVat;//原值=不含税总额
+                                        newObj.SalvageVal = (decimal)item.AmountBeforeVat * 5/100;//残值 = 原值 * 0.05
+                                        newObj.OrDpAcc = 0;
+                                        newObj.CreatorId = Pur.CreatorId;
+                                        newObj.CreateDate = new DateTime();
+                                        newObj.CompanyId = Pur.CompanyId;
+                                        newObj.InvCompanyId = Pur.InvCompanyId;
+                                        var resFix = parser.Save<IFixedAssets>(newObj);
+                                        if (resFix.ResultFlag == false) throw new Exception(resFix.ResultMessage);
+                                    }
+
+                                    //回写对应申请单据
+                                    var criPur = new Criteria();
+                                    var conPur = criPur.Conditions.New();
+                                    conPur.FieldName = "DocEntry";
+                                    conPur.Operation = emOperateSymbol.EQUAL;
+                                    conPur.ConditionValue = Pur.BaseEntry;
+                                    conPur.Relationship = Relationship.AND;
+                                    var resPur = parser.Search<IPurchaseOrder>(criPur);
+                                    if (resPur.ResultFlag == false) throw new Exception(resPur.ResultMessage);
+                                    var ReiPur = resPur.BusinessObjects.FirstOrDefault();
+                                    ReiPur.Attachments = Pur.Attachments;
+                                    ReiPur.FinalState = Enumerator.emFinalState.Finish;
+                                    ReiPur.PayDate = Pur.PayDate;
+                                    var secResultPur = parser.Save<IPurchaseOrder>(ReiPur);
+                                    if (secResultPur.ResultFlag == false) { throw new Exception("错误:" + secResultPur.ResultMessage); }
+                                    break;
                             }
                         }
                     }
