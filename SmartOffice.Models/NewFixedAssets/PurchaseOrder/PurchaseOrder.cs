@@ -5,7 +5,7 @@ using System.Text;
 using MagicBox;
 using MagicBox.Core;
 
-namespace SmartOffice.Models.Models
+namespace SmartOffice.Models
 {
     /// <summary>
     /// 采购申请
