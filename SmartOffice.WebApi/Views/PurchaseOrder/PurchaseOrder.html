@@ -205,7 +205,7 @@
 
                             <div class="row">
                                 <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
-                                    <li  class="active">
+                                    <li class="active">
                                         <a href="#HtmlStringTemplate-ApprovalTemplate-tabinfo">采购明细</a>
                                     </li>
                                 </ul>
@@ -225,7 +225,7 @@
                                                         <thead>
                                                             <tr>
                                                                 <th width="30">#</th>
-                                                                <th width="100">资产编码</th>
+                                                                <th width="160">资产编码</th>
                                                                 <th width="100">资产名称</th>
                                                                 <th width="70">含税单价</th>
                                                                 <th width="40">数量</th>
@@ -239,8 +239,19 @@
                                                         <tbody data-bind="foreach:PurchaseOrder.PurchaseOrderLines">
                                                             <tr>
                                                                 <th width="30" data-bind="text:$index()+1"></th>
-                                                                <td width="100">
-                                                                    <input type="text" class="input-xs" data-bind="value:ItemCode,valueUpdate:'afterkeydown'">
+                                                                <td width="160">
+                                                                    <div class="row">
+                                                                        <div class="col-sm-4">
+                                                                            <input type="text" class="input-xs" data-bind="value:ItemCode,valueUpdate:'afterkeydown,disable:true'">
+                                                                        </div>
+                                                                        <div class="col-sm-3">
+                                                                            <span class="input-group-btn inputselectbox-btn-group">
+                                                                                <button type="button" class="btn btn-xs btn-default btn-glyphicon" data-bind="click:$parent.getNewAssetCodeEvent.bind($data,$data)">
+                                                                                    <i class="glyphicon glyphicon-search"></i>
+                                                                                </button>
+                                                                            </span>
+                                                                        </div>
+                                                                    </div>
                                                                 </td>
                                                                 <td width="100">
                                                                     <input type="text" class="input-xs" data-bind="value:ItemName,valueUpdate:'afterkeydown'">

@@ -407,6 +407,20 @@ define(['Enumerator', 'PurchaseOrderModel'],
                     }
                 };
 
+                //获取一个新编码
+                self.getNewAssetCodeEvent = function (line) {
+                    getNewAssetCode(line);
+                }
+
+                var getNewAssetCode = function (line) {
+                    try {
+                        var newCode = Common.Utilities.ajaxAsync("api/FixedAssets/GetAssetCode", null);
+                        line.ItemCode(newCode);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+
                 //gridview(采购明细)添加行删除行处理
                 {
                     //被删除行的集合
