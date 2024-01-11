@@ -34,6 +34,9 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel','ContractModel'],
             //列表
             self.FixedAssetsLineGridView = new MagicBox.GridView();
 
+            //列表
+            self.FixedAssetsLineGridView2 = new MagicBox.GridView();
+
             //单据是否可编辑
             self.OrderDisable = ko.observable(false);
 
@@ -92,7 +95,15 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel','ContractModel'],
                             model: myModel.FixedAssetImageLine,
                             models: self.FixedAssets.FixedAssetImageLines,
                         });
-
+                        //gridView 初始化
+                        self.FixedAssetsLineGridView2.initializer({
+                            objectName: " FixedAssetsLineGridView2",
+                            tableId: self.modelId + "-gridview2",
+                            isNavigator: false,
+                            model: myModel.FixedAssetDepreclationLine,
+                            models: self.FixedAssets.FixedAssetDepreclationLines,
+                        });
+                       
                         //gridView 加载数据状态
                         ko.computed(function () {
                             var State = self.FixedAssetsLineGridView.loading();

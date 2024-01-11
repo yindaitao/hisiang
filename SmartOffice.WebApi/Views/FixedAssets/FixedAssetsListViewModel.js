@@ -106,7 +106,7 @@ define(['Enumerator', 'FixedAssetsModel', 'FixedAssetsViewModel'],
             self.deleteEvent = function () {
                 try {
                     app.loading(true);
-                    //获取选中行的 DocEntry
+                    //获取选中行的 
                     var FixedAssets = self.FixedAssetsListGridView.selectedRow;
                     FixedAssets.UIStatus("Delete");
                     Common.Utilities.ajax("/api/FixedAssets/Save", ko.toJSON(FixedAssets), function (response) {

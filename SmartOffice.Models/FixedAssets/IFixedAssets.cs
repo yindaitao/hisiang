@@ -159,7 +159,12 @@ namespace SmartOffice.Models
         /// 资产图片存储集合
         /// </summary>
         IFixedAssetImageLines FixedAssetImageLines { get; }
-		
+
+        /// <summary>
+        /// 折旧运行明细集合
+        /// </summary>
+        IFixedAssetDepreclationLines FixedAssetDepreclationLines { get; }
+
         #endregion
     }
 }

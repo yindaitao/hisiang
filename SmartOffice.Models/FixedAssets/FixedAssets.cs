@@ -1,3 +1,4 @@
+using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -456,17 +457,28 @@ namespace SmartOffice.Models
         /// 资产图片存储集合
         /// </summary>
         public IFixedAssetImageLines FixedAssetImageLines { get { return _FixedAssetImageLines; } }
-        
+        /// <summary>
+        /// 折旧运行明细集合
+        /// </summary>
+        private IFixedAssetDepreclationLines _FixedAssetDepreclationLines;
+        /// <summary>
+        /// 折旧运行明细集合
+        /// </summary>
+        public IFixedAssetDepreclationLines FixedAssetDepreclationLines { get { return _FixedAssetDepreclationLines; } }
+
         #endregion
         /// <summary>
         /// 资产主数据构造函数
         /// </summary>
         public FixedAssets()
         {
-            
-            _FixedAssetImageLines = new FixedAssetImageLines(this);            
+
+            _FixedAssetImageLines = new FixedAssetImageLines(this);
             base.SetPropertyValue<IFixedAssetImageLines>("FixedAssetImageLines", _FixedAssetImageLines);
-            
+
+            _FixedAssetDepreclationLines = new FixedAssetDepreclationLines(this);
+            base.SetPropertyValue<IFixedAssetDepreclationLines>("FixedAssetDepreclationLines", _FixedAssetDepreclationLines);
+
             this.ObjectType = "FixedAssets";
         }
     }
