@@ -231,6 +231,7 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.WindowsServices
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "FixedAssets", "FixedAssets", "{1A527E94-EA2C-472D-9DEF-A278F91AE21C}"
 	ProjectSection(SolutionItems) = preProject
+		View_Depreclation.xml = View_Depreclation.xml
 		DataStructures\FixedAssets\固定资产.xml = DataStructures\FixedAssets\固定资产.xml
 		DataStructures\FixedAssets\折旧运行.xml = DataStructures\FixedAssets\折旧运行.xml
 		DataStructures\FixedAssets\科目确定.xml = DataStructures\FixedAssets\科目确定.xml
