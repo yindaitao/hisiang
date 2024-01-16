@@ -454,6 +454,8 @@
     <Compile Include="NewFixedAssets\PurchasePayment\PurchasePayment.cs" />
     <Compile Include="NewFixedAssets\PurchasePayment\PurchasePaymentLine.cs" />
     <Compile Include="NewFixedAssets\PurchasePayment\PurchasePaymentLines.cs" />
+    <Compile Include="NewFixedAssets\View_Depreclation\IView_Depreclation.cs" />
+    <Compile Include="NewFixedAssets\View_Depreclation\View_Depreclation.cs" />
     <Compile Include="Notice\INotice.cs" />
     <Compile Include="Notice\INoticeLine.cs" />
     <Compile Include="Notice\INoticeLines.cs" />

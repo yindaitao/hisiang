@@ -1344,6 +1344,7 @@
     <Compile Include="Controllers\NewFixedAssets\FixedAssetsController.cs" />
     <Compile Include="Controllers\NewFixedAssets\PurchasePaymentController.cs" />
     <Compile Include="Controllers\NewFixedAssets\PurchaseOrderController.cs" />
+    <Compile Include="Controllers\NewFixedAssets\View_DepreclationController.cs" />
     <Compile Include="Controllers\PePrePaymentController.cs" />
     <Compile Include="Controllers\PePrePaymentRequestController.cs" />
     <Compile Include="Controllers\PropertyController.cs" />
