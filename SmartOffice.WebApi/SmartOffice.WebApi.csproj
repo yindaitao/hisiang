@@ -666,6 +666,7 @@
     <Content Include="Views\Models\JESimulationDataModel.js" />
     <Content Include="Views\Models\JournalEntryModel.js" />
     <Content Include="Views\Models\LeaveJobRequestModel.js" />
+    <Content Include="Views\Models\DepreclationModel.js" />
     <Content Include="Views\Models\PePrePaymentModel.js" />
     <Content Include="Views\Models\PePrePaymentRequestModel.js" />
     <Content Include="Views\Models\PurchaseOrderModel.js" />
@@ -708,6 +709,9 @@
     <Content Include="Views\BankAccount\BankAccount.css" />
     <Content Include="Views\BankAccount\BankAccount.html" />
     <Content Include="Views\BankAccount\BankAccount.js" />
+    <Content Include="Views\Depreclation\Depreclation.css" />
+    <Content Include="Views\Depreclation\Depreclation.html" />
+    <Content Include="Views\Depreclation\DepreclationViewModel.js" />
     <Content Include="Views\PurchaseOrder\PurchaseOrder.css" />
     <Content Include="Views\PurchaseOrder\PurchaseOrder.html" />
     <Content Include="Views\PurchaseOrder\PurchaseOrderList.html" />
@@ -1341,6 +1345,7 @@
     <Compile Include="Controllers\MagicBox.System\SerialNumberController.cs" />
     <Compile Include="Controllers\MagicBox.System\DataAuthorizationController.cs" />
     <Compile Include="Controllers\MagicBox.System\DepBaseAuthorizationController.cs" />
+    <Compile Include="Controllers\NewFixedAssets\DepreclationController.cs" />
     <Compile Include="Controllers\NewFixedAssets\FixedAssetsController.cs" />
     <Compile Include="Controllers\NewFixedAssets\PurchasePaymentController.cs" />
     <Compile Include="Controllers\NewFixedAssets\PurchaseOrderController.cs" />
@@ -1471,7 +1476,6 @@
   </ItemGroup>
   <ItemGroup>
     <Folder Include="components\MagicBox\gridView\img\" />
-    <Folder Include="Views\NewFolder1\" />
   </ItemGroup>
   <PropertyGroup>
     <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>

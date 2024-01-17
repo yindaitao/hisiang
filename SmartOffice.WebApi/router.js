@@ -88,6 +88,7 @@
         PurchaseOrderListViewModel: "Views/PurchaseOrder/PurchaseOrderListViewModel",
         PurchasePaymentListViewModel: "Views/PurchasePayment/PurchasePaymentListViewModel",
         FixedAssetsListViewModel: "Views/FixedAssets/FixedAssetsListViewModel",
+        DepreclationViewModel: "Views/Depreclation/DepreclationViewModel",
     }
 });
 define([
@@ -177,6 +178,7 @@ define([
     'PurchaseOrderListViewModel',
     'PurchasePaymentListViewModel',
     'FixedAssetsListViewModel',
+    'DepreclationViewModel',
     'Views/Common.js'
 ], function (
     ReimbursementRequestListViewModel,
@@ -264,7 +266,8 @@ define([
     AccountsPayableListViewModel,
     PurchaseOrderListViewModel,
     PurchasePaymentListViewModel,
-    FixedAssetsListViewModel
+    FixedAssetsListViewModel,
+    DepreclationViewModel
 ) {
     return new function () {
         var self = this;
@@ -1354,6 +1357,18 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/FixedAssets/FixedAssetsList.html",
                         factory:FixedAssetsListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "Depreclation":
+                    //折旧运行
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Depreclation/Depreclation.html",
+                        factory: DepreclationViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }
