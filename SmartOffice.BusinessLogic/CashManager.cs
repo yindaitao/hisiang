@@ -877,8 +877,8 @@ namespace SmartOffice.BusinessLogic
                                         newObj.AssetName = item.ItemName;
                                         newObj.Qty = item.Qty;
                                         newObj.APC = (decimal)item.AmountBeforeVat;//原值=不含税总额
-                                        newObj.SalvageVal = (decimal)item.AmountBeforeVat * 5/100;//残值 = 原值 * 0.05
-                                        newObj.OrDpAcc = 0;
+                                        newObj.SalvageVal = Math.Round((decimal)item.AmountBeforeVat * 5 / 100,2);//残值 = 原值 * 0.05
+                                        newObj.OrDpAcc = newObj.APC - newObj.SalvageVal;
                                         newObj.CreatorId = Pur.CreatorId;
                                         newObj.CreateDate = new DateTime();
                                         newObj.CompanyId = Pur.CompanyId;
