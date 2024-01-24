@@ -111,9 +111,9 @@
                                     <div class="col-sm-3">
                                         <div class="input-class">
                                             <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox2'
-                                                       ,bindSelectType:'Month'
+                                                             ,bindSelectType:'Month'
                                                        ,bindField:FixedAssets.DprStartData,bindTitle:'折旧开始日期'"
-                                                             >
+                                                           >
                                             </my-inputdatebox>
                                         </div>
                                     </div>
@@ -142,10 +142,10 @@
                                     </div>
                                     <div class="col-sm-3">
                                         <div class="input-class">
-                                            <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox3'
-                                                       ,bindSelectType:'Month'
-                                                       ,bindField:FixedAssets.DprEndData,bindTitle:'折旧结束日期'"
-                                                             >
+                                            <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox3',
+                                                             bindSelectType:'Month',
+                                                       bindField:FixedAssets.DprEndData,bindTitle:'折旧结束日期'"
+                                                            >
                                             </my-inputdatebox>
                                         </div>
                                     </div>
@@ -204,7 +204,7 @@
                                         </my-inputselectbox>
                                     </div>
                                 </div>
-                                </div>
+                            </div>
                         </div>
                         <div class="row">
 
@@ -295,29 +295,26 @@
                                         <div id="HtmlStringTemplate-fixedAssets-depreclation" class="tab-pane fade">
                                             <div class="panel-tab">
                                                 <div class="row">
-                                                    <div id="HtmlStringTemplate-gridview2" class="ReimbursementLines-gridview">
+                                                    <div id="HtmlStringTemplate-gridview2" class="FixedAssetImageLines-gridview">
                                                         <table>
                                                             <thead>
                                                                 <tr>
                                                                     <th width="30">#</th>
-                                                                    <th width="70">会计年度</th>
-                                                                    <th width="80">会计期间</th>
+                                                                    <th width="80">折旧运行月份</th>
                                                                     <th width="100">折旧金额</th>
                                                                     <th width="120">结转金额</th>
                                                                     <th width="150">备注</th>
                                                                 </tr>
                                                             </thead>
-                                                            <tbody data-bind="foreach:FixedAssets.FixedAssetDepreclationLines">
+                                                            <tbody data-bind="foreach:FixedAssetDepreclationLineList">
                                                                 <tr>
                                                                     <td width="30" data-bind="text:$index()+1"></td>
-                                                                    <td width="100" data-bind="text:AcctYear"></td>
-                                                                    <td width="100" data-bind="text:AcctPeriod"></td>
-                                                                    <td width="80" data-bind="text:AcctPeriod"></td>
+                                                                    <td width="100" data-bind="text:DepreclationDate"></td>
+                                                                    <td width="80" data-bind="text:DepreciationAmount"></td>
                                                                     <td width="100" data-bind="text:DepreciationAmount"></td>
-                                                                    <td width="150" data-bind="text:CarryoverAmount"></td>
+                                                                    <td width="150" data-bind="text:Remarks"></td>
                                                                 </tr>
                                                             </tbody>
-                                                            
                                                         </table>
                                                     </div>
                                                 </div>
