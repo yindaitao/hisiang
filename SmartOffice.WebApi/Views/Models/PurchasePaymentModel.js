@@ -203,6 +203,36 @@ define([], function () {
 					}
 				}
 			}, self.Qty);
+
+			//发票类型
+			self.VatCode = ko.observable(entity.VatCode);
+			self.VatCode.subscribe(function (oldValue) {
+				//todo
+			}, self.VatCode, "beforeChange");
+			self.VatCode.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.VatCode);
+
+			//发票类型名称
+			self.VatName = ko.observable(entity.VatName);
+			self.VatName.subscribe(function (oldValue) {
+				//todo
+			}, self.VatName, "beforeChange");
+			self.VatName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.VatName);
 			
 			//税率
 			self.VatRate = ko.observable(entity.VatRate);

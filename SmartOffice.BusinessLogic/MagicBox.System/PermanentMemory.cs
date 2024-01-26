@@ -821,6 +821,7 @@ namespace MagicBox.BusinessLogic
                                         newItem.ItemName = item.ItemName;
                                         newItem.Qty = item.Qty;
                                         newItem.VatRate = item.VatRate;
+                                        newItem.VatCode = item.VatCode;
                                     }
                                     var result = parser.Save<IPurchasePayment>(newObj);
                                     if (result.ResultFlag == false) throw new Exception(result.ResultMessage);

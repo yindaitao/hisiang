@@ -145,7 +145,27 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32?>("Qty"); }
             set { this.SetPropertyValue<System.Int32?>("Qty", value); }
         }
-        
+
+        /// <summary>
+        /// 发票类型
+        /// </summary>
+        [PropertyMapping(FieldName = "VatCode", DbType = typeof(String), DefaultValue = "1")]
+        public System.String VatCode
+        {
+            get { return this.GetPropertyValue<System.String>("VatCode"); }
+            set { this.SetPropertyValue<System.String>("VatCode", value); }
+        }
+
+        /// <summary>
+        /// 发票类型名称
+        /// </summary>
+        [PropertyMapping(FieldName = "VatName", DbType = typeof(String), IsLink = true, LinkTable = "Vat", ShowField = "Name", LeftField = "VatCode", RightField = "Code")]
+        public System.String VatName
+        {
+            get { return this.GetPropertyValue<System.String>("VatName"); }
+            set { this.SetPropertyValue<System.String>("VatName", value); }
+        }
+
         /// <summary>
         /// 税率
         /// </summary>

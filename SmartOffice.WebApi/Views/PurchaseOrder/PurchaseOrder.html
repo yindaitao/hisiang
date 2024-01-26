@@ -230,6 +230,7 @@
                                                                 <th width="70">含税单价</th>
                                                                 <th width="40">数量</th>
                                                                 <th width="70">含税总价</th>
+                                                                <th width="180">发票类型</th>
                                                                 <th width="60">税率</th>
                                                                 <th width="80">不含税总额</th>
                                                                 <th width="60">总税额</th>
@@ -264,6 +265,15 @@
                                                                 </td>
                                                                 <td width="70">
                                                                     <input type="text" class="input-xs" data-bind="value:AmountTotal,valueUpdate:'afterkeydown'">
+                                                                </td>
+                                                                <td width="180">
+                                                                    <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-VatName-'+($index()+1)
+                                                                                   ,bindField:VatName
+                                                                                   ,bindTitle:'发票类型'
+                                                                                   ,selectEvent:$parent.selectedVatEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeVatEvent.bind($data,$data)
+                                                                                   ,enable:($parent.OrderDisable()===false)">
+                                                                    </my-inputselectbox>
                                                                 </td>
                                                                 <td width="60">
                                                                     <input type="text" class="input-xs" data-bind="value:VatRate,valueUpdate:'afterkeydown',enable:$parent.OrderDisable()===false" />

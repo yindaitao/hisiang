@@ -25,7 +25,17 @@ namespace SmartOffice.Models
         /// 数量
         /// </summary>
         System.Int32?  Qty { get; set; }
-        
+
+        /// <summary>
+        /// 发票类型
+        /// </summary>
+        System.String VatCode { get; set; }
+
+        /// <summary>
+        /// 发票类型名称
+        /// </summary>
+        System.String VatName { get; set; }
+
         /// <summary>
         /// 税率
         /// </summary>
