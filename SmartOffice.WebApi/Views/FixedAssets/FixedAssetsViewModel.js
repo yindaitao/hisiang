@@ -5,10 +5,10 @@
         Enumerator: "Common/Enumerator",
         FixedAssetsModel: "Views/Models/FixedAssetsModel",
         ContractModel: "Views/Contract/ContractViewModel",
-        
+
     },
 });
-define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel','ContractModel'],
+define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
     function (Enumerator, FixedAssetsModel, ContractViewModel, ContractModel) {
         var FixedAssetsViewModel = function (app, options) {
             var self = this;
@@ -33,7 +33,7 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel','ContractModel'],
 
             //列表
             self.FixedAssetsLineGridView = new MagicBox.GridView();
-          
+
             //列表
             self.FixedAssetsLineGridView2 = new MagicBox.GridView();
 
@@ -48,7 +48,7 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel','ContractModel'],
                     /*-------------------------------------------------------------*/
                     //初始化数据
                     {
-                      
+
 
                         switch (options.Method) {
                             case "New"://创建新订单
@@ -60,9 +60,9 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel','ContractModel'],
                                 break;
                             case "Search"://根据单据号加载
                                 {
-                                    
-                                        dataloading();
-                                    
+
+                                    dataloading();
+
                                 }
                                 break;
                         }
@@ -88,7 +88,7 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel','ContractModel'],
                             model: myModel.FixedAssetDepreclationLine,
                             models: self.FixedAssetDepreclationLineList,
                         });
-                       
+
                         //gridView 加载数据状态
                         ko.computed(function () {
                             var State = self.FixedAssetsLineGridView.loading();
@@ -130,6 +130,28 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel','ContractModel'],
                 Common.Utilities.ajax("api/FixedAssets/GetRecords", JSON.stringify(criteria), function (response) {
                     if (response.RecordCount >= 1) {
                         Common.Utilities.InitNewObject(myModel.FixedAssets, response.data[0], self.FixedAssets);
+
+                        // 获取折旧开始日期
+                        var currentDate = new Date(self.FixedAssets.DprStartData());
+                        //// 要添加的月数
+                        var monthsToAdd = 12 * self.FixedAssets.UsefulLife() - 1; // 用使用年限计算
+
+                        //// 更新日期对象
+                        currentDate.setMonth(currentDate.getMonth() + parseInt(monthsToAdd));
+
+                        var month = 0;
+                        if (currentDate.getMonth() + 1 < 10) {
+                            month = "0" + (currentDate.getMonth() + 1);
+                        } else {
+                            month = currentDate.getMonth() + 1;
+                        }
+                        var date = 0;
+                        if (currentDate.getDate() < 10) {
+                            date = "0" + currentDate.getDate();
+                        } else {
+                            date = currentDate.getDate();
+                        }
+                        self.FixedAssets.DprEndData(currentDate.getFullYear() + "-" + month + "-" + date);
                         //加载折旧明细
                         self.FixedAssetsLineGridView2.dataLoading({
                             url: "api/View_Depreclation/GetRecords",
@@ -145,23 +167,14 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel','ContractModel'],
                                 ]
                             },
                         });
+                        
 
                     }
                     flagData(true);
                 }, function (error) {
                     throw error;
                 });
-                // 获取折旧开始日期
-                //var currentDate = new Date(self.FixedAssets.DprStartData());
-                //// 要添加的月数
-                //var monthsToAdd = 36; // 这里设置为3年
 
-                //// 更新日期对象
-                //currentDate.setMonth(currentDate.getMonth() + parseInt(monthsToAdd));
-
-                //// 输出结果
-                //console.log("原始日期：" + currentDate.toLocaleString());
-                //console.log("新的年月：" + (currentDate.getFullYear()) + "年" + (currentDate.getMonth() + 1) + "月");
             }
 
             //关闭
@@ -340,10 +353,10 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel','ContractModel'],
                 }
             }
 
-            
 
 
-            
+
+
 
             //漏斗事件
             {
@@ -592,7 +605,7 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel','ContractModel'],
                                     obj.Bank(response.data[0].BankName);
                                 } else {
                                     self.selectBankEvent(obj, conditions);
-                                } 
+                                }
                             } else {
                                 obj.Bank(null);
                                 app.message("您输入的值不存在，请重新输入");
