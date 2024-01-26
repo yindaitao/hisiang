@@ -17,6 +17,7 @@
       <Field Name="InvOrganizationCode" Description="所属部门Id" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
       <Field Name="InvOrganizationName" Description="所属部门名称" DbType="nvarchar" PSize="100" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Organization" ShowField="Name" LeftField="InvOrganizationCode"  RightField="Code"/>
       <Field Name="DepreciationAmount" Description="折旧金额" DbType="numeric(19,6)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+      <Field Name="LineStatus" Description="状态" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="Remarks" Description="备注" DbType="ntext" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
     </Table>
   </TableStructure>

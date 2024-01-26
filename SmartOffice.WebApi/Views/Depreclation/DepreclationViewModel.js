@@ -137,7 +137,8 @@ define(['Enumerator', 'DepreclationModel'],
                             data: {
                                 LoadChildren: "NoLoad",
                                 Conditions: [
-                                    { FieldName: "DepreclationDate", Operation: "EQUAL", ConditionValue: value.substr(0, 4)},
+                                    { FieldName: "DepreclationDate", Operation: "EQUAL", ConditionValue: value.substr(0, 7), Relationship: "AND" },
+                                    { FieldName: "LineStatus", Operation: "EQUAL", ConditionValue:"N"  }
                                 ]
                             },
                         });
@@ -149,95 +150,6 @@ define(['Enumerator', 'DepreclationModel'],
 
                 self.IsDelete = ko.observable(false);
                 var DeleteDataList3 = [];
-              
-
-                //导入数据
-                self.importEvent = function (files, gridViewId) {
-                    
-                    try {
-                        var file = files[0];
-                        var reader = new FileReader();
-                        app.loading(true);
-
-                        reader.onload = function (e) {
-                            try {
-                                var data = e.target.result;
-
-                                var wb = XLSX.read(btoa(Common.Utilities.fixdata(data)), {//手动转化
-                                    type: 'base64'
-                                });
-                                //wb.SheetNames[0]是获取Sheets中第一个Sheet的名字
-                                //wb.Sheets[Sheet名]获取第一个Sheet的数据
-                                self.cn = 0;
-                                var dataList = XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]]);
-                                var recordCount = dataList.length;
-                                for (var i = 0; i < recordCount; i++) {
-                                    var line = dataList[i];
-                                    if (Common.Utilities.isEmpty(line["姓名"])) {
-                                        app.message("EXCEL表中不存在【姓名】数据列，请检查");
-                                        return;
-                                    }
-
-                                    var newLine = self.DepreclationGridView.addRow({
-                                        CreatorId: app.user.userId(),
-                                        Creator: app.user.userName(),
-                                        CreateDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
-                                        UIStatus: "New",
-                                        EmployeeId: '',
-                                        EmployeeName: line['姓名'],
-                                        Quantity: parseFloat(line["数量"]),
-                                        Amount: parseFloat(line["金额"].replace(',', '')),
-                                        Year: self.currentYearMonth().substr(0, 4),
-                                        Month: self.currentYearMonth().substr(self.currentYearMonth().length - 2, 2),
-                                        Remarks: line['备注']
-                                    }, false);
-
-                                    var EmployeeName = line["姓名"];
-
-                                    var conditions = [
-                                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                                    ];
-                                    if (Common.Utilities.isEmpty(EmployeeName) === false) {
-                                        conditions.push({ FieldName: "EmployeeName", Operation: "CONTAIN", ConditionValue: EmployeeName, Relationship: "AND" });
-                                    }
-                                    //获取分支机构
-                                    var criteria = {
-                                        type: "Search",
-                                        Parameter: {
-                                            LoadChildren: "NoLoad",
-                                            Conditions: conditions
-                                        }
-                                    };
-                                    var requestData = {
-                                        newLine: newLine,
-                                        RecordCount: recordCount
-                                    };
-                                    Common.Utilities.ajaxWithData("api/Employee/GetRecords", criteria, requestData, function (response, requestData) {
-                                        if (response.RecordCount >= 1) {
-                                            requestData.newLine.EmployeeId(response.data[0].EmployeeId);
-                                            requestData.newLine.EmployeeName(response.data[0].EmployeeName);
-                                        }
-                                    }, function (e) {
-                                        app.message(e);
-                                    });
-                                }
-                            }
-                            catch (e) {
-                                app.message(e);
-                            }
-                        };
-
-                        reader.onloadend = function (arg1) {
-                            console.log(arg1);
-                            app.loading(false);
-                        };
-
-                        reader.readAsArrayBuffer(file);
-
-                    } catch (e) {
-                        app.message(e);
-                    }
-                };
 
                 //保存
                 self.saveEvent = function () {
@@ -255,10 +167,10 @@ define(['Enumerator', 'DepreclationModel'],
                         if (self.IsDelete() === false) {
                             var isReturn = false;
                             ko.utils.arrayForEach(handleDataList, function (item, index) {
-                                if (Common.Utilities.isEmpty(item.Quantity()) || Common.Utilities.isEmpty(item.Amount())) {
-                                    toastr.warning("数量或金额不能为空！！");
-                                    isReturn = true;
-                                }
+                                //if (Common.Utilities.isEmpty(item.Quantity()) || Common.Utilities.isEmpty(item.Amount())) {
+                                //    toastr.warning("数量或金额不能为空！！");
+                                //    isReturn = true;
+                                //}
                             });
                             if (isReturn) {
                                 app.loading(false);
@@ -296,7 +208,9 @@ define(['Enumerator', 'DepreclationModel'],
                                 return;
                             }
 
-                            conds.push({ FieldName: columnName.Code, Operation: "EQUAL", ConditionValue: fieldValue, Relationship: "AND" });
+                            conds.push({ FieldName: columnName.Code, Operation: "EQUAL", ConditionValue: fieldValue, Relationship: "AND" },
+                                { FieldName: "LineStatus", Operation: "EQUAL", ConditionValue: "N" }
+                            );
 
                         }
                         ko.utils.arrayForEach(conds, function (item, index) {
@@ -305,15 +219,15 @@ define(['Enumerator', 'DepreclationModel'],
 
                         //gridView 加载数据
                         self.DepreclationGridView.dataLoading({
-                            url: "api/Depreclation/GetRecords",
-                            model: myDepreclationModel.Depreclation,
+                            url: "api/View_Depreclation/GetRecords",
+                            model: myModel.Depreclation,
                             models: self.DepreclationList,
                             data: {
                                 LoadChildren: "NoLoad",
                                 Conditions: conds,
-                                Sorts: [
-                                    { FieldName: "DocEntry", type: "Descending" }
-                                ]
+                                //Sorts: [
+                                //    { FieldName: "AssetCode", type: "Descending" }
+                                //]
                             }
                         });
                     } catch (e) {
@@ -328,30 +242,17 @@ define(['Enumerator', 'DepreclationModel'],
                         //gridView 加载数据
                         self.DepreclationGridView.dataLoading({
                             url: "api/Depreclation/GetRecords",
-                            model: myDepreclationModel.Depreclation,
+                            model: myModel.Depreclation,
                             models: self.DepreclationList,
                             data: {
 
                                 LoadChildren: "NoLoad",
                                 Conditions: cons,
-                                Sorts: [
-                                    { FieldName: "DocEntry", type: "Descending" }
-                                ]
+                                //Sorts: [
+                                //    { FieldName: "AssetCode", type: "Descending" }
+                                //]
                             },
                         });
-                    } catch (e) {
-                        app.message(e);
-                    }
-                }
-
-                //导出
-                self.exportEvent = function () {
-                    try {
-                        /* get array of arrays */
-                        var data = ko.toJS(self.DepreclationList());
-
-                        Common.Utilities.downloadForJS(data);
-
                     } catch (e) {
                         app.message(e);
                     }

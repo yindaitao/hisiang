@@ -56,11 +56,11 @@ define([], function () {
 			}, self.DocEntry);
 			
 			//资产代码
-			self.AssetCode = ko.observable(entity.AssetCode);
-			self.AssetCode.subscribe(function (oldValue) {
+			self.ItemCode = ko.observable(entity.ItemCode);
+			self.ItemCode.subscribe(function (oldValue) {
 				//todo
-			}, self.AssetCode, "beforeChange");
-			self.AssetCode.subscribe(function (newValue) {
+			}, self.ItemCode, "beforeChange");
+			self.ItemCode.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -71,11 +71,11 @@ define([], function () {
 			}, self.AssetCode);
 			
 			//资产名称
-			self.AssetName = ko.observable(entity.AssetName);
-			self.AssetName.subscribe(function (oldValue) {
+			self.ItemName = ko.observable(entity.ItemName);
+			self.ItemName.subscribe(function (oldValue) {
 				//todo
-			}, self.AssetName, "beforeChange");
-			self.AssetName.subscribe(function (newValue) {
+			}, self.ItemName, "beforeChange");
+			self.ItemName.subscribe(function (newValue) {
 				if (self.UIStatus() !== undefined) {
 					if (self.UIStatus() === "Original"){
 						self.UIStatus("Modify");
@@ -83,7 +83,7 @@ define([], function () {
 						myModel.Status(true);
 					}
 				}
-			}, self.AssetName);
+			}, self.ItemName);
 			
 			//原值
 			self.APC = ko.observable(entity.APC);
@@ -264,6 +264,21 @@ define([], function () {
 					}
 				}
 			}, self.DepreciationAmount);
+
+			//折旧状态
+			self.LineStatus = ko.observable(entity.LineStatus);
+			self.LineStatus.subscribe(function (oldValue) {
+				//todo
+			}, self.LineStatus, "beforeChange");
+			self.LineStatus.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.LineStatus);
 			
 			//备注
 			self.Remarks = ko.observable(entity.Remarks);

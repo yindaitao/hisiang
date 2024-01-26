@@ -36,21 +36,21 @@ namespace SmartOffice.Models
         /// <summary>
         /// 资产代码
         /// </summary>
-        [PropertyMapping(FieldName = "AssetCode", DbType = typeof(String), IsPrimary = true)]
-        public System.String AssetCode
+        [PropertyMapping(FieldName = "ItemCode", DbType = typeof(String), IsPrimary = true)]
+        public System.String ItemCode
         {
-            get { return this.GetPropertyValue<System.String>("AssetCode"); }
-            set { this.SetPropertyValue<System.String>("AssetCode", value); }
+            get { return this.GetPropertyValue<System.String>("ItemCode"); }
+            set { this.SetPropertyValue<System.String>("ItemCode", value); }
         }
         
         /// <summary>
         /// 资产名称
         /// </summary>
-        [PropertyMapping(FieldName = "AssetName", DbType = typeof(String))]
-        public System.String AssetName
+        [PropertyMapping(FieldName = "ItemName", DbType = typeof(String))]
+        public System.String ItemName
         {
-            get { return this.GetPropertyValue<System.String>("AssetName"); }
-            set { this.SetPropertyValue<System.String>("AssetName", value); }
+            get { return this.GetPropertyValue<System.String>("ItemName"); }
+            set { this.SetPropertyValue<System.String>("ItemName", value); }
         }
         
         /// <summary>
@@ -118,12 +118,11 @@ namespace SmartOffice.Models
         /// <summary>
         /// 折旧运行日期
         /// </summary>
-        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomDateTimeConverter))]
-        [PropertyMapping(FieldName = "DepreclationDate", DbType = typeof(DateTime))]
-        public System.DateTime? DepreclationDate
+        [PropertyMapping(FieldName = "DepreclationDate", DbType = typeof(String))]
+        public System.String DepreclationDate
         {
-            get { return this.GetPropertyValue<System.DateTime?>("DepreclationDate"); }
-            set { this.SetPropertyValue<System.DateTime?>("DepreclationDate", value); }
+            get { return this.GetPropertyValue<System.String>("DepreclationDate"); }
+            set { this.SetPropertyValue<System.String>("DepreclationDate", value); }
         }
         
         /// <summary>
@@ -185,7 +184,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Remarks"); }
             set { this.SetPropertyValue<System.String>("Remarks", value); }
         }
-        
+
+        /// <summary>
+        /// 行状态
+        /// </summary>
+        [PropertyMapping(FieldName = "LineStatus", DbType = typeof(String))]
+        public System.String LineStatus
+        {
+            get { return this.GetPropertyValue<System.String>("LineStatus"); }
+            set { this.SetPropertyValue<System.String>("LineStatus", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>

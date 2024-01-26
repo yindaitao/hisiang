@@ -1,10 +1,11 @@
-﻿using SmartOffice.Models;
+﻿using SmartOffice.BusinessLogic;
+using SmartOffice.Models;
 using MagicBox.Common.WebApi;
 using MagicBox.WebApi;
 using System;
 using System.Collections.Generic;
 using System.Web.Http;
-using SmartOffice.BusinessLogic;
+
 
 namespace SmartOffice.Controllers
 {
@@ -45,7 +46,7 @@ namespace SmartOffice.Controllers
         ///[Zip]
         [HttpPost]
         [Route("api/Depreclation/Save")]
-        public WebApiResponse Save(Depreclation Entity)
+        public WebApiResponse Save(List<Depreclation> Entity)
         {
             try
             {

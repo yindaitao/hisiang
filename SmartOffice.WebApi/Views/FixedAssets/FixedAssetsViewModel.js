@@ -33,23 +33,22 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel','ContractModel'],
 
             //列表
             self.FixedAssetsLineGridView = new MagicBox.GridView();
-
+          
             //列表
             self.FixedAssetsLineGridView2 = new MagicBox.GridView();
 
             //单据是否可编辑
             self.OrderDisable = ko.observable(false);
-
-            //合同列表绑定ko
-            self.ContractList = ko.observableArray([]);
-
+            //折旧明细
+            self.FixedAssetDepreclationLineList = ko.observableArray();
+            var flagData = ko.observable(false);
             //ViewModel初始化
             self.initialize = function () {
                 try {
                     /*-------------------------------------------------------------*/
                     //初始化数据
                     {
-                        var flagData = ko.observable(false);
+                      
 
                         switch (options.Method) {
                             case "New"://创建新订单
@@ -61,23 +60,9 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel','ContractModel'],
                                 break;
                             case "Search"://根据单据号加载
                                 {
-                                    var criteria = {
-                                        type: "Search",
-                                        Parameter: {
-                                            Conditions: [
-                                                { FieldName: "AssetCode", Operation: "EQUAL", ConditionValue: options.baseObject.AssetCode() }
-                                            ]
-                                        }
-                                    };
-                                    Common.Utilities.ajax("api/FixedAssets/GetRecords", JSON.stringify(criteria), function (response) {
-                                        if (response.RecordCount >= 1) {
-                                            Common.Utilities.InitNewObject(myModel.FixedAssets, response.data[0], self.FixedAssets);
-                                            
-                                        }
-                                        flagData(true);
-                                    }, function (error) {
-                                        throw error;
-                                    });
+                                    
+                                        dataloading();
+                                    
                                 }
                                 break;
                         }
@@ -101,7 +86,7 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel','ContractModel'],
                             tableId: self.modelId + "-gridview2",
                             isNavigator: false,
                             model: myModel.FixedAssetDepreclationLine,
-                            models: self.FixedAssets.FixedAssetDepreclationLines,
+                            models: self.FixedAssetDepreclationLineList,
                         });
                        
                         //gridView 加载数据状态
@@ -113,7 +98,6 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel','ContractModel'],
                                     self.OrderDisable(true);
                                 } else {
                                     self.OrderDisable(false);
-
                                 }
                                 app.loading(false);
                             }
@@ -121,7 +105,6 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel','ContractModel'],
                                 app.loading(true);
                             }
                         });
-                       
                     }
 
                     /*-------------------------------------------------------------*/
@@ -134,7 +117,52 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel','ContractModel'],
             /*=================================================================================================*/
 
 
+            var dataloading = function () {
 
+                var criteria = {
+                    type: "Search",
+                    Parameter: {
+                        Conditions: [
+                            { FieldName: "AssetCode", Operation: "EQUAL", ConditionValue: options.baseObject.AssetCode() }
+                        ]
+                    }
+                };
+                Common.Utilities.ajax("api/FixedAssets/GetRecords", JSON.stringify(criteria), function (response) {
+                    if (response.RecordCount >= 1) {
+                        Common.Utilities.InitNewObject(myModel.FixedAssets, response.data[0], self.FixedAssets);
+                        //加载折旧明细
+                        self.FixedAssetsLineGridView2.dataLoading({
+                            url: "api/View_Depreclation/GetRecords",
+                            model: myModel.FixedAssetDepreclationLine,
+                            models: self.FixedAssetDepreclationLineList,
+                            data: {
+                                LoadChildren: "NoLoad",
+                                Conditions: [
+                                    { FieldName: "ItemCode", Operation: "EQUAL", ConditionValue: self.FixedAssets.AssetCode(), Relationship: "AND" },
+                                ],
+                                Sorts: [
+                                    { FieldName: "DocEntry", type: "Descending" }
+                                ]
+                            },
+                        });
+
+                    }
+                    flagData(true);
+                }, function (error) {
+                    throw error;
+                });
+                // 获取折旧开始日期
+                //var currentDate = new Date(self.FixedAssets.DprStartData());
+                //// 要添加的月数
+                //var monthsToAdd = 36; // 这里设置为3年
+
+                //// 更新日期对象
+                //currentDate.setMonth(currentDate.getMonth() + parseInt(monthsToAdd));
+
+                //// 输出结果
+                //console.log("原始日期：" + currentDate.toLocaleString());
+                //console.log("新的年月：" + (currentDate.getFullYear()) + "年" + (currentDate.getMonth() + 1) + "月");
+            }
 
             //关闭
             self.closing = function (data, event) {

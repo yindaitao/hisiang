@@ -19,12 +19,12 @@ namespace SmartOffice.Models
         /// <summary>
         /// 资产代码
         /// </summary>
-        System.String  AssetCode { get; set; }
+        System.String ItemCode { get; set; }
         
         /// <summary>
         /// 资产名称
         /// </summary>
-        System.String  AssetName { get; set; }
+        System.String ItemName { get; set; }
         
         /// <summary>
         /// 原值
@@ -59,7 +59,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 折旧运行日期
         /// </summary>
-        System.DateTime?  DepreclationDate { get; set; }
+        System.String DepreclationDate { get; set; }
         
         /// <summary>
         /// 所属公司Id
@@ -85,10 +85,15 @@ namespace SmartOffice.Models
         /// 折旧金额
         /// </summary>
         System.Decimal  DepreciationAmount { get; set; }
-        
+
+        /// <summary>
+        /// 行状态
+        /// </summary>
+        System.String LineStatus { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

@@ -457,6 +457,22 @@ define([], function () {
 				}
 			}, self.CarryoverAmount);
 
+			//折旧运行日期
+			self.DepreclationDate = ko.observable(entity.DepreclationDate);
+			self.DepreclationDate.subscribe(function (oldValue) {
+				//todo
+			}, self.DepreclationDate, "beforeChange");
+			self.DepreclationDate.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.DepreclationDate);
+
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
 			self.UIStatus.subscribe(function (oldValue) {
