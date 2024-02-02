@@ -87,6 +87,11 @@ namespace SmartOffice.Models
         System.Decimal  DepreciationAmount { get; set; }
 
         /// <summary>
+        /// 结转金额
+        /// </summary>
+        System.Decimal CarryoverAmount { get; set; }
+
+        /// <summary>
         /// 行状态
         /// </summary>
         System.String LineStatus { get; set; }

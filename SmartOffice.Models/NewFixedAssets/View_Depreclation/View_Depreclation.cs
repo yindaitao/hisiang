@@ -174,7 +174,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal>("DepreciationAmount"); }
             set { this.SetPropertyValue<System.Decimal>("DepreciationAmount", value); }
         }
-        
+
+        /// <summary>
+        /// 结转金额
+        /// </summary>
+        [PropertyMapping(FieldName = "CarryoverAmount", DbType = typeof(Decimal))]
+        public System.Decimal CarryoverAmount
+        {
+            get { return this.GetPropertyValue<System.Decimal>("CarryoverAmount"); }
+            set { this.SetPropertyValue<System.Decimal>("CarryoverAmount", value); }
+        }
+
         /// <summary>
         /// 备注
         /// </summary>
