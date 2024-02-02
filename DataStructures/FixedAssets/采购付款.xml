@@ -1,0 +1,230 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<DataStructure>
+	<TableStructure>
+		<Table  Name="PurchasePayment" Description="采购付款" Type="Document"  ClassName="PurchasePayment">
+			<Field Name="DocEntry" Description="单据编号" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+			<Field Name="DocNum" Description="单据编码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
+			<Field Name="ObjType" Description="对象" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="ObjectType" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
+			<Field Name="CreatorId" Description="创建人Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
+			<Field Name="Creator" Description="创建人名称" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="User" ShowField="UserName" LeftField="CreatorId"  RightField="UserId"/>
+			<Field Name="CreateDate" Description="创建时间" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+			<Field Name="UpdatorId" Description="更新人Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="Updator" Description="更新人名称" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes" IsLink="Yes" LinkTable="User" ShowField="UserName" LeftField="UpdatorId"  RightField="UserId"/>
+			<Field Name="UpdateDate" Description="更新时间" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="Version" Description="数据版本" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
+			<Field Name="Canceled" Description="取消" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="Canceled" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+				<ValidDataType Name="emYesOrNo" Description="">
+					<ValidValue Name="Yes" Value="Y" Description="是"/>
+					<ValidValue Name="No" Value="N" Description="否"/>
+				</ValidDataType>
+			</Field>
+			<Field Name="Closed" Description="关闭" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="Closed" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+				<ValidDataType Name="emYesOrNo" Description="">
+					<ValidValue Name="Yes" Value="Y" Description="是"/>
+					<ValidValue Name="No" Value="N" Description="否"/>
+				</ValidDataType>
+			</Field>
+			<Field Name="DocStatus" Description="单据状态" DbType="char" PSize="1" SSize="" DefaultValue="O" PropertyName="DocStatus" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes">
+				<ValidDataType Name="emDocStatus" Description="账单单据状态">
+					<ValidValue Name="Open" Value="O" Description="未清"/>
+					<ValidValue Name="Close" Value="C" Description="已清"/>
+				</ValidDataType>
+			</Field>
+			<Field Name="Approve" Description="审批" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="Approve" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes">
+				<ValidDataType Name="emYesOrNo" Description="">
+					<ValidValue Name="Yes" Value="Y" Description="是"/>
+					<ValidValue Name="No" Value="N" Description="否"/>
+				</ValidDataType>
+			</Field>
+			<Field Name="ApproveStatus" Description="审批状态" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="">
+				<ValidDataType Name="emApproveStatus" Description="审批类型">
+					<ValidValue Name="Pending" Value="P" Description="待审核"/>
+					<ValidValue Name="Approved" Value="A" Description="已批准"/>
+					<ValidValue Name="Rejected" Value="R" Description="已拒绝"/>
+				</ValidDataType>
+			</Field>
+			<Field Name="ApproveComments" Description="审批意见" DbType="nvarchar" PSize="max" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="ApproveNoteEntry" Description="审批流水号" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="ApprovalCount" Description="审批次数" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="CompanyId" Description="付费的客户公司Id" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+			<Field Name="CompanyName" Description="付费的客户公司" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Company" ShowField="CompanyName" LeftField="CompanyId"  RightField="CompanyId"/>
+			<Field Name="Remarks" Description="备注" DbType="ntext" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="OtherTip" Description="其他提示" DbType="ntext" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+
+
+			<Field Name="FinalState" Description="最终状态" DbType="char" PSize="1" SSize="" DefaultValue="W" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="">
+				<ValidDataType Name="emFinalState" Description="最终状态类型">
+					<ValidValue Name="Waitting" Value="W" Description="未完结"/>
+					<ValidValue Name="Finish" Value="F" Description="已完结"/>
+					<ValidValue Name="Delete" Value="D" Description="已作废"/>
+				</ValidDataType>
+			</Field>
+
+			<Field Name="DocDate" Description="最晚付款日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+			<Field Name="BPCode" Description="业务伙伴编码" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="BPName" Description="业务伙伴名称" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="BusinessPartner" ShowField="BPName" LeftField="BPCode"  RightField="BPCode"/>
+			<Field Name="Bank" Description="开户银行" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="AccountName" Description="开户名" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="AccountCode" Description="账号" DbType="nvarchar" PSize="100" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="Currency" Description="币种" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+
+			<Field Name="CostTypeCode" Description="费用类型Code" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="CostTypeName" Description="费用类型名称" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="CostType" ShowField="Name" LeftField="CostTypeCode"  RightField="Code"/>
+			<Field Name="CostTypeType" Description="费用类型类型" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="CostType" ShowField="Type" LeftField="CostTypeCode"  RightField="Code"/>
+
+			<Field Name="ContractEntry" Description="合同Id" DbType="int" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="ContractCode" Description="合同编码" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Contract" ShowField="ContractCode" LeftField="ContractEntry"  RightField="DocEntry"/>
+			<Field Name="ContractName" Description="合同名称" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Contract" ShowField="ContractName" LeftField="ContractEntry"  RightField="DocEntry"/>
+			<Field Name="ContractTerm" Description="合同条款" DbType="nvarchar" PSize="max" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Contract" ShowField="ContractTerm" LeftField="ContractEntry"  RightField="DocEntry"/>
+
+			<Field Name="ReimbursementType" Description="类型" DbType="char" PSize="1" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
+				<ValidDataType Name="emReimbursementType" Description="类型">
+					<ValidValue Name="Person" Value="P" Description="私人费用"/>
+					<ValidValue Name="Share" Value="S" Description="分摊费用"/>
+					<ValidValue Name="Other" Value="O" Description="部门费用"/>
+					<ValidValue Name="Internal" Value="T" Description="内部往来费用"/>
+					<ValidValue Name="Union" Value="U" Description="工会会费"/>
+				</ValidDataType>
+			</Field>
+
+			<Field Name="PayType" Description="支付方式" DbType="char" PSize="1" SSize="" DefaultValue="B" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
+				<ValidDataType Name="emPayType" Description="支付方式">
+					<ValidValue Name="ToRequestUser" Value="A" Description="转账给申请人"/>
+					<ValidValue Name="ToThirdUser" Value="W" Description="转账给第三人(需备注)"/>
+					<ValidValue Name="BankToUser" Value="B" Description="银行转账(需备注)"/>
+					<ValidValue Name="MoneyToUser" Value="C" Description="现金支付"/>
+					<ValidValue Name="Repayment" Value="P" Description="冲借款"/>
+					<ValidValue Name="ToUserByInvonice" Value="D" Description="按发票汇款"/>
+					<ValidValue Name="ToBank" Value="E" Description="银行托收"/>
+					<ValidValue Name="RequestCheque" Value="F" Description="申请支票"/>
+					<ValidValue Name="OtherMoneyPay" Value="G" Description="其他现金支付"/>
+					<ValidValue Name="OtherBankPay" Value="H" Description="其他银行汇款"/>
+					<ValidValue Name="NoPayment" Value="N" Description="无需支付"/>
+				</ValidDataType>
+			</Field>
+
+
+			<!--支付方式（与用友同步）-->
+			<Field Name="PaymentTypeCode" Description="支付方式代码" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="PaymentTypeName" Description="支付方式名称" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+
+			<Field Name="Invoice" Description="是否需要开票" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="Invoice" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+				<ValidDataType Name="emYesOrNo" Description="">
+					<ValidValue Name="Yes" Value="Y" Description="是"/>
+					<ValidValue Name="No" Value="N" Description="否"/>
+				</ValidDataType>
+			</Field>
+			<Field Name="InvoiceFirst" Description="是否先票后款" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="InvoiceFirst" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+				<ValidDataType Name="emYesOrNo" Description="">
+					<ValidValue Name="Yes" Value="Y" Description="是"/>
+					<ValidValue Name="No" Value="N" Description="否"/>
+				</ValidDataType>
+			</Field>
+
+			<Field Name="Amount" Description="需支付金额" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+
+			<Field Name="InvCompanyId" Description="所属公司Id" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="InvCompanyName" Description="记账公司" DbType="nvarchar" PSize="200" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="AccountingCompany" ShowField="ACName" LeftField="InvCompanyId"  RightField="ACCode"/>
+			<Field Name="InvOrganizationCode" Description="所属部门Id" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="InvOrganizationName" Description="所属部门名称" DbType="nvarchar" PSize="100" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Organization" ShowField="Name" LeftField="InvOrganizationCode"  RightField="Code"/>
+
+			<Field Name="BaseType" Description="基础单据类型" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
+			<Field Name="BaseEntry" Description="基础单据" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
+			<Field Name="PaymentType" Description="支付方式" DbType="char(2)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="">
+				<ValidDataType Name="emPaymentType" Description="支付方式">
+					<ValidValue Name="Company" Value="C" Description="公司账户"/>
+					<ValidValue Name="OtherCash" Value="OC" Description="备用金"/>
+					<ValidValue Name="NoNeedPay" Value="NP" Description="无需支付"/>
+				</ValidDataType>
+			</Field>
+
+			<Field Name="VoucherNo" Description="凭证号" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="PayDate" Description="付款日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="BankCode" Description="受理银行" DbType="nvarchar" PSize="254" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="BankName" Description="受理银行" DbType="nvarchar" PSize="254" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Bank" ShowField="BankName" LeftField="BankCode"  RightField="Code"/>
+			<Field Name="BankAccount" Description="银行账户" DbType="nvarchar" PSize="254" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="CommiessionCurrency" Description="手续费币种" DbType="nvarchar" PSize="10" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="Commiession" Description="手续费" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="Attachments" Description="支付水单" DbType="nvarchar(max)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+
+
+			<Field Name="IsJE" Description="是否记账" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+				<ValidDataType Name="emYesOrNo" Description="">
+					<ValidValue Name="Yes" Value="Y" Description="是"/>
+					<ValidValue Name="No" Value="N" Description="否"/>
+				</ValidDataType>
+			</Field>
+
+			<Field Name="JournalEntry" Description="财务凭证号" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+
+			<Field Name="VatCode" Description="发票类型" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="VatName" Description="发票类型名称" DbType="nvarchar" PSize="500" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Vat" ShowField="Name" LeftField="VatCode"  RightField="Code"/>
+			<Field Name="VatRate" Description="税率" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="InvoiceDate" Description="发票日期" DbType="Datetime" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="InvoiceNo" Description="发票号" DbType="nvarchar" PSize="max" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="InvoiceQty" Description="单据张数" DbType="int" PSize="" SSize="" DefaultValue="1" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+
+			<Field Name="Enclosure" Description="附件" DbType="nvarchar(max)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="EnclosureName" Description="发票附件名称" DbType="nvarchar(max)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+
+			<Field Name="IsWaitInvoice" Description="后补发票" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+				<ValidDataType Name="emYesOrNo" Description="">
+					<ValidValue Name="Yes" Value="Y" Description="是"/>
+					<ValidValue Name="No" Value="N" Description="否"/>
+				</ValidDataType>
+			</Field>
+			<Field Name="CurrentAco" Description="往来科目" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+
+
+
+		</Table>
+		<!--付款明细-->
+		<Table Name="PurchasePaymentLine" Description="付款单明细" Type="DocumentLine"  ClassName="PurchasePaymentLine" CollectionClassName="PurchasePaymentLines">
+			<Field Name="DocEntry" Description="单据编号" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="Yes" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+			<Field Name="LineNum" Description="行号" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="Yes" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+			<Field Name="ObjType" Description="对象" DbType="nvarchar(30)" DefaultValue="" PropertyName="ObjectType" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+			<Field Name="VisOrder" Description="顺序号" DbType="int" DefaultValue="" PropertyName="VisibleOrder" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+			<Field Name="Version" Description="数据版本" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes"/>
+			<Field Name="Remarks" Description="备注" DbType="ntext" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+
+			<Field Name="LineStatus" Description="行状态" DbType="char" PSize="1" SSize="" DefaultValue="O" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes">
+				<ValidDataType Name="emLineStatus" Description="单据状态">
+					<ValidValue Name="Open" Value="O" Description="未清"/>
+					<ValidValue Name="Close" Value="C" Description="已清"/>
+				</ValidDataType>
+			</Field>
+			<Field Name="Closed" Description="关闭" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull="Yes">
+				<ValidDataType Name="emYesOrNo" Description="">
+					<ValidValue Name="Yes" Value="Y" Description="是"/>
+					<ValidValue Name="No" Value="N" Description="否"/>
+				</ValidDataType>
+			</Field>
+			<Field Name="Canceled" Description="取消" DbType="char" PSize="1" SSize="" DefaultValue="N" PropertyName="Canceled" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes">
+				<ValidDataType Name="emYesOrNo" Description="">
+					<ValidValue Name="Yes" Value="Y" Description="是"/>
+					<ValidValue Name="No" Value="N" Description="否"/>
+				</ValidDataType>
+			</Field>
+			<Field Name="ItemCode" Description="资产编码" DbType="nvarchar" PSize="50" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+			<Field Name="ItemName" Description="资产名称" DbType="nvarchar" PSize="500" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
+			<Field Name="Qty" Description="数量" DbType="int" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      
+      <Field Name="VatCode" Description="发票类型" DbType="nvarchar" PSize="30" SSize="" DefaultValue="1" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="VatName" Description="发票类型名称" DbType="nvarchar" PSize="500" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Vat" ShowField="Name" LeftField="VatCode"  RightField="Code"/>
+      <Field Name="VatRate" Description="税率" DbType="numeric" PSize="19" SSize="6" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="AmountVat" Description="税额" DbType="numeric(19,6)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="Amount" Description="含税金额" DbType="numeric(19,6)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+			<Field Name="AmountBeforeVat" Description="不含税金额" DbType="numeric(19,6)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+      <Field Name="AmountTotal" Description="含税总价" DbType="numeric(19,6)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull=""/>
+    </Table>
+	</TableStructure>
+	<ObjectStructure>
+		<Object ObjectType="Document" ObjectCode="PurchasePayment" ObjectName="采购付款" TableName="PurchasePayment" NameSpace="PurchasePayment" IsLog="Yes" IsApprove="Yes">
+			<ChildTables>
+				<ChildTable ParentTableName="PurchasePayment" ChildTableName="PurchasePaymentLine">
+					<RelationMapping ParentFieldName="DocEntry" ChildFieldName="DocEntry"/>
+				</ChildTable>
+			</ChildTables>
+		</Object>
+	</ObjectStructure>
+</DataStructure>

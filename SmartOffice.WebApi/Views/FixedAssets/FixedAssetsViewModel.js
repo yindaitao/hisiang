@@ -1,0 +1,627 @@
+﻿require.config({
+    //版本号 => 日期
+    urlArgs: "bust=" + (new Date()).getTime(),
+    paths: {
+        Enumerator: "Common/Enumerator",
+        FixedAssetsModel: "Views/Models/FixedAssetsModel",
+        ContractModel: "Views/Contract/ContractViewModel",
+
+    },
+});
+define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
+    function (Enumerator, FixedAssetsModel, ContractViewModel, ContractModel) {
+        var FixedAssetsViewModel = function (app, options) {
+            var self = this;
+
+            //对象名称
+            self.myName = "FixedAssetsInfo";
+
+            //对象的唯一Id
+            self.modelId = options.modelId;
+
+            //业务Model
+            var myModel = new FixedAssetsModel();
+
+            //有需要保存的数据
+            self.isSave = myModel.Status;
+
+            //单据是否可编辑
+            self.OrderEdit = ko.observable(false);
+
+            //
+            self.FixedAssets = new myModel.FixedAssets({});
+
+            //列表
+            self.FixedAssetsLineGridView = new MagicBox.GridView();
+
+            //列表
+            self.FixedAssetsLineGridView2 = new MagicBox.GridView();
+
+            //单据是否可编辑
+            self.OrderDisable = ko.observable(false);
+            //折旧明细
+            self.FixedAssetDepreclationLineList = ko.observableArray();
+            var flagData = ko.observable(false);
+            //ViewModel初始化
+            self.initialize = function () {
+                try {
+                    /*-------------------------------------------------------------*/
+                    //初始化数据
+                    {
+
+
+                        switch (options.Method) {
+                            case "New"://创建新订单
+                                {
+                                    CreateNewObject(myModel.FixedAssets, "", self.FixedAssets);
+
+                                    flagData(true);
+                                }
+                                break;
+                            case "Search"://根据单据号加载
+                                {
+
+                                    dataloading();
+
+                                }
+                                break;
+                        }
+
+                    }
+
+                    //gridView 初始化
+                    {
+
+                        //gridView 初始化
+                        self.FixedAssetsLineGridView.initializer({
+                            objectName: "FixedAssetsLineGridView",
+                            tableId: self.modelId + "-gridview",
+                            isNavigator: false,
+                            model: myModel.FixedAssetImageLine,
+                            models: self.FixedAssets.FixedAssetImageLines,
+                        });
+                        //gridView 初始化
+                        self.FixedAssetsLineGridView2.initializer({
+                            objectName: " FixedAssetsLineGridView2",
+                            tableId: self.modelId + "-gridview2",
+                            isNavigator: false,
+                            model: myModel.FixedAssetDepreclationLine,
+                            models: self.FixedAssetDepreclationLineList,
+                        });
+
+                        //gridView 加载数据状态
+                        ko.computed(function () {
+                            var State = self.FixedAssetsLineGridView.loading();
+                            if (flagData() === true && State === false) {
+                                if (self.FixedAssets.Activated() === "No"//单据已取消
+                                ) {
+                                    self.OrderDisable(true);
+                                } else {
+                                    self.OrderDisable(false);
+                                }
+                                app.loading(false);
+                            }
+                            else {
+                                app.loading(true);
+                            }
+                        });
+                    }
+
+                    /*-------------------------------------------------------------*/
+                    //TODO
+                }
+                catch (e) {
+                    app.message(e);
+                }
+            };
+            /*=================================================================================================*/
+
+
+            var dataloading = function () {
+
+                var criteria = {
+                    type: "Search",
+                    Parameter: {
+                        Conditions: [
+                            { FieldName: "AssetCode", Operation: "EQUAL", ConditionValue: options.baseObject.AssetCode() }
+                        ]
+                    }
+                };
+                Common.Utilities.ajax("api/FixedAssets/GetRecords", JSON.stringify(criteria), function (response) {
+                    if (response.RecordCount >= 1) {
+                        Common.Utilities.InitNewObject(myModel.FixedAssets, response.data[0], self.FixedAssets);
+
+                        // 获取折旧开始日期
+                        var currentDate = new Date(self.FixedAssets.DprStartData());
+                        //// 要添加的月数
+                        var monthsToAdd = 12 * self.FixedAssets.UsefulLife() - 1; // 用使用年限计算
+
+                        //// 更新日期对象
+                        currentDate.setMonth(currentDate.getMonth() + parseInt(monthsToAdd));
+
+                        var month = 0;
+                        if (currentDate.getMonth() + 1 < 10) {
+                            month = "0" + (currentDate.getMonth() + 1);
+                        } else {
+                            month = currentDate.getMonth() + 1;
+                        }
+                        var date = 0;
+                        if (currentDate.getDate() < 10) {
+                            date = "0" + currentDate.getDate();
+                        } else {
+                            date = currentDate.getDate();
+                        }
+                        self.FixedAssets.DprEndData(currentDate.getFullYear() + "-" + month + "-" + date);
+                        //加载折旧明细
+                        self.FixedAssetsLineGridView2.dataLoading({
+                            url: "api/View_Depreclation/GetRecords",
+                            model: myModel.FixedAssetDepreclationLine,
+                            models: self.FixedAssetDepreclationLineList,
+                            data: {
+                                LoadChildren: "NoLoad",
+                                Conditions: [
+                                    { FieldName: "ItemCode", Operation: "EQUAL", ConditionValue: self.FixedAssets.AssetCode(), Relationship: "AND" },
+                                ],
+                                Sorts: [
+                                    { FieldName: "DocEntry", type: "Descending" }
+                                ]
+                            },
+                        });
+                        
+
+                    }
+                    flagData(true);
+                }, function (error) {
+                    throw error;
+                });
+
+            }
+
+            //关闭
+            self.closing = function (data, event) {
+                var args = {
+                    modelId: self.modelId,
+                };
+                if (self.isSave()) {
+                    app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
+                        if (result) {
+                            app.FixedAssetsClose(args);
+                        }
+                    });
+                }
+                else {
+                    app.FixedAssetsClose(args);
+                }
+            };
+            /*==============================================================================*/
+
+            //新对象初始化赋值
+            var CreateNewObject = function (jsModel, data, bindUIModel) {
+                Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
+                bindUIModel.UIStatus("New");
+                getNewAssetCode();
+                bindUIModel.CreatorId(app.user.userId());
+                bindUIModel.Creator(app.user.userName());
+                bindUIModel.CreateDate((new Date()).format("yyyy-MM-dd HH:mm:ss.fff"));
+                bindUIModel.CompanyId(app.user.company());
+                bindUIModel.CompanyName(app.user.companyname());
+                bindUIModel.Activated("Yes");
+            };
+
+            //事件处理
+            {
+
+                //删除事件
+                self.deleteEvent = function () {
+                    try {
+                        app.message("确认要作废此数据？", "YesNo", function (result) {
+                            if (result) {
+                                app.loading(true);
+                                self.FixedAssets.UIStatus("Delete");
+                                self.saveEvent();
+                            }
+                        });
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                //保存事件
+                self.saveEvent = function (myself, event, callback) {
+                    try {
+                        app.loading(true);
+                        if (Common.Utilities.isEmpty(self.FixedAssets.AssetCode())) {
+                            app.message("请输入资产编码");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.FixedAssets.AssetName())) {
+                            app.message("请输入资产名称");
+                            return false;
+                        }
+                        //子对象删除行处理
+                        DeleteDataList.forEach(function (line) {
+                            self.FixedAssets.FixedAssetsLines().push(line);
+                        });
+
+
+                        Common.Utilities.ajax("api/FixedAssets/Save", ko.toJSON(self.FixedAssets),
+                            //执行成功
+                            function (response) {
+                                if (response.RecordCount >= 1) {
+                                    Common.Utilities.InitNewObject(myModel.FixedAssets, response.data, self.FixedAssets);
+                                    self.FixedAssets.UIStatus("Modify");
+                                    if (options.Method === "Search") {
+                                        self.isSave(false);
+                                        app.loading(false);
+                                    }
+                                    else {
+                                        options.Models.splice(0, 0, new myModel.FixedAssets(response.data));
+                                        self.isSave(false);
+                                    }
+                                    toastr.success('保存成功!');
+                                    app.loading(false);
+                                    if (options.callback) {
+                                        options.callback();
+                                    }
+                                }
+                                else {
+                                    app.message(response.data);
+                                }
+                            },
+                            //执行错误
+                            function (e) {
+                                app.message(e);
+                            }
+                        );
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                //获取一个新编码
+                self.getNewAssetCodeEvent = function () {
+                    getNewAssetCode();
+                }
+
+                var getNewAssetCode = function () {
+                    try {
+                        var newCode = Common.Utilities.ajaxAsync("api/FixedAssets/GetAssetCode", null);
+                        self.FixedAssets.AssetCode(newCode);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
+                //添加事件
+                self.newEvent = function () {
+                    try {
+                        CreateNewObject(myModel.FixedAssets, "", self.FixedAssets);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                //gridview添加行删除行处理
+                {
+                    //被删除行的集合
+                    var DeleteDataList = [];
+
+                    //添加行
+                    self.newLineEvent = function () {
+                        try {
+                            self.FixedAssetsLineGridView.addRow({
+                                AssetCode: self.FixedAssets.AssetCode(),
+                                CompanyId: "seajet",
+                                LineNum: Common.Utilities.GetNextLineNum(self.FixedAssets.FixedAssetImageLines().concat(DeleteDataList)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.FixedAssets.FixedAssetImageLines().concat(DeleteDataList)),
+                                UploadDate: (new Date()).format("yyyy-MM-dd HH:mm:ss.fff"),
+                                UploadUserId: app.user.userId(),
+                                UploadUser: app.user.userName(),
+                                Imgs: "",
+                                ImgName: "",
+                                UIStatus: "New",
+                                ObjectType: "FixedAssets"
+                            });
+                            if (self.FixedAssets.UIStatus() === "Original")
+                                self.FixedAssets.UIStatus("Modify");
+                            self.isSave(true);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+
+                    //删除行-销售订单行
+                    self.deleteLineEvent = function () {
+                        try {
+                            var line = self.FixedAssetsLineGridView.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
+                            //新添加的行可以直接删除，不需要传到后台
+                            if (line.UIStatus() !== "New") {
+                                line.UIStatus("Delete");
+                                DeleteDataList.push(line);
+                                self.FixedAssets.UIStatus("Modify");
+                            }
+                            self.isSave(true);
+                            self.FixedAssetsLineGridView.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+                }
+            }
+
+
+
+
+
+
+            //漏斗事件
+            {
+                /////////////记账公司/////////////////////////////////////////////////////////
+                {
+                    //记账公司
+                    self.selectCompanyEvent = function (obj, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" }
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/AccountingCompany/GetRecords",
+                                isSingle: true,
+                                title: "记账公司",
+                                searchField: "记账公司名称",
+                                primaryKey: "ACName",
+                                init: {
+                                    fields: [
+                                        { name: "ShortName", description: "简称", width: 100 },
+                                        { name: "ACName", description: "记账公司名称", width: 250 },
+                                        { name: "FSType", description: "财务系统", width: 100 }
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.ACCode = ko.observable(entity.ACCode);
+                                    myself.ACName = ko.observable(entity.ACName);
+                                    myself.ShortName = ko.observable(entity.ShortName);
+                                    myself.FSType = ko.observable(entity.FSType);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.InvCompanyId(selectedData.ACCode);
+                                    obj.InvCompanyName(selectedData.ACName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        obj.InvCompanyId(null);
+                                        obj.InvCompanyName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeCompanyEvent = function (obj, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                obj.InvCompanyId(null);
+                                obj.InvCompanyName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "ACName", Operation: "CONTAIN", ConditionValue: value }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions
+                                }
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/CostType/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.InvCompanyId(response.data[0].ACCode);
+                                    obj.InvCompanyName(response.data[0].ACName);
+                                } else {
+                                    self.selectCompanyEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.InvCompanyId(null);
+                                obj.InvCompanyName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    };
+                }
+
+                /////////////所属部门/////////////////////////////////////////////////////////
+                {
+                    //选择部门
+                    self.selectDepartmentEvent = function (obj) {
+                        try {
+                            app.loading(true);
+                            var treeId = "#" + self.modelId + "-Organizationtree";
+                            MagicBox.Tree.initializer(treeId);
+                            var htmlContent = Common.Utilities.getHtmlString("MagicBox.System/User/Organization.html");
+                            //使用正则全部匹配
+                            var reg = new RegExp("HtmlStringTemplate", "g");
+                            var newString = self.modelId;
+                            htmlContent = htmlContent.replace(reg, newString);
+
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: [
+                                        { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                        { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() },
+                                    ],
+                                },
+                            };
+
+                            var result = Common.Utilities.ajaxAsync("api/Organization/GetOrganizationTree", criteria);
+                            var organizationUser = ko.mapping.fromJS(result);
+
+                            var args = {
+                                init: {
+                                    title: "组织机构",
+                                    data: {
+                                        organizationUser: organizationUser,
+                                    },
+                                    htmlContent: htmlContent
+                                },
+                                bindEventHandle: {
+                                    confirm: function () {
+                                        var thisSelf = this;
+                                        var element = $(treeId + ".tree .selectedItem");
+                                        var line = ko.dataFor(element[0]);
+                                        obj.InvOrganizationCode(line.code());
+                                        obj.InvOrganizationName(line.name());
+                                        thisSelf.closing();
+                                    },
+                                    cancel: function () {
+                                        var thisSelf = this;
+                                        thisSelf.closing();
+                                    }
+                                }
+                            };
+                            Common.message.ShowCustomer(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+
+                    //清理选择部门
+                    self.changeDepartmentEvent = function (obj, value) {
+                        if (Common.Utilities.isEmpty(value)) {
+                            obj.InvOrganizationCode(null);
+                            obj.InvOrganizationName(null);
+                            return;
+                        }
+                        app.loading(true);
+                        var conditions = [
+                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                            { FieldName: "Name", Operation: "CONTAIN", ConditionValue: value }
+                        ];
+                        //获取执行人
+                        var criteria = {
+                            type: "Search",
+                            Parameter: {
+                                LoadChildren: "NoLoad",
+                                Conditions: conditions,
+                            },
+                        };
+                        var response = Common.Utilities.ajaxAsync("api/Organization/GetOrganizations", criteria);
+                        if (response.RecordCount >= 1) {
+                            if (response.RecordCount === 1) {
+                                obj.InvOrganizationCode(response.data[0].Code);
+                                obj.InvOrganizationName(response.data[0].Name);
+                                app.loading(false);
+                            } else {
+                                self.selectDepartmentEvent(obj, conditions);
+                            }
+                        } else {
+                            obj.InvOrganizationCode(null);
+                            obj.InvOrganizationName(null);
+                            app.message("您输入的值不存在，请重新输入");
+                        }
+                    }
+                }
+                {
+                    //汇报对象
+                    self.selectBankEvent = function (obj, conditions) {
+                        try {
+                            var args = {
+                                url: "api/AccountBank/GetRecords",
+                                isSingle: true,
+                                title: "开户行",
+                                searchField: "开户行",
+                                primaryKey: "BankName",
+                                init: {
+                                    fields: [
+                                        { name: "BankName", description: "开户行", width: 280 },
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.BankName = ko.observable(entity.BankName);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    obj.Bank(selectedData.BankName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeBankEvent = function (obj, value) {
+                        try {
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "BankName", Operation: "CONTAIN", ConditionValue: obj.Bank() }
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/AccountBank/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    obj.Bank(response.data[0].BankName);
+                                } else {
+                                    self.selectBankEvent(obj, conditions);
+                                }
+                            } else {
+                                obj.Bank(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
+
+
+            }
+
+        };
+        return FixedAssetsViewModel;
+    });

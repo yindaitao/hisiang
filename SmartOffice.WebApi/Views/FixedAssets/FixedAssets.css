@@ -1,0 +1,25 @@
+﻿
+.FixedAssetsList {
+    width: 700px;
+}
+
+.FixedAssetsList-gridview {
+    height: 460px;
+}
+
+.FixedAssets-frame {
+    width: 800px;
+}
+
+.FixedAssetImageLines-gridview {
+    height: 150px;
+}
+
+.FixedAssetsStatements-gridview {
+    height: 150px;
+}
+
+.FixedAssetsImage {
+    height: 92px !important;
+    width: 92px !important;
+}

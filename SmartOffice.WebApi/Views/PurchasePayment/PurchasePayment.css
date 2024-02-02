@@ -1,0 +1,36 @@
+﻿
+.PurchasePaymentList {
+    width: 850px;
+}
+.PurchasePaymentList-gridview {
+    height: 500px;
+}
+
+.PurchasePayment-frame {
+    width: 950px;
+}
+
+.PurchasePayment-batch-frame {
+    width: 650px;
+}
+
+.PurchasePaymentLines-gridview {
+    height: 150px;
+}
+
+.PurchasePaymentStatements-gridview {
+    height: 150px;
+}
+
+.PurchasePaymentImage {
+    height: 92px !important;
+    width: 92px !important;
+}
+
+.Bankreceipt {
+    height: 76px;
+    width: 76px;
+    float: right;
+    position: absolute;
+    left: 80px;
+}

@@ -1,0 +1,72 @@
+﻿using SmartOffice.BusinessLogic;
+using SmartOffice.Models;
+using MagicBox.Common.WebApi;
+using MagicBox.WebApi;
+using System;
+using System.Collections.Generic;
+using System.Web.Http;
+using static SmartOffice.Common;
+using SmartOffice.Models.Models;
+
+namespace SmartOffice.Controllers
+{
+    /// <summary>
+    /// 采购付款单
+    /// </summary>
+    [Authorize]
+    public class PurchasePaymentController : ApiControllerManager
+    {
+
+        /// <summary>
+        /// 获取数据
+        /// </summary>
+        /// <param name="request"></param>
+        /// <returns></returns>   
+        ///[Zip]
+        [HttpPost]
+        [Route("api/PurchasePayment/GetRecords")]
+        public WebApiResponse GetPePrePaymentList(WebApiRequest request)
+        {
+            try
+            {
+                var manager = new PurchasePaymentManager();
+                return manager.GetRecordsForCompany(request, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+     
+        /// <summary>
+        /// 保存
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/PurchasePayment/Save")]
+        public WebApiResponse Save(PurchasePayment Entity)
+        {
+            try
+            {
+                var manager = new PurchasePaymentManager();
+                if (Entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                {
+                    return manager.Save(Entity, CurrentUserId, emSaveMethod.Canceled);//作废处理
+                }
+                if (Entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.No && Entity.Closed == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes && Entity.DocStatus == MagicBox.Core.Data.Enumerator.emDocStatus.Close)
+                {
+                    return manager.Save(Entity, CurrentUserId, emSaveMethod.Finish);//完结处理
+                }
+                return manager.Save(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+    }
+}

@@ -841,5 +841,13 @@ var Enumerator = {
         { Code: "HX", Value: "H", Name: "海翔", },
         { Code: "JHX", Value: "J", Name: "嘉恒翔", },
     ]),
+
+    //资产类别（汽车，电子，家具，房屋建筑物）
+    emTripType: ko.observableArray([
+        { Code: "Automobile", Value: "A", Name: "汽车", },
+        { Code: "Electron", Value: "E", Name: "电子", },
+        { Code: "Furniture", Value: "F", Name: "家具", },
+        { Code: "Building", Value: "B", Name: "房屋建筑物", },
+    ]),
 };
 

@@ -1,0 +1,99 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">折旧运行</h4>
+                </div>
+                <div class="viewform-body">
+                    <div class="Depreclation">
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <div class="col-sm-4 text-right">
+                                    <label class="control-label">折旧月份</label>
+                                </div>
+                                <div class="col-sm-6">
+                                    <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-date'
+                                                                                 ,bindField:currentYearMonth
+                                                                                 ,bindSelectType:'Month'
+                                                                                 ,bindTitle:'选择月份'
+                                                     ,changedEvent:dataChangedEvent">
+                                    </my-inputdatebox>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-sm-3">
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent,enable:isSave">开始折旧</button>
+                            </div>
+                            <div class="col-sm-9">
+                                <my-listfromtoolbar params="element:'HtmlStringTemplate-listfromtoolbar'
+                                            ,searchEvent:searchEvent
+                                            ,advancedSearchEvent:advancedSearchEvent
+                                            ">
+                                </my-listfromtoolbar>
+                            </div>
+                        </div>
+                        <hr />
+                        <div class="row">
+                            <div id="HtmlStringTemplate-gridview" class="Depreclation-gridview">
+                                <table>
+                                    <thead>
+                                        <tr>
+                                            <th width="30">#</th>
+                                            <th width="23">
+                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindClick:allSelectedEvent.bind($data,$data,$element,$context),
+                                                          bindField:AllSelectedCheckbox">
+                                                </my-inputcheckbox>
+                                            </th>
+                                            <th width="250" data-field="InvCompanyName">记账公司</th>
+                                            <th width="80" data-field="ItemCode">资产编码</th>
+                                            <th width="80" data-field="ItemName">资产名称</th>
+                                            <td width="100" data-field="UsefulLife">有效期限</td>
+                                            <th width="50" data-field="APC">原值</th>
+                                            <td width="100" data-field="DepreclationDate">折旧运行月份</td>
+                                            <th width="80" data-field="DepreciationAmount">折旧金额</th>
+                                            <th width="200" data-field="Remarks">备注</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody data-bind="foreach:DepreclationList">
+                                        <tr>
+                                            <th width="30" data-bind="text:$index()+1"></th>
+                                            <td width="23">
+                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
+                                                          bindTrueValue:'Yes',
+                                                          bindClick:$parent.selectedEvent.bind($data,$data,$element,$context),
+                                                          bindField:Choosed">
+                                                </my-inputcheckbox>
+                                            </td>
+                                            <td width="250" data-bind="text:InvCompanyName"></td>
+                                            <td width="80" data-bind="text:ItemCode"></td>
+                                            <td width="80" data-bind="text:ItemName"></td>
+                                            <td width="50" data-bind="text:UsefulLife"></td>
+                                            <td width="50" data-bind="text:APC"></td>
+                                            <td width="50" data-bind="text:DepreclationDate"></td>
+                                            <td width="50" data-bind="text:DepreciationAmount"></td>
+                                            <td width="50" data-bind="text:Remarks"></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="viewform-footer">
+                    <button type="button" class="btn btn-default" data-bind="click: closing">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

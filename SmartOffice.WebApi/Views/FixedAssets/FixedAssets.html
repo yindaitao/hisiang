@@ -1,0 +1,377 @@
+﻿<div id="HtmlStringTemplate">
+    <!-- ko with:HtmlStringTemplate -->
+    <div class="viewform fade" id="HtmlStringTemplateForm" role="dialog" aria-labelledby="myviewformLabel">
+        <div class="viewform-dialog">
+            <div class="viewform-content">
+                <div class="viewform-header">
+                    <div class="viewform-header-btn-close" aria-hidden="true">
+                        <i class="min-min glyphicon glyphicon-minus"></i>
+                        <i class="max-max glyphicon glyphicon-unchecked"></i>
+                        <i class="glyphicon glyphicon-remove" data-bind="click: closing"></i>
+                    </div>
+                    <h4 class="viewform-title" id="HtmlStringTemplate">固定资产</h4>
+                </div>
+                <div class="viewform-body small">
+                    <div class="FixedAssets-frame">
+                        <div class="row">
+                            <div class="col-sm-6">
+
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:deleteEvent,enable:false">作废</button>
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent,enable:isSave">保 存</button>
+                            </div>
+                        </div>
+                        <hr>
+                        <div class="row">
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="col-sm-3">
+                                        <label class="control-label">资产编码</label>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="input-group">
+                                            <input type="text" class="form-control input-xs" placeholder="编号"
+                                                   data-bind="value:FixedAssets.AssetCode,valueUpdate:'afterkeydown',disable:true" />
+                                            <span class="input-group-btn inputselectbox-btn-group">
+                                                <button type="button" class="btn btn-xs btn-default btn-glyphicon" data-bind="click:getNewAssetCodeEvent,disable:FixedAssets.UIStatus()!=='New'">
+                                                    <i class="glyphicon glyphicon-search"></i>
+                                                </button>
+                                            </span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">外文名称</label>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs" type="text" placeholder="外文名称" data-bind="value:FixedAssets.ForeignName,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <label class="control-label">资产名称</label>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <input class="form-control input-text input-xs" type="text" placeholder="资产名称" disabled="disabled" data-bind="value:FixedAssets.AssetName,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="col-sm-3">
+                                        <label class="control-label">数量</label>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs isnumber" type="text" placeholder="数量" disabled="disabled" data-bind="value:FixedAssets.Qty,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">资产类别</label>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(FixedAssets.AssetTypeCode())}">
+                                            <select class="form-control input-xs"
+                                                    data-bind="options:Enumerator.emTripType,optionsText:'Name',
+                                                                optionsValue:'Code',
+                                                                value:FixedAssets.AssetTypeCode,
+                                                                optionsCaption:'请选择'" />
+
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <label class="control-label">资本化日期</label>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <div class="input-class">
+                                            <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox1',
+                                                       bindField:FixedAssets.CapData,bindTitle:'资本化日期'"
+                                                             ">
+                                            </my-inputdatebox>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="col-sm-3">
+                                        <label class="control-label">原值</label>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <input class="form-control input-text input-xs isnumber" type="text" placeholder="原值" disabled="disabled" data-bind="value:FixedAssets.APC,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">折旧开始日期</label>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <div class="input-class">
+                                            <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox2'
+                                                             ,bindSelectType:'Month'
+                                                       ,bindField:FixedAssets.DprStartData,bindTitle:'折旧开始日期'"
+                                                           >
+                                            </my-inputdatebox>
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <label class="control-label">使用年限</label>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs isnumber" type="text" placeholder="使用年限" data-bind="value:FixedAssets.UsefulLife,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="">
+                                <div class="col-md-4">
+                                    <div class="col-sm-3">
+                                        <label class="control-label">折旧</label>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <input class="form-control input-text input-xs isnumber" type="text" placeholder="折旧" data-bind="value:FixedAssets.OrDpAcc,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">折旧结束日期</label>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <input class="form-control input-xs" type="text" placeholder="折旧结束日期" disabled="disabled" data-bind="value:FixedAssets.DprEndData,disable:true">
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <label class="control-label">剩余年限</label>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <div class="input-class">
+                                            <input class="form-control input-text input-xs isnumber" type="text" placeholder="剩余年限" data-bind="value:FixedAssets.RemainLife,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-4">
+                                    <div class="col-sm-3">
+                                        <label class="control-label">残值</label>
+                                    </div>
+                                    <div class="col-sm-4">
+                                        <input class="form-control input-text input-xs isnumber" type="text" disabled="disabled" placeholder="残值" data-bind="value:FixedAssets.SalvageVal,valueUpdate:'afterkeydown'" />
+                                    </div>
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="col-sm-2">
+                                        <label class="control-label">存放位置</label>
+                                    </div>
+                                    <div class="col-sm-5">
+                                        <div>
+                                            <input class="form-control input-text input-xs" type="text" placeholder="存放位置" data-bind="value:FixedAssets.Location,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-10">
+                                    <div class="col-sm-1">
+                                        <label class="control-label">记账公司</label>
+                                    </div>
+                                    <div class="col-sm-5">
+                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:FixedAssets.InvCompanyName
+                                                               ,bindTitle:'记账公司'
+                                                               ,selectEvent:selectCompanyEvent.bind(FixedAssets,FixedAssets,null)
+                                                               ,changedEvent:changeCompanyEvent.bind(FixedAssets,FixedAssets)">
+                                        </my-inputselectbox>
+                                    </div>
+                                    <div class="col-sm-1">
+                                        <label class="control-label">记账部门</label>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
+                                                               ,bindField:FixedAssets.InvOrganizationName
+                                                               ,bindTitle:'所属部门'
+                                                               ,selectEvent:selectDepartmentEvent.bind(FixedAssets,FixedAssets,null)
+                                                               ,changedEvent:changeDepartmentEvent.bind(FixedAssets,FixedAssets)">
+                                        </my-inputselectbox>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="row">
+
+                            <div class="row">
+                                <div class="row">
+                                    <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
+                                        <li class="active">
+                                            <a href="#HtmlStringTemplate-fixedAssets-tabinfo">资产信息</a>
+                                        </li>
+                                        <li>
+                                            <a href="#HtmlStringTemplate-fixedAssets-depreclation">折旧运行明细</a>
+                                        </li>
+                                    </ul>
+                                    <div class="tab-content" data-bind="allDisable:OrderDisable">
+                                        <div id="HtmlStringTemplate-fixedAssets-tabinfo" class="tab-pane fade in active">
+                                            <div class="panel-tab">
+                                                <div class="row">
+                                                    <div class="row">
+                                                        <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent">添加行</button>
+                                                        <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent">删除行</button>
+                                                    </div>
+                                                    <hr />
+                                                    <div id="HtmlStringTemplate-gridview" class="FixedAssetImageLines-gridview">
+                                                        <table>
+                                                            <thead>
+                                                                <tr>
+                                                                    <th width="30">#</th>
+                                                                    <th width="150">附件</th>
+                                                                    <th width="80">上传人</th>
+                                                                    <th width="90">上传时间</th>
+                                                                    <td width="160">备注</td>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody data-bind="foreach:FixedAssets.FixedAssetImageLines">
+                                                                <tr>
+                                                                    <th width="30" data-bind="text:$index()+1"></th>
+
+                                                                    <td width="150">
+                                                                        <!--ko if:Common.Utilities.isEmpty(Imgs()) -->
+                                                                        <div class="row">
+                                                                            <div class="col-sm-6">
+                                                                                <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-Att-'+$index()}"
+                                                                                           params="element:'HtmlStringTemplate-upload-Att-'+$index()
+                                                                           ,title:'上传附件'
+                                                                           ,uploadType:'invoice'
+                                                                           ,autoClosedUploadForm:true
+                                                                           ,successCallback:Common.BusinessLogic.uploadComplatedEvent.bind($data,$data)
+                                                                           ,enable:$parent.OrderDisable()===false">
+                                                                                </my-upload>
+                                                                            </div>
+                                                                            <div class="col-sm-6">
+                                                                                <my-upload data-bind="attr:{id:'HtmlStringTemplate-upload-Att-'+$index()}"
+                                                                                           params="element:'HtmlStringTemplate-upload-Att-'+$index()
+                                                                           ,title:'手机上传'
+                                                                           ,buttonClickEvent:Common.BusinessLogic.showUploaderQRCodeEvent.bind($data,$data)
+                                                                           ,enable: $parent.OrderDisable()===false ">
+                                                                                </my-upload>
+                                                                            </div>
+                                                                        </div>
+                                                                        <!-- /ko -->
+                                                                        <!--ko if:Common.Utilities.isEmpty(Imgs())===false -->
+
+                                                                        <my-fileuri params="element:'HtmlStringTemplate-fileuri',
+                                                                                                bindFileName:ImgName,
+                                                                                                bindFilePath:Imgs">
+                                                                        </my-fileuri>
+
+                                                                        <!-- /ko -->
+                                                                    </td>
+                                                                    <td data-bind="text:UploadUser"></td>
+                                                                    <td width="90">
+                                                                        <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-Att-'+($index()+1)
+                                                                                 ,bindField:UploadDate
+                                                                                 ,bindTitle:'上传时间'">
+                                                                        </my-inputdatebox>
+                                                                    </td>
+                                                                    <td width="160">
+                                                                        <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown'" />
+                                                                    </td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!--折旧运行明细-->
+                                        <div id="HtmlStringTemplate-fixedAssets-depreclation" class="tab-pane fade">
+                                            <div class="panel-tab">
+                                                <div class="row">
+                                                    <div id="HtmlStringTemplate-gridview2" class="FixedAssetImageLines-gridview">
+                                                        <table>
+                                                            <thead>
+                                                                <tr>
+                                                                    <th width="30">#</th>
+                                                                    <th width="80">折旧运行月份</th>
+                                                                    <th width="100">折旧金额</th>
+                                                                    <th width="100">结转金额</th>
+                                                                    <th width="100">折旧状态</th>
+                                                                    <th width="150">备注</th>
+                                                                </tr>
+                                                            </thead>
+                                                            <tbody data-bind="foreach:FixedAssetDepreclationLineList">
+                                                                <tr>
+                                                                    <td width="30" data-bind="text:$index()+1"></td>
+                                                                    <td width="80" data-bind="text:DepreclationDate"></td>
+                                                                    <td width="100" data-bind="text:DepreciationAmount"></td>
+                                                                    <td width="100" data-bind="text:CarryoverAmount"></td>
+                                                                    <td width="100" data-bind="text:LineStatus"></td>
+                                                                    <td width="150" data-bind="text:Remarks"></td>
+                                                                </tr>
+                                                            </tbody>
+                                                        </table>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="row">
+                                    <div class="col-sm-1">
+                                        <label class="control-label">备注</label>
+                                    </div>
+                                    <div class="col-sm-11">
+                                        <textarea class="form-control input-xs" rows="4" data-bind="value:FixedAssets.Remarks,valueUpdate:'afterkeydown'" placeholder="备注"></textarea>
+                                    </div>
+                                </div>
+
+                            </div>
+                            <div class="row">
+
+                                <div class="col-sm-2">
+                                    <div class="col-sm-5">
+                                        <label class="control-label">创建人</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-xs" type="text" placeholder="创建人" disabled="disabled" data-bind="value:FixedAssets.Creator,disable:true">
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">创建时间</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <input class="form-control input-xs" type="text" placeholder="创建时间" disabled="disabled" data-bind="value:FixedAssets.CreateDate,disable:true">
+                                    </div>
+                                </div>
+                                <div class="col-sm-2">
+                                    <div class="col-sm-5">
+                                        <label class="control-label">修改人</label>
+                                    </div>
+                                    <div class="col-sm-7">
+                                        <input class="form-control input-xs" type="text" placeholder="修改人" disabled="disabled" data-bind="value:FixedAssets.Updator,disable:true">
+                                    </div>
+                                </div>
+                                <div class="col-sm-4">
+                                    <div class="col-sm-4">
+                                        <label class="control-label">修改时间</label>
+                                    </div>
+                                    <div class="col-sm-8">
+                                        <input class="form-control input-xs" type="text" placeholder="修改时间" disabled="disabled" data-bind="value:FixedAssets.UpdateDate,disable:true">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="viewform-footer">
+                        <button type="button" class="btn btn-default" data-bind="click: closing">关 闭</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- /ko -->
+</div>

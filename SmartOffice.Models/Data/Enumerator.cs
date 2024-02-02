@@ -2090,6 +2090,30 @@ namespace SmartOffice
             [Description("嘉恒翔")]
             JHX
         }
+
+        /// <summary>
+        /// 资产类别
+        /// </summary>
+        public enum emAssetType
+        {
+
+            [Value("A")]
+            [Description("汽车")]
+            Automobile,
+
+            [Value("E")]
+            [Description("电子")]
+            Electron,
+
+            [Value("F")]
+            [Description("家具")]
+            Furniture,
+
+            [Value("B")]
+            [Description("房屋建筑物")]
+            Building,
+
+        }
     }
 }
 

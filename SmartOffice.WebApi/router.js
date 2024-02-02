@@ -86,6 +86,10 @@
         FI_PrjItemListViewModel: "Views/FI_PrjItem/FI_PrjItemListViewModel",
         CashListViewModel: "Views/Cash/CashListViewModel",
         AccountsPayableListViewModel: "Views/AccountsPayable/AccountsPayableListViewModel",
+        PurchaseOrderListViewModel: "Views/PurchaseOrder/PurchaseOrderListViewModel",
+        PurchasePaymentListViewModel: "Views/PurchasePayment/PurchasePaymentListViewModel",
+        FixedAssetsListViewModel: "Views/FixedAssets/FixedAssetsListViewModel",
+        DepreclationViewModel: "Views/Depreclation/DepreclationViewModel",
     }
 });
 define([
@@ -173,6 +177,10 @@ define([
     'FI_PrjItemListViewModel',
     'CashListViewModel',
     'AccountsPayableListViewModel',
+    'PurchaseOrderListViewModel',
+    'PurchasePaymentListViewModel',
+    'FixedAssetsListViewModel',
+    'DepreclationViewModel',
     'Views/Common.js'
 ], function (
     ReimbursementRequestListViewModel,
@@ -258,7 +266,11 @@ define([
     FI_FinModelListViewModel,
     FI_PrjItemListViewModel,
     CashListViewModel,
-    AccountsPayableListViewModel
+    AccountsPayableListViewModel,
+    PurchaseOrderListViewModel,
+    PurchasePaymentListViewModel,
+    FixedAssetsListViewModel,
+    DepreclationViewModel
 ) {
     return new function () {
         var self = this;
@@ -1324,6 +1336,54 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/AccountsPayable/AccountsPayableList.html",
                         factory: AccountsPayableListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "PurchaseOrderList":
+                    //采购申请单
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/PurchaseOrder/PurchaseOrderList.html",
+                        factory: PurchaseOrderListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "PurchasePaymentList":
+                    //采购付款
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/PurchasePayment/PurchasePaymentList.html",
+                        factory: PurchasePaymentListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "FixedAssetsList":
+                    //固定资产
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/FixedAssets/FixedAssetsList.html",
+                        factory:FixedAssetsListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "Depreclation":
+                    //折旧运行
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/Depreclation/Depreclation.html",
+                        factory: DepreclationViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }
