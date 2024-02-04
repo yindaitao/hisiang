@@ -213,6 +213,10 @@ define(['Enumerator', 'DepreclationModel'],
                             );
 
                         }
+                        if (Common.Utilities.isEmpty(self.currentYearMonth())) {
+                            app.message("请先选择折旧月份！");
+                            return;
+                        }
                         ko.utils.arrayForEach(conds, function (item, index) {
                             self.Conditions.push(item);
                         });
