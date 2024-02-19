@@ -54,7 +54,23 @@ define([], function () {
 					}
 				}
 			}, self.DocEntry);
-			
+
+			//资产类别
+			self.AssetTypeCode = ko.observable(entity.AssetTypeCode);
+			self.AssetTypeCode.subscribe(function (oldValue) {
+				//todo
+			}, self.AssetTypeCode, "beforeChange");
+			self.AssetTypeCode.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.AssetTypeCode);
+
+
 			//资产代码
 			self.ItemCode = ko.observable(entity.ItemCode);
 			self.ItemCode.subscribe(function (oldValue) {

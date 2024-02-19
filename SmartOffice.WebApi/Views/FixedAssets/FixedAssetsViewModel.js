@@ -37,19 +37,29 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
             //列表
             self.FixedAssetsLineGridView2 = new MagicBox.GridView();
 
+            //列表3【分摊明细】
+            self.FixedAssetsLineGridView3 = new MagicBox.GridView();
+
             //单据是否可编辑
             self.OrderDisable = ko.observable(false);
             //折旧明细
             self.FixedAssetDepreclationLineList = ko.observableArray();
             var flagData = ko.observable(false);
+            //合计计算
+            self.sum = {
+                //分摊明细数量
+                qtyTotal: ko.observable(0),
+                //分摊明细金额
+                amountTotal: ko.observable(0)
+            }
+            //分摊行合计
+            self.lineTotal = ko.observable("");
             //ViewModel初始化
             self.initialize = function () {
                 try {
                     /*-------------------------------------------------------------*/
                     //初始化数据
                     {
-
-
                         switch (options.Method) {
                             case "New"://创建新订单
                                 {
@@ -88,6 +98,14 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                             model: myModel.FixedAssetDepreclationLine,
                             models: self.FixedAssetDepreclationLineList,
                         });
+                        //gridView 初始化
+                        self.FixedAssetsLineGridView3.initializer({
+                            objectName: " FixedAssetsLineGridView3",
+                            tableId: self.modelId + "-gridview3",
+                            isNavigator: false,
+                            model: myModel.FixedAssetDividingLine,
+                            models: self.FixedAssetDividingLineList,
+                        });
 
                         //gridView 加载数据状态
                         ko.computed(function () {
@@ -104,6 +122,33 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                             else {
                                 app.loading(true);
                             }
+                        });
+                    }
+
+                    {
+                        //总计金额
+                        ko.computed(function () {
+                            self.sum.qtyTotal(0);
+                            //分摊明细
+                            for (var i in self.FixedAssets.FixedAssetDividingLines()) {
+                                var line = self.FixedAssets.FixedAssetDividingLines()[i];
+                                if (line.UIStatus() !== "Delete") {
+                                    self.sum.qtyTotal((self.sum.qtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
+                                    self.sum.amountTotal((self.sum.amountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
+                                }
+                            }
+                            //行合计
+                            self.lineTotal("");
+                            self.lineTotal("行合计：" + self.sum.qtyTotal());
+
+                            //记录状态
+                            var uiStatus = self.FixedAssets.UIStatus();
+                            var status = self.FixedAssets.Status();
+
+                            //回写状态
+                            self.FixedAssets.UIStatus(uiStatus);
+                            self.FixedAssets.Status(status);
+
                         });
                     }
 
@@ -236,6 +281,10 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                         }
                         if (Common.Utilities.isEmpty(self.FixedAssets.AssetName())) {
                             app.message("请输入资产名称");
+                            return false;
+                        }
+                        if (Common.Utilities.isEmpty(self.FixedAssets.AssetTypeCode())) {
+                            app.message("请输入资产类别");
                             return false;
                         }
                         //子对象删除行处理

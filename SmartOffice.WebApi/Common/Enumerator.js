@@ -842,12 +842,11 @@ var Enumerator = {
         { Code: "JHX", Value: "J", Name: "嘉恒翔", },
     ]),
 
-    //资产类别（汽车，电子，家具，房屋建筑物）
+    //资产类别（公司费用，挂靠费用，房屋费用）
     emTripType: ko.observableArray([
-        { Code: "Automobile", Value: "A", Name: "汽车", },
-        { Code: "Electron", Value: "E", Name: "电子", },
-        { Code: "Furniture", Value: "F", Name: "家具", },
-        { Code: "Building", Value: "B", Name: "房屋建筑物", },
+        { Code: "CompanyExpenses", Value: "C", Name: "公司费用", },
+        { Code: "AffiliationFees", Value: "A", Name: "挂靠费用", },
+        { Code: "HousingExpenses", Value: "H", Name: "房屋费用", }
     ]),
 };
 

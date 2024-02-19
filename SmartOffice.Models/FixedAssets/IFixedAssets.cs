@@ -165,6 +165,11 @@ namespace SmartOffice.Models
         /// </summary>
         IFixedAssetDepreclationLines FixedAssetDepreclationLines { get; }
 
+        /// <summary>
+        ///分摊明细集合
+        /// </summary>
+        IFixedAssetDividingLines FixedAssetDividingLines { get; }
+
         #endregion
     }
 }

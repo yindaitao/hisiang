@@ -2096,23 +2096,17 @@ namespace SmartOffice
         /// </summary>
         public enum emAssetType
         {
+            [Value("C")]
+            [Description("公司费用")]
+            CompanyExpenses,
 
             [Value("A")]
-            [Description("汽车")]
-            Automobile,
+            [Description("挂靠费用")]
+            AffiliationFees,
 
-            [Value("E")]
-            [Description("电子")]
-            Electron,
-
-            [Value("F")]
-            [Description("家具")]
-            Furniture,
-
-            [Value("B")]
-            [Description("房屋建筑物")]
-            Building,
-
+            [Value("H")]
+            [Description("房屋费用")]
+            HousingExpenses
         }
     }
 }

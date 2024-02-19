@@ -466,6 +466,15 @@ namespace SmartOffice.Models
         /// </summary>
         public IFixedAssetDepreclationLines FixedAssetDepreclationLines { get { return _FixedAssetDepreclationLines; } }
 
+        /// <summary>
+        /// 分摊明细
+        /// </summary>
+        private IFixedAssetDividingLines _FixedAssetDividingLines;
+        /// <summary>
+        /// 分摊明细
+        /// </summary>
+        public IFixedAssetDividingLines FixedAssetDividingLines { get { return _FixedAssetDividingLines; } }
+
         #endregion
         /// <summary>
         /// 资产主数据构造函数
@@ -478,6 +487,9 @@ namespace SmartOffice.Models
 
             _FixedAssetDepreclationLines = new FixedAssetDepreclationLines(this);
             base.SetPropertyValue<IFixedAssetDepreclationLines>("FixedAssetDepreclationLines", _FixedAssetDepreclationLines);
+
+            _FixedAssetDividingLines = new FixedAssetDividingLines(this);
+            base.SetPropertyValue<IFixedAssetDividingLines>("FixedAssetDividingLines", _FixedAssetDividingLines);
 
             this.ObjectType = "FixedAssets";
         }

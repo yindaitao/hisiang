@@ -61,14 +61,17 @@ define(['Enumerator', 'DepreclationModel'],
                         if (State === false)
                             app.loading(false);
                         else
-                            app.loading(true);
+                            app.loading(true); 
                     });
 
                     self.isSave = ko.computed(function () {
                         var result = ko.observable(false);
                         ko.utils.arrayForEach(self.DepreclationList(), function (line, index) {
-                            if (line.Status() === true || line.UIStatus() !== "Original")
-                                result(true);
+                            if (line.Status() === true || line.UIStatus() !== "Original") {
+                                if (line.Choosed() === "Yes") {
+                                    result(true);
+                                }
+                            }
                         });
                         return result();
                     });
@@ -129,6 +132,10 @@ define(['Enumerator', 'DepreclationModel'],
                 self.dataChangedEvent = function (value) {
                     try {
 
+                        if (Common.Utilities.isEmpty(self.Depreclation.AssetTypeCode())) {
+                            app.message("请先选择资产类别");
+                            return false;
+                        }
                         //gridView 加载数据
                         self.DepreclationGridView.dataLoading({
                             url: "api/View_Depreclation/GetRecords",
@@ -138,6 +145,7 @@ define(['Enumerator', 'DepreclationModel'],
                                 LoadChildren: "NoLoad",
                                 Conditions: [
                                     { FieldName: "DepreclationDate", Operation: "EQUAL", ConditionValue: value.substr(0, 7), Relationship: "AND" },
+                                    { FieldName: "AssetTypeCode", Operation: "EQUAL", ConditionValue: self.Depreclation.AssetTypeCode(), Relationship: "AND" },
                                     { FieldName: "LineStatus", Operation: "EQUAL", ConditionValue:"N"  }
                                 ]
                             },
@@ -213,10 +221,10 @@ define(['Enumerator', 'DepreclationModel'],
                             );
 
                         }
-                        if (Common.Utilities.isEmpty(self.currentYearMonth())) {
-                            app.message("请先选择折旧月份！");
-                            return;
-                        }
+                        //if (Common.Utilities.isEmpty(self.currentYearMonth())) {
+                        //    app.message("请先选择折旧月份！");
+                        //    return;
+                        //}
                         ko.utils.arrayForEach(conds, function (item, index) {
                             self.Conditions.push(item);
                         });

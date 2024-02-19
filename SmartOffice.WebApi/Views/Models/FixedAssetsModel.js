@@ -494,6 +494,275 @@ define([], function () {
 			/***************************************************************************/
 		};
 
+
+		//分摊指定明细
+		myModel.FixedAssetDividingLine = function (entity) {
+			var self = this;
+
+			self.Status = ko.observable(false);
+
+
+			//资产编码
+			self.AssetCode = ko.observable(entity.AssetCode);
+			self.AssetCode.subscribe(function (oldValue) {
+				//todo
+			}, self.AssetCode, "beforeChange");
+			self.AssetCode.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.AssetCode);
+
+			//行号
+			self.LineNum = ko.observable(entity.LineNum);
+			self.LineNum.subscribe(function (oldValue) {
+				//todo
+			}, self.LineNum, "beforeChange");
+			self.LineNum.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.LineNum);
+
+			//对象
+			self.ObjectType = ko.observable(entity.ObjectType);
+			self.ObjectType.subscribe(function (oldValue) {
+				//todo
+			}, self.ObjectType, "beforeChange");
+			self.ObjectType.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.ObjectType);
+
+			//顺序号
+			self.VisibleOrder = ko.observable(entity.VisibleOrder);
+			self.VisibleOrder.subscribe(function (oldValue) {
+				//todo
+			}, self.VisibleOrder, "beforeChange");
+			self.VisibleOrder.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.VisibleOrder);
+
+			//数据版本
+			self.Version = ko.observable(entity.Version);
+			self.Version.subscribe(function (oldValue) {
+				//todo
+			}, self.Version, "beforeChange");
+			self.Version.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Version);
+
+			//备注
+			self.Remarks = ko.observable(entity.Remarks);
+			self.Remarks.subscribe(function (oldValue) {
+				//todo
+			}, self.Remarks, "beforeChange");
+			self.Remarks.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Remarks);
+
+			//行状态
+			self.LineStatus = ko.observable(entity.LineStatus);
+			self.LineStatus.subscribe(function (oldValue) {
+				//todo
+			}, self.LineStatus, "beforeChange");
+			self.LineStatus.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.LineStatus);
+
+			//关闭
+			self.Closed = ko.observable(entity.Closed);
+			self.Closed.subscribe(function (oldValue) {
+				//todo
+			}, self.Closed, "beforeChange");
+			self.Closed.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Closed);
+
+			//取消
+			self.Canceled = ko.observable(entity.Canceled);
+			self.Canceled.subscribe(function (oldValue) {
+				//todo
+			}, self.Canceled, "beforeChange");
+			self.Canceled.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Canceled);
+
+			//金额
+			self.Amount = ko.observable(entity.Amount);
+			self.Amount.subscribe(function (oldValue) {
+				//todo
+			}, self.Amount, "beforeChange");
+			self.Amount.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Amount);
+
+			//数量
+			self.Count = ko.observable(entity.Count);
+			self.Count.subscribe(function (oldValue) {
+				//todo
+			}, self.Count, "beforeChange");
+			self.Count.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.Count);
+
+			//所属部门Id
+			self.InvOrganizationCode = ko.observable(entity.InvOrganizationCode);
+			self.InvOrganizationCode.subscribe(function (oldValue) {
+				//todo
+			}, self.InvOrganizationCode, "beforeChange");
+			self.InvOrganizationCode.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.InvOrganizationCode);
+
+			//所属部门名称
+			self.InvOrganizationName = ko.observable(entity.InvOrganizationName);
+			self.InvOrganizationName.subscribe(function (oldValue) {
+				//todo
+			}, self.InvOrganizationName, "beforeChange");
+			self.InvOrganizationName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.InvOrganizationName);
+
+			//分摊人Id
+			self.EmployeeId = ko.observable(entity.EmployeeId);
+			self.EmployeeId.subscribe(function (oldValue) {
+				//todo
+			}, self.EmployeeId, "beforeChange");
+			self.EmployeeId.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.EmployeeId);
+
+			//分摊人名称
+			self.EmployeeName = ko.observable(entity.EmployeeName);
+			self.EmployeeName.subscribe(function (oldValue) {
+				//todo
+			}, self.EmployeeName, "beforeChange");
+			self.EmployeeName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.EmployeeName);
+
+			//发生日期
+			self.DocDate = ko.observable(entity.DocDate);
+			self.DocDate.subscribe(function (oldValue) {
+				//todo
+			}, self.DocDate, "beforeChange");
+			self.DocDate.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.DocDate);
+
+			//UI状态
+			self.UIStatus = ko.observable(entity.UIStatus);
+			self.UIStatus.subscribe(function (oldValue) {
+				//todo
+			}, self.UIStatus, "beforeChange");
+			self.UIStatus.subscribe(function (newValue) {
+				if (newValue === "Original") {
+					self.Status(false);
+					myModel.Status(false);
+				}
+				else {
+					self.Status(true);
+					myModel.Status(true);
+				}
+			}, self.UIStatus);
+
+			/***************************************************************************/
+
+			/***************************************************************************/
+		};
+
 		//资产主数据
 		myModel.FixedAssets = function (entity) {
 			var self = this;		
@@ -1113,6 +1382,26 @@ define([], function () {
 					}
 				}
 			}, self.FixedAssetDepreclationLines);
+
+			//分摊明细
+			self.FixedAssetDividingLines = ko.observableArray(Common.Utilities.arrayModelmapping(entity.FixedAssetDividingLines, myModel.FixedAssetDividingLine));
+			self.FixedAssetDividingLines.subscribe(function (oldValue) {
+				//todo
+			}, self.FixedAssetDividingLines, "beforeChange");
+			self.FixedAssetDividingLines.subscribe(function (newValue) {
+				for (var i in newValue) {
+					var line = newValue[i];
+					if (line.Status() === true || line.UIStatus() !== "Original") {
+						if (self.UIStatus() !== undefined) {
+							if (self.UIStatus() === "Original") {
+								self.UIStatus("Modify");
+								self.Status(true);
+								myModel.Status(true);
+							}
+						}
+					}
+				}
+			}, self.FixedAssetDividingLines);
 			
 			/***************************************************************************/
 		};

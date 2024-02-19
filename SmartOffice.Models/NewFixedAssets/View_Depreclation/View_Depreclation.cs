@@ -52,7 +52,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("ItemName"); }
             set { this.SetPropertyValue<System.String>("ItemName", value); }
         }
-        
+
+        /// <summary>
+        /// 资产类别
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "AssetTypeCode", DbType = typeof(String))]
+        public Enumerator.emAssetType AssetTypeCode
+        {
+            get { return this.GetPropertyValue<Enumerator.emAssetType>("AssetTypeCode"); }
+            set { this.SetPropertyValue<Enumerator.emAssetType>("AssetTypeCode", value); }
+        }
+
         /// <summary>
         /// 原值
         /// </summary>

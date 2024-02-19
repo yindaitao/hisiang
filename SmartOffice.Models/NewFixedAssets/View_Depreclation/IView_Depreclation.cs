@@ -15,7 +15,12 @@ namespace SmartOffice.Models
         /// 单据编号
         /// </summary>
         System.Int32  DocEntry { get; set; }
-        
+
+        /// <summary>
+        /// 资产类别
+        /// </summary>
+        Enumerator.emAssetType AssetTypeCode { get; set; }
+      
         /// <summary>
         /// 资产代码
         /// </summary>
