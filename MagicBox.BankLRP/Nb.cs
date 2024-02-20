@@ -77,7 +77,12 @@ namespace MagicBox.BankLRP
             //init();
             var obj = new
             {
-                Data = query
+                query.bankAccList,
+                query.beginDate,
+                query.currentPage,
+                query.pageSize,
+                query.custId,
+                query.endDate
             };
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
             Dictionary<string, string> header = new Dictionary<string, string>();
@@ -154,7 +159,13 @@ namespace MagicBox.BankLRP
             //init();
             var obj = new
             {
-                Data = query
+                query.endAmt,
+                query.bankAccList,
+                query.beginAmt,
+                query.beginDate,
+                query.currentPage,
+                query.custId,
+                query.endDate
             };
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
             var result = NbcbSDK.send(appkey, "accInfo", "queryAccDetail", json);
@@ -191,7 +202,12 @@ namespace MagicBox.BankLRP
             //init();
             var obj = new
             {
-                Data = query
+                query.accountSet,
+                query.queryFlag,
+                query.beginDate,
+                query.custId,
+                query.endDate,
+                query.serialNo
             };
             Dictionary<string, string> header = new Dictionary<string, string>();
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
@@ -244,7 +260,9 @@ namespace MagicBox.BankLRP
             //init();
             var obj = new
             {
-                Data = query
+                query.custId,
+                query.downloadNo,
+                query.tradeType
             };
             Dictionary<string, string> header = new Dictionary<string, string>();
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj, new Newtonsoft.Json.Converters.StringEnumConverter());
@@ -295,10 +313,29 @@ namespace MagicBox.BankLRP
         /// <returns></returns>
         public static QueryResult<QueryResult_Data> singleTransfer(string appkey, singleTransferRef query)
         {
-            
+
             var obj = new
             {
-                Data = query
+                query.amt,
+                query.appKey,
+                query.areaSign,
+                query.corpCode,
+                query.custId,
+                query.difBank,
+                query.isForIndividual,
+                query.isSubscribe,
+                query.isTellRcv,
+                query.payAcc,
+                query.purpose,
+                query.rcvAcc,
+                query.rcvBankName,
+                query.rcvBankNo,
+                query.rcvMobile,
+                query.rcvName,
+                query.remark,
+                query.serialNo,
+                query.subaAccountSerial,
+                query.wishPayTime
             };
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
             Dictionary<string, string> header = new Dictionary<string, string>();
@@ -851,7 +888,55 @@ namespace MagicBox.BankLRP
             //init();
             var obj = new
             {
-                Data = query
+                query.agentAcc,
+                query.agentBankSwiftCode,
+                query.bankType,
+                query.contactPhone,
+                query.contacts,
+                query.contractDtlList,
+                query.contractDtlList1,
+                query.contractNo,
+                query.corpCode,
+                query.costAcc,
+                query.costPayer,
+                query.curRemitAmt,
+                query.curRemitAmt2,
+                query.curRemitAmt3,
+                query.custId,
+                query.estimateDate,
+                query.fileUploadCodes,
+                query.goods,
+                query.goods2,
+                query.invoiceAmount,
+                query.invoiceNo,
+                query.isAgent,
+                query.isFullPay,
+                query.paymentProp,
+                query.payMode,
+                query.payUnderFreeTax,
+                query.postscript,
+                query.purpose,
+                query.rcvAcc,
+                query.rcvAddress,
+                query.rcvBankCode,
+                query.rcvCountryCode,
+                query.rcvName,
+                query.rcvSettleType,
+                query.remitAcc,
+                query.remitAcc2,
+                query.remitAcc3,
+                query.remitAddress,
+                query.remitCurCode,
+                query.remitType,
+                query.retCode,
+                query.retMsg,
+                query.serialNo,
+                query.subTransCode,
+                query.subTransCode2,
+                query.totalAmt,
+                query.transAmt,
+                query.transAmt2,
+                query.transferType
             };
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
             var result = NbcbSDK.send(appkey, "tmsForex", "easyRemitSubmit", json);
@@ -930,7 +1015,13 @@ namespace MagicBox.BankLRP
             //init();
             var obj = new
             {
-                Data = query
+                query.batchSerialNo,
+                query.businessCode,
+                query.custId,
+                query.showFlag,
+                query.totalAmt,
+                query.totalNumber,
+                query.transferDtls
             };
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
             var result = NbcbSDK.send(appkey, "batchTransfer", "batchTransfer ", json);
@@ -968,7 +1059,8 @@ namespace MagicBox.BankLRP
             //init();
             var obj = new
             {
-                Data = query
+                query.custId,
+                query.serialNo
             };
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
             var result = NbcbSDK.send(appkey, "singleTransfer", "querySingleTransferResult", json);
@@ -1007,7 +1099,9 @@ namespace MagicBox.BankLRP
             //init();
             var obj = new
             {
-                Data = query
+                query.batchSerialNo,
+                query.custId,
+                query.serialNos
             };
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
             var result = NbcbSDK.send(appkey, "batchTransfer", "queryBatchTransferResult", json);
@@ -1057,7 +1151,12 @@ namespace MagicBox.BankLRP
             //init();
             var obj = new
             {
-                Data = query
+                query.bankAcc,
+                query.bifCode,
+                query.custId,
+                query.note,
+                query.noteState,
+                query.yearMonth
             };
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
             var result = NbcbSDK.send("", "custAccountDayTransList", "custAccountDayTransList", json);
@@ -1090,7 +1189,12 @@ namespace MagicBox.BankLRP
             //init();
             var obj = new
             {
-                Data = query
+                query.accountIdList,
+                query.bifCode,
+                query.billType,
+                query.corpCodeList,
+                query.custId,
+                query.yearMonthList
             };
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
             var result = NbcbSDK.send("", "queryBillDownloadId", "queryBillDownloadId", json);

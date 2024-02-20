@@ -1229,6 +1229,7 @@
     <Content Include="log4net.config" />
     <Content Include="Gemlog.ini" />
     <Content Include="Hisiang.ini" />
+    <Content Include="config-nbbank.json" />
     <None Include="Properties\PublishProfiles\FolderProfile.pubxml" />
     <Content Include="template\考勤表模板.xlsx" />
     <Content Include="Scripts\splitter\Jquery.Element.ResizeEx.js" />
