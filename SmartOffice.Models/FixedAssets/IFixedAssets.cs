@@ -128,6 +128,16 @@ namespace SmartOffice.Models
         System.String InvOrganizationName { get; set; }
 
         /// <summary>
+        /// 基础单据类型
+        /// </summary>
+        System.String BaseType { get; set; }
+
+        /// <summary>
+        /// 基础单据
+        /// </summary>
+        System.Int32 BaseEntry { get; set; }
+
+        /// <summary>
         /// ref
         /// </summary>
         System.String  ref1 { get; set; }

@@ -181,8 +181,7 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                         //// 要添加的月数
                         var monthsToAdd = 12 * self.FixedAssets.UsefulLife() - 1; // 用使用年限计算
 
-                        //// 更新日期对象
-                        currentDate.setMonth(currentDate.getMonth() + parseInt(monthsToAdd));
+                        //// 更新日期对象                |        currentDate.setMonth(currentDate.getMonth() + parseInt(monthsToAdd));
 
                         var month = 0;
                         if (currentDate.getMonth() + 1 < 10) {

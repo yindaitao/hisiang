@@ -1800,6 +1800,40 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                         app.message(e);
                     }
                 }
+
+                //固定资产资本化
+                self.CapitalizationEvent = function () {
+                    try {
+                        Common.Utilities.ajax("api/Reimbursement/SaveCapitalization", ko.toJSON(self.Reimbursement),
+                                //执行成功
+                                function (response) {
+                                    if (response.RecordCount >= 1) {
+                                        dataloading(response.data.DocEntry);
+                                        if (options.Method === "Search") {
+                                            if (options.callback) {
+                                                options.callback();
+                                            }
+                                        }
+                                        else {
+                                            options.Models.splice(0, 0, new myModel.Borrow(response.data));
+                                            self.isSave(false);
+                                        }
+                                        toastr.success('保存成功!');
+                                        app.loading(false);
+                                    }
+                                    else {
+                                        app.message(response.data);
+                                    }
+                                },
+                                //执行错误
+                                function (e) {
+                                    app.message(e);
+                                }
+                            );
+                    } catch (e) {
+                        app.message(e);
+                    }
+                }
             }
 
             //漏斗事件

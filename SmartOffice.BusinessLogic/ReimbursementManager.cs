@@ -528,6 +528,83 @@ namespace SmartOffice.BusinessLogic
             }
         }
 
+        /// <summary>
+        /// 固定资产资本化
+        /// </summary>
+        /// <param name="entity"></param>
+        /// <param name="currentUserId"></param>
+        /// <returns></returns>
+        public WebApiResponse SaveCapitalization(Reimbursement entity, int currentUserId)
+        {
+            var parser = new BusinessObjectParser();
+            try
+            {
+                try
+                {
+                    parser.BeginTransaction();
+
+               
+                    foreach (var item in entity.ReimbursementLines)
+                    {
+                        var newObj = new FixedAssets();
+                        #region 查找费用名称
+                        var cri = new Criteria();
+                        var con = cri.Conditions.New();
+                        con.FieldName = "ReimbursementTypeCode";
+                        con.Operation = emOperateSymbol.EQUAL;
+                        con.ConditionValue = item.ReimbursementTypeCode;
+                        var resulReimbursementType = parser.Search<IReimbursementType>(cri);
+                        if (resulReimbursementType.ResultFlag == false) throw new Exception(resulReimbursementType.ResultMessage);
+                        var ReimbursementType = resulReimbursementType.BusinessObjects.FirstOrDefault();
+                        #endregion
+
+                        newObj.Activated = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                        newObj.AssetCode =  item.ReimbursementTypeCode;
+                        newObj.AssetName = ReimbursementType.ReimbursementTypeName;
+                        newObj.Qty = 1;
+                        newObj.APC = (decimal)item.AmountBeforeVat;//原值=不含税总额
+                        newObj.SalvageVal = Math.Round((decimal)item.AmountBeforeVat * 5 / 100, 2);//残值 = 原值 * 0.05
+                        newObj.OrDpAcc = newObj.APC - newObj.SalvageVal;
+                        newObj.CreatorId = entity.CreatorId;
+                        newObj.CreateDate = new DateTime();
+                        newObj.CompanyId = entity.CompanyId;
+                        newObj.InvCompanyId = entity.InvCompanyId;
+                        newObj.BaseType = entity.ObjectType;
+                        newObj.BaseEntry = entity.DocEntry;
+                        foreach (var oldLine in entity.ReimbursementDividingLines)
+                        {
+                            var newline = newObj.FixedAssetDividingLines.New();
+                            newline.AssetCode = item.ReimbursementTypeCode;
+                            newline.LineNum = oldLine.LineNum;
+                            newline.Remarks = oldLine.Remarks;
+                            newline.Amount = oldLine.Amount;
+                            newline.Count = oldLine.Count;
+                            newline.InvOrganizationCode = oldLine.InvOrganizationCode;
+                            newline.EmployeeId = oldLine.EmployeeId;
+                            newline.DocDate = oldLine.DocDate;
+                        }
+                        var resFix = parser.Save<IFixedAssets>(newObj);
+                        if (resFix.ResultFlag == false) throw new Exception(resFix.ResultMessage);
+                    }
+                    parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
+                }
+                catch (Exception ex)
+                {
+                    parser.EndTransaction(MagicBox.Database.TransactionOptions.Rollback);
+                    throw ex;
+                }
+                return new WebApiResponse()
+                {
+                    RecordCount = 1,
+                    data = entity
+                };
+            }
+            catch (Exception ex)
+            {
+                throw ex;
+            }
+        }
+
 
     }
 }

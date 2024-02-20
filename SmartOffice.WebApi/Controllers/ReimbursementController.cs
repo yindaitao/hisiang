@@ -169,6 +169,27 @@ namespace SmartOffice.Controllers
                 throw new MyHttpException(ex);
             }
         }
+        /// <summary>
+        ///固定资产资本化
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/Reimbursement/SaveCapitalization")]
+        public WebApiResponse SaveCapitalization(Reimbursement Entity)
+        {
+            try
+            {
+                var manager = new ReimbursementManager();
+                return manager.SaveCapitalization(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+        
 
     }
 }
