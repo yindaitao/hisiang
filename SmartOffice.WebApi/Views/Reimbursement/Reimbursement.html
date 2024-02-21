@@ -38,7 +38,7 @@
                                 <!-- ko if:Reimbursement.IsWaitInvoice()==='Yes'-->
                                 <button type="button" class="btn btn-warning btn-sm" data-bind="click:InvoiceUploaderEvent">保存发票信息</button>
                                 <!-- /ko -->
-                                <!-- ko if:Reimbursement.CostTypeCode()==='GDZC' || Reimbursement.CostTypeCode()==='GDZCTX1'|| Reimbursement.CostTypeCode()==='GDZCTX2'|| Reimbursement.CostTypeCode()==='GDZCTX3'-->
+                                <!-- ko if:(Reimbursement.CostTypeCode()==='GDZC' || Reimbursement.CostTypeCode()==='GDZCTX1'|| Reimbursement.CostTypeCode()==='GDZCTX2'|| Reimbursement.CostTypeCode()==='GDZCTX3')&& Reimbursement.Closed()==='Yes' && Reimbursement.DocStatus()==='Close'-->
                                 <button type="button" class="btn btn-warning btn-sm" data-bind="click:CapitalizationEvent">固定资产资本化</button>
                                 <!-- /ko -->
                                 <!-- /ko -->
@@ -459,6 +459,7 @@
                                                             <th width="60">税额</th>
                                                             <th width="90">发票代码</th>
                                                             <th width="90">发票号码</th>
+                                                            <th width="90">固定资产名称</th>
                                                             <th width="100">备注</th>
                                                             <th width="40">张数</th>
                                                             <td width="40">币种</td>
@@ -541,6 +542,9 @@
                                                             </td>
                                                             <td width="90">
                                                                 <input type="text" class="input-xs" data-bind="value:InvoiceNo,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')" />
+                                                            </td>
+                                                            <td width="40">
+                                                                <input type="text" class="input-xs" data-bind="value:AssetName,valueUpdate:'afterkeydown'" />
                                                             </td>
                                                             <td width="100">
                                                                 <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')" />

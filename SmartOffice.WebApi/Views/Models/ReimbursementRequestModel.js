@@ -398,7 +398,37 @@ define([], function () {
 					}
 				}
 			}, self.Imgs);
-					
+
+			//资产代码
+			self.AssetCode = ko.observable(entity.AssetCode);
+			self.AssetCode.subscribe(function (oldValue) {
+				//todo
+			}, self.AssetCode, "beforeChange");
+			self.AssetCode.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.AssetCode);
+
+			//资产名称
+			self.AssetName = ko.observable(entity.AssetName);
+			self.AssetName.subscribe(function (oldValue) {
+				//todo
+			}, self.AssetName, "beforeChange");
+			self.AssetName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.AssetName);
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

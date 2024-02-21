@@ -664,71 +664,6 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         app.loading(true);
                         //保存前验证
                         {
-                            //if (self.ReimbursementRequest.ReimbursementType() === "Other") {
-                            //    if (self.ReimbursementRequest.InvOrganizationCode() === "seajet") {
-                            //        app.message("部门费用时所属部门不允许是总公司");
-                            //        return false;
-                            //    } else {
-                            //        var criteria = {
-                            //            type: "Search",
-                            //            Parameter: {
-                            //                LoadChildren: "NoLoad",
-                            //                Conditions: [
-                            //                    { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                            //                    { FieldName: "Code", Operation: "EQUAL", ConditionValue: self.ReimbursementRequest.InvOrganizationCode() }
-                            //                ],
-                            //            },
-                            //        };
-                            //        var response = Common.Utilities.ajaxAsync("api/Organization/GetOrganizations", criteria);
-                            //        if (response.RecordCount >= 1) {
-                            //            if (response.RecordCount === 1) {
-                            //                if (response.data[0].ParentId === "-1") {
-                            //                    app.message("部门费用时所属部门不允许是总公司");
-                            //                    return false;
-                            //                }
-                            //            }
-                            //        } else {
-                            //            app.message("所属部门不存在，请检查");
-                            //            return false;
-                            //        }
-                            //    }
-                            //}
-
-                            //if (self.ReimbursementRequest.InvOrganizationCode() === "seajet") {
-                            //    if (self.ReimbursementRequest.ShareType() !== "All") {
-                            //        app.message("所属部门不允许是总公司，请检查分摊类型");
-                            //        return false;
-                            //    }
-                            //} else {
-                            //    var criteria = {
-                            //        type: "Search",
-                            //        Parameter: {
-                            //            LoadChildren: "NoLoad",
-                            //            Conditions: [
-                            //                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                            //                { FieldName: "Code", Operation: "EQUAL", ConditionValue: self.ReimbursementRequest.InvOrganizationCode() }
-                            //            ],
-                            //        },
-                            //    };
-                            //    var response = Common.Utilities.ajaxAsync("api/Organization/GetOrganizations", criteria);
-                            //    if (response.RecordCount >= 1) {
-                            //        if (response.RecordCount === 1) {
-                            //            if (response.data[0].ParentId==="-1") {
-                            //                app.message("所属部门不能为顶级节点，请重新选择");
-                            //                return false;
-                            //            }
-                            //        }
-                            //    } else {
-                            //        app.message("所属部门不存在，请检查");
-                            //        return false;
-                            //    }
-
-
-                            //}
-
-
-
-
                             if (Common.Utilities.isEmpty(self.ReimbursementRequest.ReimbursementType())) {
                                 app.message("请选择报销类型");
                                 return false;
@@ -769,6 +704,15 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 app.message("请添加报销明细");
                                 return false;
                             }
+                            //验证如果报销类型是固定资产，报销明细只允许录入一条
+                            if (self.ReimbursementRequest.CostTypeCode() === 'GDZC' || self.ReimbursementRequest.CostTypeCode() === 'GDZCTX1' ||
+                                self.ReimbursementRequest.CostTypeCode() === 'GDZCTX2' || self.ReimbursementRequest.CostTypeCode() === 'GDZCTX3') {
+                                if (self.ReimbursementRequest.ReimbursementRequestLines().length >1) {
+                                    app.message("费用类型为固定资产，报销明细只允许录入一条！");
+                                    return false;
+                                }
+                            }
+
                             if (self.ReimbursementRequest.ReimbursementType() === "Share") {
                                 if (self.ReimbursementRequest.ReimbursementRequestDividingLines().length <= 0) {
                                     app.message("请添加分摊明细");
@@ -828,6 +772,15 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 //    isNull = true;
                                 //    return false;
                                 //}
+                                //验证如果报销类型是固定资产，报销明细必须录入固定资产名称
+                                if (self.ReimbursementRequest.CostTypeCode() === 'GDZC' || self.ReimbursementRequest.CostTypeCode() === 'GDZCTX1' ||
+                                    self.ReimbursementRequest.CostTypeCode() === 'GDZCTX2' || self.ReimbursementRequest.CostTypeCode() === 'GDZCTX3') {
+                                    if (Common.Utilities.isEmpty(data.AssetName())) {
+                                        app.message("费用明细,第" + (index + 1) + "行，请录入固定资产名称");
+                                        isNull = true;
+                                        return false;
+                                    }
+                                }
                                 if (Common.Utilities.isEmpty(data.Amount())) {
                                     app.message("费用明细,第" + (index + 1) + "行，请输入金额");
                                     isNull = true;

@@ -331,12 +331,6 @@
                                                             <thead>
                                                                 <tr>
                                                                     <th width="30">#</th>
-                                                                    <th width="23">
-                                                                        <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox',
-                                                                                          bindTrueValue:'Yes'
-                                                                                        ">
-                                                                        </my-inputcheckbox>
-                                                                    </th>
                                                                     <th width="120">部门</th>
                                                                     <th width="120">姓名</th>
                                                                     <th width="120">金额</th>
@@ -346,21 +340,11 @@
                                                             <tbody data-bind="foreach:FixedAssets.FixedAssetDividingLines">
                                                                 <tr>
                                                                     <td width="30" data-bind="text:$index()+1"></td>
-                                                                    <td width="23">
-                                                                        <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox'+$index(),
-                                                                                          bindTrueValue:'Yes',
-                                                                                          bindClick:$parent.selectedEvent.bind($data,$data,$element,$context),
-                                                                                          bindField:Choosed">
-                                                                        </my-inputcheckbox>
-                                                                    </td>
                                                                     <td width="120" data-bind="text:InvOrganizationName"></td>
                                                                     <td width="120">
                                                                         <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-UserName-'+($index()+1)
                                                                                    ,bindField:$data.EmployeeName
                                                                                    ,bindTitle:'选择人员'
-                                                                                   ,selectEvent:$parent.selectUserEvent.bind($data,$data,null)
-                                                                                   ,changedEvent:$parent.changeUserEvent.bind($data,$data)
-                                                                                   ,enable:$parent.OrderDisable()===false
                                                                                    ">
                                                                         </my-inputselectbox>
                                                                     </td>
@@ -378,7 +362,7 @@
                                                             </tbody>
                                                             <tfoot>
                                                                 <tr>
-                                                                    <td colspan="3"></td>
+                                                                    <td colspan="2"></td>
                                                                     <td data-bind="text:lineTotal"></td>
                                                                     <td data-bind="text:sum.amountTotal"></td>
                                                                     <td></td>

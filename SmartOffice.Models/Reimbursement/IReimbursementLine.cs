@@ -77,6 +77,16 @@ namespace SmartOffice.Models
         System.String Currency { get; set; }
 
         /// <summary>
+        /// 资产代码
+        /// </summary>
+        System.String AssetCode { get; set; }
+
+        /// <summary>
+        /// 资产名称
+        /// </summary>
+        System.String AssetName { get; set; }
+
+        /// <summary>
         /// 图片名称
         /// </summary>
         System.String ImgName { get; set; }

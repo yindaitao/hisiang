@@ -276,6 +276,27 @@ namespace SmartOffice.Models
             set { this.SetPropertyValue<System.String>("Imgs", value); }
         }
 
+
+        /// <summary>
+        /// 资产代码
+        /// </summary>
+        [PropertyMapping(FieldName = "AssetCode", DbType = typeof(String), IsPrimary = true)]
+        public System.String AssetCode
+        {
+            get { return this.GetPropertyValue<System.String>("AssetCode"); }
+            set { this.SetPropertyValue<System.String>("AssetCode", value); }
+        }
+
+        /// <summary>
+        /// 资产名称
+        /// </summary>
+        [PropertyMapping(FieldName = "AssetName", DbType = typeof(String))]
+        public System.String AssetName
+        {
+            get { return this.GetPropertyValue<System.String>("AssetName"); }
+            set { this.SetPropertyValue<System.String>("AssetName", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>
