@@ -280,7 +280,7 @@ namespace SmartOffice.Models
         /// <summary>
         /// 资产代码
         /// </summary>
-        [PropertyMapping(FieldName = "AssetCode", DbType = typeof(String), IsPrimary = true)]
+        [PropertyMapping(FieldName = "AssetCode", DbType = typeof(String))]
         public System.String AssetCode
         {
             get { return this.GetPropertyValue<System.String>("AssetCode"); }

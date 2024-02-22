@@ -547,20 +547,27 @@ namespace SmartOffice.BusinessLogic
                     foreach (var item in entity.ReimbursementLines)
                     {
                         var newObj = new FixedAssets();
-                        #region 查找费用名称
+                        #region 查找固定资产是否已经资本化
                         var cri = new Criteria();
                         var con = cri.Conditions.New();
-                        con.FieldName = "ReimbursementTypeCode";
+                        con.FieldName = "AssetCode";
+                        con.ConditionType = emConditionType.FieldValue;
                         con.Operation = emOperateSymbol.EQUAL;
-                        con.ConditionValue = item.ReimbursementTypeCode;
-                        var resulReimbursementType = parser.Search<IReimbursementType>(cri);
-                        if (resulReimbursementType.ResultFlag == false) throw new Exception(resulReimbursementType.ResultMessage);
-                        var ReimbursementType = resulReimbursementType.BusinessObjects.FirstOrDefault();
+                        con.ConditionValue = item.AssetCode;         
+                        var searResult = parser.Search<IFixedAssets>(cri);
+                        if (searResult.BusinessObjects.Count>=1) {
+                            throw new Exception("固定资产已经存在，不能重复资本化！" + searResult.ResultMessage);
+                        }
                         #endregion
+                        //查找固定资产编码
+                        var result = parser.SearchCounter<IFixedAssets>();
+                        result = result == 0 ? 0 : result;
+                        result++;
+                        var resourceId = "ZH" + result.ToString("0000");
 
                         newObj.Activated = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
-                        newObj.AssetCode =  item.ReimbursementTypeCode;
-                        newObj.AssetName = ReimbursementType.ReimbursementTypeName;
+                        newObj.AssetCode = resourceId;
+                        newObj.AssetName = item.AssetName;
                         newObj.Qty = 1;
                         newObj.APC = (decimal)item.AmountBeforeVat;//原值=不含税总额
                         newObj.SalvageVal = Math.Round((decimal)item.AmountBeforeVat * 5 / 100, 2);//残值 = 原值 * 0.05
@@ -585,6 +592,10 @@ namespace SmartOffice.BusinessLogic
                         }
                         var resFix = parser.Save<IFixedAssets>(newObj);
                         if (resFix.ResultFlag == false) throw new Exception(resFix.ResultMessage);
+                        //回写报销明细里的固定资产编码
+                        item.AssetCode = resourceId;
+                        var saveRe = parser.Save<IReimbursementLine>(item);
+                        if (saveRe.ResultFlag == false) { throw new Exception("错误:" + saveRe.ResultMessage); }
                     }
                     parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
                 }
