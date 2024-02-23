@@ -48,8 +48,10 @@ namespace SmartOffice.BusinessLogic
         {
             var parser = new BusinessObjectParser();
 
+            decimal amount = 0;
             foreach (var line in entity)
             {
+                amount = amount + line.DepreciationAmount;//计算折旧总金额
                 //创建一条记录，折旧表里
                 var EntityNew = new Depreclation();
                 EntityNew.CreatorId = currentUserId;
@@ -76,181 +78,73 @@ namespace SmartOffice.BusinessLogic
                 }
             }
             //折旧运行需要生成新的报销单
-            //switch ((bo as IApprove).ApproveStatus)
-            //{
-            //    //审批通过后
-            //    case Core.Data.Enumerator.emApproveStatus.Approved:
-            //        var request = (bo as IReimbursementRequest);
-            //        request.Closed = Core.Data.Enumerator.emYesOrNo.Yes;
-            //        request.DocStatus = Core.Data.Enumerator.emDocStatus.Close;
-            //        var ret = parser.Save<IReimbursementRequest>(request);
-            //        if (ret.ResultFlag == false) { throw new Exception(ret.ResultMessage); }
-            //        var newObj = new Reimbursement();
-            //        newObj.CreatorId = request.CreatorId;
-            //        newObj.CreateDate = request.CreateDate;
-            //        newObj.Remarks = request.Remarks;
-            //        newObj.OperatingRemarks = request.OperatingRemarks;
-            //        newObj.CompanyId = request.CompanyId;
-            //        newObj.OrganizationCode = request.OrganizationCode;
-            //        newObj.ApproveComments = request.ApproveComments;
-            //        newObj.ApprovalCount = request.ApprovalCount;
-            //        newObj.BaseType = request.ObjectType;
-            //        newObj.BaseEntry = request.DocEntry.ToString();
-            //        newObj.DocDate = request.DocDate;
-            //        newObj._IsApproving = request._IsApproving;
-            //        newObj.ReimbursementType = request.ReimbursementType;
-            //        newObj.ShareType = request.ShareType;
-            //        newObj.CostTypeCode = request.CostTypeCode;
-            //        newObj.CostTypeType = request.CostTypeType;
-            //        newObj.VehicleCode = request.VehicleCode;
-            //        newObj.PayType = request.PayType;
-            //        newObj.IsRepaymentBorrow = request.IsRepaymentBorrow;
-            //        newObj.IsRepaymentPrepay = request.IsRepaymentPrepay;
-            //        newObj.IsRepaymentCollect = request.IsRepaymentCollect;
-            //        newObj.IsRepaymentAccountsPayable = request.IsRepaymentAccountsPayable;
-            //        newObj.IsRepaymentReceive = request.IsRepaymentReceive;
-            //        newObj.ReimbursementAmount = request.ReimbursementAmount;
-            //        newObj.OpenReimbursementAmount = newObj.ReimbursementAmount;
-            //        newObj.WriteOffAmount = request.WriteOffAmount;
-            //        newObj.Amount = request.Amount;
-            //        newObj.BPCode = request.BPCode;
-            //        newObj.Bank = request.Bank;
-            //        newObj.AccountCode = request.AccountCode;
-            //        newObj.AccountName = request.AccountName;
-            //        newObj.Currency = request.Currency;
-            //        newObj.InvCompanyId = request.InvCompanyId;
-            //        newObj.InvOrganizationCode = request.InvOrganizationCode;
-            //        newObj.IsDepleteMangement = request.IsDepleteMangement;
-            //        newObj.InvDate = request.InvDate;
-            //        newObj.PersonName = request.PersonName;
-            //        newObj.EmployeePersonId = request.EmployeePersonId;
-            //        newObj.IsWaitInvoice = request.IsWaitInvoice;
-            //        //如果报销申请支付方式选择了“无需支付”，财务报销单从哪里付直接赋值“无需支付”
-            //        if (request.PayType == SmartOffice.Enumerator.emPayType.NoPayment)
-            //        {
-            //            newObj.PaymentType = SmartOffice.Enumerator.emPaymentType.NoNeedPay;
-            //        }
+            var newObj = new Reimbursement();
+            newObj.CreatorId = currentUserId;
+            newObj.CreateDate = DateTime.Now;
+            newObj.CompanyId = entity[0].CompanyId;//是否需要
+            newObj.BaseType = entity[0].ObjectType;
+            newObj.BaseEntry = entity[0].ItemCode;
+            newObj.DocDate = DateTime.Now;
+            newObj.ReimbursementType = Enumerator.emReimbursementType.Share;
+            newObj.CostTypeCode = "GDZCTX2";//主表费用类型
+            newObj.CostTypeType = "O";
+            newObj.PayType = Enumerator.emPayType.NoPayment;  //无需支付
+            newObj.ReimbursementAmount = amount;
+            newObj.OpenReimbursementAmount = amount;
+            newObj.WriteOffAmount = 0;
+            newObj.Amount = amount;
+            newObj.InvCompanyId = entity[0].InvCompanyId;
+            newObj.InvOrganizationCode = entity[0].InvOrganizationCode;
+            newObj.InvDate = entity[0].DepreclationDate.ToString();
+            newObj.PaymentType = SmartOffice.Enumerator.emPaymentType.NoNeedPay;
 
-            //        #region 序列号
-            //        var serial = new SerialNumberManager();
-            //        var serialResult = serial.GetDocSerialNumber(newObj.ObjectType, parser);
-            //        if (serialResult.RecordCount == 1)
-            //        {
-            //            newObj.DocNum = serialResult.data.ToString();
-            //            var saveSerial = serial.SaveDocSerialNumber(parser, newObj.ObjectType, newObj.DocNum);
-            //        }
-            //        #endregion
-            //        foreach (var oldLine in request.ReimbursementRequestLines)
-            //        {
-            //            var newLine = newObj.ReimbursementLines.New();
-            //            newLine.LineNum = oldLine.LineNum;
-            //            newLine.ReimbursementTypeCode = oldLine.ReimbursementTypeCode;
-            //            newLine.Remarks = oldLine.Remarks;
-            //            newLine.Amount = oldLine.Amount;
-            //            newLine.Count = oldLine.Count;
-            //            newLine.VatCode = oldLine.VatCode;
-            //            newLine.VatRate = oldLine.VatRate;
-            //            newLine.Currency = oldLine.Currency;
-            //            newLine.ImgName = oldLine.ImgName;
-            //            newLine.Imgs = oldLine.Imgs;
-            //            newLine.InvoiceDate = oldLine.InvoiceDate;
-            //            newLine.InvoiceNo = oldLine.InvoiceNo;
-            //            newLine.InvoiceCode = oldLine.InvoiceCode;
-            //            newLine.AmountBeforeVat = oldLine.AmountBeforeVat;
-            //            newLine.AmountVat = oldLine.AmountVat;
-            //        }
-            //        //冲销明细----应付款
-            //        foreach (var item in request.ReimbursementRequestAccountsPayableLines)
-            //        {
-            //            var newItem = newObj.ReimbursementAccountsPayableLines.New();
-            //            newItem.LineNum = item.LineNum;
-            //            newItem.Remarks = item.Remarks;
-            //            newItem.Amount = item.Amount;
-            //            newItem.OpenAmount = item.OpenAmount;
-            //            newItem.BaseType = item.BaseType;
-            //            newItem.BaseEntry = item.BaseEntry;
-            //        }
-            //        //冲销明细----借款
-            //        foreach (var item in request.ReimbursementRequestRepaymentLines)
-            //        {
-            //            var newItem = newObj.ReimbursementRepaymentLines.New();
-            //            newItem.LineNum = item.LineNum;
-            //            newItem.Remarks = item.Remarks;
-            //            newItem.Amount = item.Amount;
-            //            newItem.OpenAmount = item.OpenAmount;
-            //            newItem.BaseType = item.BaseType;
-            //            newItem.BaseEntry = item.BaseEntry;
-            //        }
-            //        //冲销明细----预付款
-            //        foreach (var item in request.ReimbursementRequestPrepaymentLines)
-            //        {
-            //            var newItem = newObj.ReimbursementPrepaymentLines.New();
-            //            newItem.LineNum = item.LineNum;
-            //            newItem.Remarks = item.Remarks;
-            //            newItem.Amount = item.Amount;
-            //            newItem.OpenAmount = item.OpenAmount;
-            //            newItem.BaseType = item.BaseType;
-            //            newItem.BaseEntry = item.BaseEntry;
-            //        }
-            //        //冲销明细---收款
-            //        foreach (var item in request.ReimbursementRequestCollectionLines)
-            //        {
-            //            var newItem = newObj.ReimbursementCollectionLines.New();
-            //            newItem.LineNum = item.LineNum;
-            //            newItem.Remarks = item.Remarks;
-            //            newItem.Amount = item.Amount;
-            //            newItem.OpenAmount = item.OpenAmount;
-            //            newItem.BaseType = item.BaseType;
-            //            newItem.BaseEntry = item.BaseEntry;
-            //        }
-            //        //冲销明细---预收款
-            //        foreach (var item in request.ReimbursementRequestAdvanceReceiveLines)
-            //        {
-            //            var newItem = newObj.ReimbursementAdvanceReceiveLines.New();
-            //            newItem.LineNum = item.LineNum;
-            //            newItem.Remarks = item.Remarks;
-            //            newItem.Amount = item.Amount;
-            //            newItem.OpenAmount = item.OpenAmount;
-            //            newItem.BaseType = item.BaseType;
-            //            newItem.BaseEntry = item.BaseEntry;
-            //        }
-            //        //分摊明细
-            //        foreach (var item in request.ReimbursementRequestDividingLines)
-            //        {
-            //            var newItem = newObj.ReimbursementDividingLines.New();
-            //            newItem.LineNum = item.LineNum;
-            //            newItem.Remarks = item.Remarks;
-            //            newItem.Amount = item.Amount;
-            //            newItem.Count = item.Count;
-            //            newItem.InvOrganizationCode = item.InvOrganizationCode;
-            //            newItem.EmployeeId = item.EmployeeId;
-            //            newItem.DocDate = item.DocDate;
-            //        }
-            //        foreach (var attLine in request.ReimbursementRequestAttLines)
-            //        {
-            //            var newAttLine = newObj.ReimbursementAttLines.New();
-            //            newAttLine.LineNum = attLine.LineNum;
-            //            newAttLine.Remarks = attLine.Remarks;
-            //            newAttLine.ImgName = attLine.ImgName;
-            //            newAttLine.Imgs = attLine.Imgs;
-            //            newAttLine.UploadUserId = attLine.UploadUserId;
-            //            newAttLine.UploadDate = attLine.UploadDate;
-            //        }
-            //        var result = parser.Save<IReimbursement>(newObj);
-            //        if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
-            //        break;
-            //    case Core.Data.Enumerator.emApproveStatus.Pending:
-            //        break;
-            //    //拒绝
-            //    case Core.Data.Enumerator.emApproveStatus.Rejected:
-            //        var request1 = (bo as IReimbursementRequest);
-            //        request1.Approve = Core.Data.Enumerator.emYesOrNo.No;
-            //        var result1 = parser.Save<IReimbursementRequest>(request1);
-            //        if (result1.ResultFlag == false) throw new Exception(result1.ResultMessage);
-            //        break;
-            //    default:
-            //        break;
-            //}
+            #region 序列号
+            var serial = new SerialNumberManager();
+            var serialResult = serial.GetDocSerialNumber(newObj.ObjectType, parser);
+            if (serialResult.RecordCount == 1)
+            {
+                newObj.DocNum = serialResult.data.ToString();
+                var saveSerial = serial.SaveDocSerialNumber(parser, newObj.ObjectType, newObj.DocNum);
+            }
+            #endregion
+            int i = 0;
+            foreach (var item in entity)
+            {
+                i = i + 1;
+                var newLine = newObj.ReimbursementLines.New();
+                newLine.LineNum = i;
+                newLine.ReimbursementTypeCode = "GDZCTX"; //固定资产摊销
+                newLine.Amount = item.DepreciationAmount;
+                newLine.Count = 1;
+                newLine.VatCode = "22";
+                newLine.VatRate = 0;
+                newLine.Currency = "CNY";
+                newLine.AmountBeforeVat = item.DepreciationAmount;
+                newLine.AmountVat = 0;
+            }
+            //查找对应固定资产的分摊明细
+            var cri = new Criteria();
+            var con = cri.Conditions.New();
+            con.FieldName = "AssetCode";
+            con.Operation = emOperateSymbol.EQUAL;
+            con.ConditionValue = entity[0].ItemCode;
+            con.Relationship = Relationship.AND;
+            var res = parser.Search<FixedAssetDividingLine>(cri);
+            if (res.ResultFlag == false) throw new Exception(res.ResultMessage);
+            //分摊明细
+            foreach (var item in res.BusinessObjects)
+            {
+                var newItem = newObj.ReimbursementDividingLines.New();
+                newItem.LineNum = item.LineNum;
+                newItem.Remarks = item.Remarks;
+                newItem.Amount = (decimal)item.Amount;
+                newItem.Count = item.Count;
+                newItem.InvOrganizationCode = item.InvOrganizationCode;
+                newItem.EmployeeId = item.EmployeeId;
+                newItem.DocDate = item.DocDate;
+            }
+            var resultRei = parser.Save<IReimbursement>(newObj);
+            if (resultRei.ResultFlag == false) throw new Exception(resultRei.ResultMessage);
             return new WebApiResponse()
             {
                 RecordCount = 1,

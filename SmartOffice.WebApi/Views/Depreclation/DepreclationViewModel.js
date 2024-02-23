@@ -175,10 +175,14 @@ define(['Enumerator', 'DepreclationModel'],
                         if (self.IsDelete() === false) {
                             var isReturn = false;
                             ko.utils.arrayForEach(handleDataList, function (item, index) {
-                                //if (Common.Utilities.isEmpty(item.Quantity()) || Common.Utilities.isEmpty(item.Amount())) {
-                                //    toastr.warning("数量或金额不能为空！！");
-                                //    isReturn = true;
-                                //}
+                                if (line.InvCompanyId() !== handleDataList[0].InvCompanyId()) {
+                                    toastr.warning("折旧记账公司必须是同一个");
+                                    isReturn = true;
+                                }
+                                if (line.AssetTypeCode() !== handleDataList[0].AssetTypeCode()) {
+                                    toastr.warning("折旧资产类别必须是同一个资产类别");
+                                    isReturn = true;
+                                }
                             });
                             if (isReturn) {
                                 app.loading(false);

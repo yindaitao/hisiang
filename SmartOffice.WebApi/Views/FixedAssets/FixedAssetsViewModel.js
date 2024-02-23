@@ -137,9 +137,31 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                                     self.sum.amountTotal((self.sum.amountTotal() + Common.Convert.ToDouble(line.Amount())).Digits2());
                                 }
                             }
+
                             //行合计
                             self.lineTotal("");
                             self.lineTotal("行合计：" + self.sum.qtyTotal());
+
+                            //// 获取折旧开始日期
+                            //var currentDate = new Date(self.FixedAssets.DprStartData());
+                            ////// 要添加的月数
+                            //var monthsToAdd = 12 * self.FixedAssets.UsefulLife() - 1; // 用使用年限计算
+
+                            ////// 更新日期对象                |        currentDate.setMonth(currentDate.getMonth() + parseInt(monthsToAdd));
+
+                            //var month = 0;
+                            //if (currentDate.getMonth() + 1 < 10) {
+                            //    month = "0" + (currentDate.getMonth() + 1);
+                            //} else {
+                            //    month = currentDate.getMonth() + 1;
+                            //}
+                            //var date = 0;
+                            //if (currentDate.getDate() < 10) {
+                            //    date = "0" + currentDate.getDate();
+                            //} else {
+                            //    date = currentDate.getDate();
+                            //}
+                            //self.FixedAssets.DprEndData(currentDate.getFullYear() + "-" + month + "-" + date);
 
                             //记录状态
                             var uiStatus = self.FixedAssets.UIStatus();
@@ -154,6 +176,61 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
 
                     /*-------------------------------------------------------------*/
                     //TODO
+
+                    //监听
+                    {
+                        self.FixedAssets.DprStartData.subscribe(function (newValue) {
+                            if (!Common.Utilities.isEmpty(newValue)) {
+                                // 获取折旧开始日期
+                                var currentDate = new Date(newValue);
+                                //// 要添加的月数
+                                var monthsToAdd = 12 * self.FixedAssets.UsefulLife() - 1; // 用使用年限计算
+
+                                //// 更新日期对象
+                                currentDate.setMonth(currentDate.getMonth() + parseInt(monthsToAdd));
+
+                                var month = 0;
+                                if (currentDate.getMonth() + 1 < 10) {
+                                    month = "0" + (currentDate.getMonth() + 1);
+                                } else {
+                                    month = currentDate.getMonth() + 1;
+                                }
+                                var date = 0;
+                                if (currentDate.getDate() < 10) {
+                                    date = "0" + currentDate.getDate();
+                                } else {
+                                    date = currentDate.getDate();
+                                }
+                                self.FixedAssets.DprEndData(currentDate.getFullYear() + "-" + month + "-" + date);
+                            }
+                        }, self.FixedAssets.DprStartData);
+                        self.FixedAssets.UsefulLife.subscribe(function (newValue) {
+                            if (!Common.Utilities.isEmpty(newValue)) {
+                                // 获取折旧开始日期
+                                var currentDate = new Date(self.FixedAssets.DprStartData());
+                                //// 要添加的月数
+                                var monthsToAdd = 12 * newValue - 1; // 用使用年限计算
+
+                                //// 更新日期对象    
+                                currentDate.setMonth(currentDate.getMonth() + parseInt(monthsToAdd));
+
+                                var month = 0;
+                                if (currentDate.getMonth() + 1 < 10) {
+                                    month = "0" + (currentDate.getMonth() + 1);
+                                } else {
+                                    month = currentDate.getMonth() + 1;
+                                }
+                                var date = 0;
+                                if (currentDate.getDate() < 10) {
+                                    date = "0" + currentDate.getDate();
+                                } else {
+                                    date = currentDate.getDate();
+                                }
+                                self.FixedAssets.DprEndData(currentDate.getFullYear() + "-" + month + "-" + date);
+                                console.log(self.FixedAssets.DprEndData());
+                            }
+                        }, self.FixedAssets.UsefulLife);
+                    }
                 }
                 catch (e) {
                     app.message(e);
@@ -176,26 +253,7 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                     if (response.RecordCount >= 1) {
                         Common.Utilities.InitNewObject(myModel.FixedAssets, response.data[0], self.FixedAssets);
 
-                        // 获取折旧开始日期
-                        var currentDate = new Date(self.FixedAssets.DprStartData());
-                        //// 要添加的月数
-                        var monthsToAdd = 12 * self.FixedAssets.UsefulLife() - 1; // 用使用年限计算
-
-                        //// 更新日期对象                |        currentDate.setMonth(currentDate.getMonth() + parseInt(monthsToAdd));
-
-                        var month = 0;
-                        if (currentDate.getMonth() + 1 < 10) {
-                            month = "0" + (currentDate.getMonth() + 1);
-                        } else {
-                            month = currentDate.getMonth() + 1;
-                        }
-                        var date = 0;
-                        if (currentDate.getDate() < 10) {
-                            date = "0" + currentDate.getDate();
-                        } else {
-                            date = currentDate.getDate();
-                        }
-                        self.FixedAssets.DprEndData(currentDate.getFullYear() + "-" + month + "-" + date);
+                        
                         //加载折旧明细
                         self.FixedAssetsLineGridView2.dataLoading({
                             url: "api/View_Depreclation/GetRecords",
@@ -220,6 +278,7 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                 });
 
             }
+
 
             //关闭
             self.closing = function (data, event) {
