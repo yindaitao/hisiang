@@ -81,7 +81,7 @@ namespace SmartOffice.BusinessLogic
             var newObj = new Reimbursement();
             newObj.CreatorId = currentUserId;
             newObj.CreateDate = DateTime.Now;
-            newObj.CompanyId = entity[0].CompanyId;//是否需要
+            newObj.CompanyId = "seajet";//
             newObj.BaseType = entity[0].ObjectType;
             newObj.BaseEntry = entity[0].ItemCode;
             newObj.DocDate = DateTime.Now;
