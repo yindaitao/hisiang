@@ -95,7 +95,7 @@ namespace SmartOffice.BusinessLogic
             newObj.Amount = amount;
             newObj.InvCompanyId = entity[0].InvCompanyId;
             newObj.InvOrganizationCode = entity[0].InvOrganizationCode;
-            newObj.InvDate = entity[0].DepreclationDate.ToString();
+            newObj.InvDate = entity[0].DepreclationDate.ToString().Substring(0,8);
             newObj.PaymentType = SmartOffice.Enumerator.emPaymentType.NoNeedPay;
 
             #region 序列号
@@ -132,16 +132,19 @@ namespace SmartOffice.BusinessLogic
             var res = parser.Search<FixedAssetDividingLine>(cri);
             if (res.ResultFlag == false) throw new Exception(res.ResultMessage);
             //分摊明细
-            foreach (var item in res.BusinessObjects)
+            if (res.BusinessObjects.Count > 0)
             {
-                var newItem = newObj.ReimbursementDividingLines.New();
-                newItem.LineNum = item.LineNum;
-                newItem.Remarks = item.Remarks;
-                newItem.Amount = (decimal)item.Amount;
-                newItem.Count = item.Count;
-                newItem.InvOrganizationCode = item.InvOrganizationCode;
-                newItem.EmployeeId = item.EmployeeId;
-                newItem.DocDate = item.DocDate;
+                foreach (var item in res.BusinessObjects)
+                {
+                    var newItem = newObj.ReimbursementDividingLines.New();
+                    newItem.LineNum = item.LineNum;
+                    newItem.Remarks = item.Remarks;
+                    newItem.Amount = (decimal)item.Amount;
+                    newItem.Count = item.Count;
+                    newItem.InvOrganizationCode = item.InvOrganizationCode;
+                    newItem.EmployeeId = item.EmployeeId;
+                    newItem.DocDate = item.DocDate;
+                }
             }
             var resultRei = parser.Save<IReimbursement>(newObj);
             if (resultRei.ResultFlag == false) throw new Exception(resultRei.ResultMessage);
