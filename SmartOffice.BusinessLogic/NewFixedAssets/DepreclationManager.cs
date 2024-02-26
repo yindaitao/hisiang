@@ -95,7 +95,7 @@ namespace SmartOffice.BusinessLogic
             newObj.Amount = amount;
             newObj.InvCompanyId = entity[0].InvCompanyId;
             newObj.InvOrganizationCode = entity[0].InvOrganizationCode;
-            newObj.InvDate = entity[0].DepreclationDate.ToString().Substring(0,8);
+            newObj.InvDate = ((DateTime)entity[0].DepreclationDate).ToString("yyyy-MM");
             newObj.PaymentType = SmartOffice.Enumerator.emPaymentType.NoNeedPay;
 
             #region 序列号
@@ -121,6 +121,8 @@ namespace SmartOffice.BusinessLogic
                 newLine.Currency = "CNY";
                 newLine.AmountBeforeVat = item.DepreciationAmount;
                 newLine.AmountVat = 0;
+                newLine.AssetCode = item.ItemCode;
+                newLine.AssetName = item.ItemName;
             }
             //查找对应固定资产的分摊明细
             var cri = new Criteria();
@@ -146,7 +148,7 @@ namespace SmartOffice.BusinessLogic
                     newItem.DocDate = item.DocDate;
                 }
             }
-            var resultRei = parser.Save<IReimbursement>(newObj);
+            var resultRei = parser.Save<Reimbursement>(newObj);
             if (resultRei.ResultFlag == false) throw new Exception(resultRei.ResultMessage);
             return new WebApiResponse()
             {

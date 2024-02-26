@@ -843,7 +843,8 @@ var Enumerator = {
     ]),
 
     //资产类别（公司费用，挂靠费用，房屋费用）
-    emTripType: ko.observableArray([
+    emAssetType: ko.observableArray([
+        { Code: "", Value: "", Name: "请选择", },
         { Code: "CompanyExpenses", Value: "C", Name: "公司费用", },
         { Code: "AffiliationFees", Value: "A", Name: "挂靠费用", },
         { Code: "HousingExpenses", Value: "H", Name: "房屋费用", }

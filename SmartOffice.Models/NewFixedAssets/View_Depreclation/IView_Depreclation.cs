@@ -11,10 +11,6 @@ namespace SmartOffice.Models
     {
         #region properties
         
-        /// <summary>
-        /// 单据编号
-        /// </summary>
-        System.Int32  DocEntry { get; set; }
 
         /// <summary>
         /// 资产类别

@@ -157,30 +157,29 @@ define(['Enumerator', 'DepreclationModel'],
                 }
 
                 self.IsDelete = ko.observable(false);
-                var DeleteDataList3 = [];
 
                 //保存
                 self.saveEvent = function () {
                     try {
                         app.loading(true);
-                        var handleDataList = [];
-
-                        for (var i in self.DepreclationList()) {
-                            var line = self.DepreclationList()[i];
-                            if (line.UIStatus() === "New" || line.UIStatus() === "Modify") {
-                                handleDataList.push(line);
-                            }
-                        }
-
+                        
                         if (self.IsDelete() === false) {
                             var isReturn = false;
-                            ko.utils.arrayForEach(handleDataList, function (item, index) {
-                                if (line.InvCompanyId() !== handleDataList[0].InvCompanyId()) {
+                            ko.utils.arrayForEach(self.selectedList(), function (item, index) {
+                                if (item.LineStatus() === "Y") {
+                                    toastr.warning("第" + (index + 1) + "行，已经折旧过的固定资产不允许2次折旧");
+                                    isReturn = true;
+                                }
+                                if (item.InvCompanyId() !== self.selectedList()[0].InvCompanyId()) {
                                     toastr.warning("折旧记账公司必须是同一个");
                                     isReturn = true;
                                 }
-                                if (line.AssetTypeCode() !== handleDataList[0].AssetTypeCode()) {
+                                if (item.AssetTypeCode() !== self.selectedList()[0].AssetTypeCode()) {
                                     toastr.warning("折旧资产类别必须是同一个资产类别");
+                                    isReturn = true;
+                                }
+                                if (Common.Utilities.isEmpty(item.AssetTypeCode())) {
+                                    toastr.warning("资产编码为 '" + item.ItemCode + "' 的固定资产没有维护资产类别，不允许折旧，请财务老师先录入资产类别");
                                     isReturn = true;
                                 }
                             });
@@ -190,16 +189,11 @@ define(['Enumerator', 'DepreclationModel'],
                             }
                         }
 
-                        DeleteDataList3.forEach(function (line) {
-                            handleDataList.push(line);
-                        });
-
-                        Common.Utilities.ajax("api/Depreclation/Save", ko.toJSON(handleDataList), function (response) {
+                        Common.Utilities.ajax("api/Depreclation/Save", ko.toJSON(self.selectedList()), function (response) {
                             self.DepreclationGridView.refresh();
                             app.loading(false);
                             toastr.success('保存成功!');
                             self.selectedList([]);
-                            DeleteDataList3 = [];
                             self.IsDelete(false);
                         }, function (error) {
                             app.message(error);
@@ -220,15 +214,14 @@ define(['Enumerator', 'DepreclationModel'],
                                 return;
                             }
 
-                            conds.push({ FieldName: columnName.Code, Operation: "EQUAL", ConditionValue: fieldValue, Relationship: "AND" },
-                                { FieldName: "LineStatus", Operation: "EQUAL", ConditionValue: "N" }
+                            conds.push({ FieldName: columnName.Code, Operation: "CONTAIN", ConditionValue: fieldValue, Relationship: "AND" },
+                                { FieldName: "LineStatus", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" }
                             );
 
                         }
-                        //if (Common.Utilities.isEmpty(self.currentYearMonth())) {
-                        //    app.message("请先选择折旧月份！");
-                        //    return;
-                        //}
+                        if (!Common.Utilities.isEmpty(self.currentYearMonth())) {
+                            conds.push({ FieldName: "DepreclationDate", Operation: "EQUAL", ConditionValue: self.currentYearMonth().substr(0, 7), Relationship: "AND" });
+                        }
                         ko.utils.arrayForEach(conds, function (item, index) {
                             self.Conditions.push(item);
                         });

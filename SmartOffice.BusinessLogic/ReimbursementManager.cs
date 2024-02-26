@@ -25,10 +25,10 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse GetReimburementBalance(int currentUserId)
         {
             var sql = $@"Select SUM(ISNULL(T0.Amount,0)) Amount
-                                    From Reimbursement T0
-	                                    INNER JOIN ReimbursementRequest T1 On T0.BaseType = T1.ObjType And T0.BaseEntry = T1.DocEntry
-                                    where T0.Canceled = 'N' And T0.Closed='N' And T0.DocStatus = 'O'
-	                                    And T1.CreatorId = {currentUserId}";
+    From Reimbursement T0
+	--INNER JOIN ReimbursementRequest T1 On T0.BaseType = T1.ObjType  And T0.BaseEntry = T1.DocEntry
+where T0.Canceled = 'N' And T0.Closed='N' And T0.DocStatus = 'O' AND T0.BaseType <> 'FixedAssets'
+	--And T1.CreatorId = {currentUserId}";
             var parser = new BusinessObjectParser();
             var result = parser.ExecuteScalar(sql);
             var balance = Convert.ToDecimal(string.IsNullOrEmpty(result.ToString()) ? "0" : result.ToString());

@@ -21,7 +21,7 @@
                                 <div class="col-sm-6">
                                     <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(Depreclation.AssetTypeCode())}">
                                         <select class="form-control input-xs"
-                                                data-bind="options:Enumerator.emTripType,optionsText:'Name',
+                                                data-bind="options:Enumerator.emAssetType,optionsText:'Name',
                                                                 optionsValue:'Value',
                                                                 value:Depreclation.AssetTypeCode,
                                                                 optionsCaption:'请选择'" />
@@ -70,7 +70,7 @@
                                                 </my-inputcheckbox>
                                             </th>
                                             <th width="250" data-field="InvCompanyName">记账公司</th>
-                                            <th width="80" data-field="AssetTypeCode" data-emtype="Yes" data-emname="emTripType">资产类别</th>
+                                            <th width="80" data-field="AssetTypeCode" data-emtype="Yes" data-emname="emAssetType">资产类别</th>
                                             <th width="80" data-field="ItemCode">资产编码</th>
                                             <th width="80" data-field="ItemName">资产名称</th>
                                             <td width="100" data-field="UsefulLife">有效期限</td>
@@ -93,7 +93,7 @@
                                             <td width="250" data-bind="text:InvCompanyName"></td>
                                             <td>
                                             <select disabled class="form-control input-xs"
-                                                    data-bind="options:Enumerator.emTripType,optionsText:'Name',optionsValue:'Code',value:AssetTypeCode" />
+                                                    data-bind="options:Enumerator.emAssetType,optionsText:'Name',optionsValue:'Code',value:AssetTypeCode" />
                                             </td>
                                             <td width="80" data-bind="text:ItemCode"></td>
                                             <td width="80" data-bind="text:ItemName"></td>

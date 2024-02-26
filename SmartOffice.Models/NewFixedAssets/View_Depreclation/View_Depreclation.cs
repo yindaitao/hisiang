@@ -24,16 +24,6 @@ namespace SmartOffice.Models
         #region properties
         
         /// <summary>
-        /// 单据编号
-        /// </summary>
-        [PropertyMapping(FieldName = "DocEntry", DbType = typeof(Int32), IsPrimary = true)]
-        public System.Int32 DocEntry
-        {
-            get { return this.GetPropertyValue<System.Int32>("DocEntry"); }
-            set { this.SetPropertyValue<System.Int32>("DocEntry", value); }
-        }
-        
-        /// <summary>
         /// 资产代码
         /// </summary>
         [PropertyMapping(FieldName = "ItemCode", DbType = typeof(String), IsPrimary = true)]
