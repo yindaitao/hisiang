@@ -245,7 +245,7 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                                     { FieldName: "ItemCode", Operation: "EQUAL", ConditionValue: self.FixedAssets.AssetCode(), Relationship: "AND" },
                                 ],
                                 Sorts: [
-                                    { FieldName: "ItemCode", type: "Descending" }
+                                    { FieldName: "DepreclationDate", type: "Ascending" }
                                 ]
                             },
                         });
