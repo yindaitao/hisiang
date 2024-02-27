@@ -358,7 +358,37 @@ namespace SmartOffice.Models.Models
             get { return this.GetPropertyValue<System.String>("ref5"); }
             set { this.SetPropertyValue<System.String>("ref5", value); }
         }
-        
+
+        /// <summary>
+        /// 费用类型Code
+        /// </summary>
+        [PropertyMapping(FieldName = "CostTypeCode", DbType = typeof(String))]
+        public System.String CostTypeCode
+        {
+            get { return this.GetPropertyValue<System.String>("CostTypeCode"); }
+            set { this.SetPropertyValue<System.String>("CostTypeCode", value); }
+        }
+
+        /// <summary>
+        /// 费用类型名称
+        /// </summary>
+        [PropertyMapping(FieldName = "CostTypeName", DbType = typeof(String), IsLink = true, LinkTable = "CostType", ShowField = "Name", LeftField = "CostTypeCode,CompanyId", RightField = "Code,CompanyId")]
+        public System.String CostTypeName
+        {
+            get { return this.GetPropertyValue<System.String>("CostTypeName"); }
+            set { this.SetPropertyValue<System.String>("CostTypeName", value); }
+        }
+
+        /// <summary>
+        /// 费用类型类型
+        /// </summary>
+        [PropertyMapping(FieldName = "CostTypeType", DbType = typeof(String), IsLink = true, LinkTable = "CostType", ShowField = "Type", LeftField = "CostTypeCode,CompanyId", RightField = "Code,CompanyId")]
+        public System.String CostTypeType
+        {
+            get { return this.GetPropertyValue<System.String>("CostTypeType"); }
+            set { this.SetPropertyValue<System.String>("CostTypeType", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>

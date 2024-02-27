@@ -135,10 +135,25 @@ namespace SmartOffice.Models.Models
         /// ref
         /// </summary>
         System.String  ref5 { get; set; }
-        
+
+        /// <summary>
+        /// 费用类型Code
+        /// </summary>
+        System.String CostTypeCode { get; set; }
+
+        /// <summary>
+        /// 费用类型名称
+        /// </summary>
+        System.String CostTypeName { get; set; }
+
+        /// <summary>
+        /// 费用类型类型
+        /// </summary>
+        System.String CostTypeType { get; set; }
+
         #endregion
         #region Collection
-		
+
         /// <summary>
         /// 资产图片存储集合
         /// </summary>
