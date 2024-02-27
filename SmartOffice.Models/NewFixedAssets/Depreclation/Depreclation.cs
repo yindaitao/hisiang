@@ -270,6 +270,16 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 资产对应费用类型
+        /// </summary>
+        [PropertyMapping(FieldName = "CostTypeCode", DbType = typeof(String), IsLink = true, LinkTable = "FixedAssets", ShowField = "CostTypeCode", LeftField = "ItemCode", RightField = "AssetCode")]
+        public System.String CostTypeCode
+        {
+            get { return this.GetPropertyValue<System.String>("CostTypeCode"); }
+            set { this.SetPropertyValue<System.String>("CostTypeCode", value); }
+        }
+
+        /// <summary>
         /// 折旧金额
         /// </summary>
         [PropertyMapping(FieldName = "DepreciationAmount", DbType = typeof(Decimal))]

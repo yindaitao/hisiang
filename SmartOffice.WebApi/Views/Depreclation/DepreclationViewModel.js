@@ -179,7 +179,11 @@ define(['Enumerator', 'DepreclationModel'],
                                     isReturn = true;
                                 }
                                 if (Common.Utilities.isEmpty(item.AssetTypeCode())) {
-                                    toastr.warning("资产编码为 '" + item.ItemCode + "' 的固定资产没有维护资产类别，不允许折旧，请财务老师先录入资产类别");
+                                    toastr.warning("资产编码为 '" + item.ItemCode() + "' 的固定资产没有维护资产类别，不允许折旧，请财务老师先录入资产类别");
+                                    isReturn = true;
+                                }
+                                if (Common.Utilities.isEmpty(item.CostTypeCode())) {
+                                    toastr.warning("请先去固定资产里维护对应的费用类型！");
                                     isReturn = true;
                                 }
                             });

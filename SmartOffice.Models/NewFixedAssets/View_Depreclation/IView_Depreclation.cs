@@ -26,7 +26,17 @@ namespace SmartOffice.Models
         /// 资产名称
         /// </summary>
         System.String ItemName { get; set; }
-        
+
+        /// <summary>
+        /// 费用名称
+        /// </summary>
+        System.String CostTypeCode { get; set; }
+
+        /// <summary>
+        /// 费用名称
+        /// </summary>
+        System.String CostTypeName { get; set; }
+
         /// <summary>
         /// 原值
         /// </summary>

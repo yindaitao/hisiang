@@ -100,6 +100,36 @@ define([], function () {
 					}
 				}
 			}, self.ItemName);
+
+			//资产对应费用类型
+			self.CostTypeCode = ko.observable(entity.CostTypeCode);
+			self.CostTypeCode.subscribe(function (oldValue) {
+				//todo
+			}, self.CostTypeCode, "beforeChange");
+			self.CostTypeCode.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CostTypeCode);
+
+			//资产对应费用类型名称
+			self.CostTypeName = ko.observable(entity.CostTypeName);
+			self.CostTypeName.subscribe(function (oldValue) {
+				//todo
+			}, self.CostTypeName, "beforeChange");
+			self.CostTypeName.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.CostTypeName);
 			
 			//原值
 			self.APC = ko.observable(entity.APC);

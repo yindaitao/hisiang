@@ -55,6 +55,26 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 费用名称
+        /// </summary>
+        [PropertyMapping(FieldName = "CostTypeCode", DbType = typeof(String))]
+        public System.String CostTypeCode
+        {
+            get { return this.GetPropertyValue<System.String>("CostTypeCode"); }
+            set { this.SetPropertyValue<System.String>("CostTypeCode", value); }
+        }
+
+        /// <summary>
+        /// 费用名称
+        /// </summary>
+        [PropertyMapping(FieldName = "CostTypeName", DbType = typeof(String))]
+        public System.String CostTypeName
+        {
+            get { return this.GetPropertyValue<System.String>("CostTypeName"); }
+            set { this.SetPropertyValue<System.String>("CostTypeName", value); }
+        }
+
+        /// <summary>
         /// 原值
         /// </summary>
         [PropertyMapping(FieldName = "APC", DbType = typeof(Decimal))]

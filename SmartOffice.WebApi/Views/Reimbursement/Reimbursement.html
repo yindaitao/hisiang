@@ -38,7 +38,7 @@
                                 <!-- ko if:Reimbursement.IsWaitInvoice()==='Yes'-->
                                 <button type="button" class="btn btn-warning btn-sm" data-bind="click:InvoiceUploaderEvent">保存发票信息</button>
                                 <!-- /ko -->
-                                <!-- ko if:(Reimbursement.CostTypeCode()==='GDZC' || Reimbursement.CostTypeCode()==='GDZCTX1'|| Reimbursement.CostTypeCode()==='GDZCTX2'|| Reimbursement.CostTypeCode()==='GDZCTX3')&& Reimbursement.Closed()==='Yes' && Reimbursement.DocStatus()==='Close'-->
+                                <!-- ko if:(Reimbursement.CostTypeCode()==='GDZC' || Reimbursement.CostTypeCode()==='GDZCTX1'|| Reimbursement.CostTypeCode()==='GDZCTX2'|| Reimbursement.CostTypeCode()==='GDZCTX3')&& Reimbursement.Closed()==='Yes' && Reimbursement.DocStatus()==='Close' && Common.Utilities.isEmpty(Reimbursement.ReimbursementLines()[0].AssetCode())-->
                                 <button type="button" class="btn btn-warning btn-sm" data-bind="click:CapitalizationEvent">固定资产资本化</button>
                                 <!-- /ko -->
                                 <!-- /ko -->

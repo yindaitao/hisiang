@@ -77,41 +77,28 @@ namespace SmartOffice.BusinessLogic
                     throw new Exception("单据保存失败,信息:" + result.ResultMessage.ToString());
                 }
             }
-            //折旧运行需要生成新的报销单
-            var newObj = new Reimbursement();
+            //折旧运行需要生成新的报销申请
+            var newObj = new ReimbursementRequest();
+            newObj.DocEntry = new ReimbursementRequestManager().GetMaxDocEntry();
             newObj.CreatorId = currentUserId;
             newObj.CreateDate = DateTime.Now;
-            newObj.CompanyId = "seajet";//
-            newObj.BaseType = entity[0].ObjectType;
-            newObj.BaseEntry = entity[0].ItemCode;
+            newObj.CompanyId = "seajet";
             newObj.DocDate = DateTime.Now;
             newObj.ReimbursementType = Enumerator.emReimbursementType.Share;
-            newObj.CostTypeCode = "GDZCTX2";//主表费用类型
-            newObj.CostTypeType = "O";
+            newObj.CostTypeCode = entity[0].CostTypeCode;//主表费用类型
             newObj.PayType = Enumerator.emPayType.NoPayment;  //无需支付
             newObj.ReimbursementAmount = amount;
-            newObj.OpenReimbursementAmount = amount;
             newObj.WriteOffAmount = 0;
             newObj.Amount = amount;
             newObj.InvCompanyId = entity[0].InvCompanyId;
             newObj.InvOrganizationCode = entity[0].InvOrganizationCode;
             newObj.InvDate = ((DateTime)entity[0].DepreclationDate).ToString("yyyy-MM");
-            newObj.PaymentType = SmartOffice.Enumerator.emPaymentType.NoNeedPay;
 
-            #region 序列号
-            var serial = new SerialNumberManager();
-            var serialResult = serial.GetDocSerialNumber(newObj.ObjectType, parser);
-            if (serialResult.RecordCount == 1)
-            {
-                newObj.DocNum = serialResult.data.ToString();
-                var saveSerial = serial.SaveDocSerialNumber(parser, newObj.ObjectType, newObj.DocNum);
-            }
-            #endregion
             int i = 0;
             foreach (var item in entity)
             {
                 i = i + 1;
-                var newLine = newObj.ReimbursementLines.New();
+                var newLine = newObj.ReimbursementRequestLines.New();
                 newLine.LineNum = i;
                 newLine.ReimbursementTypeCode = "GDZCTX"; //固定资产摊销
                 newLine.Amount = item.DepreciationAmount;
@@ -138,7 +125,7 @@ namespace SmartOffice.BusinessLogic
             {
                 foreach (var item in res.BusinessObjects)
                 {
-                    var newItem = newObj.ReimbursementDividingLines.New();
+                    var newItem = newObj.ReimbursementRequestDividingLines.New();
                     newItem.LineNum = item.LineNum;
                     newItem.Remarks = item.Remarks;
                     newItem.Amount = (decimal)item.Amount;
@@ -148,7 +135,7 @@ namespace SmartOffice.BusinessLogic
                     newItem.DocDate = item.DocDate;
                 }
             }
-            var resultRei = parser.Save<Reimbursement>(newObj);
+            var resultRei = parser.Save<ReimbursementRequest>(newObj);
             if (resultRei.ResultFlag == false) throw new Exception(resultRei.ResultMessage);
             return new WebApiResponse()
             {
