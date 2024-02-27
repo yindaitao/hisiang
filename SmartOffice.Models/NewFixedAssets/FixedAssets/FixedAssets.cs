@@ -1,11 +1,13 @@
+using SmartOffice.Models;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using MagicBox;
 using MagicBox.Core;
+using SmartOffice.Models.Models;
 
-namespace SmartOffice.Models.Models
+namespace SmartOffice.Models
 {
     /// <summary>
     /// 资产主数据
@@ -176,16 +178,27 @@ namespace SmartOffice.Models.Models
             set { this.SetPropertyValue<System.String>("ForeignName", value); }
         }
         
+        ///// <summary>
+        ///// 资产类别
+        ///// </summary>
+        //[PropertyMapping(FieldName = "AssetTypeCode", DbType = typeof(String))]
+        //public System.String AssetTypeCode
+        //{
+        //    get { return this.GetPropertyValue<System.String>("AssetTypeCode"); }
+        //    set { this.SetPropertyValue<System.String>("AssetTypeCode", value); }
+        //}
+
         /// <summary>
         /// 资产类别
         /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
         [PropertyMapping(FieldName = "AssetTypeCode", DbType = typeof(String))]
-        public System.String AssetTypeCode
+        public Enumerator.emAssetType AssetTypeCode
         {
-            get { return this.GetPropertyValue<System.String>("AssetTypeCode"); }
-            set { this.SetPropertyValue<System.String>("AssetTypeCode", value); }
+            get { return this.GetPropertyValue<Enumerator.emAssetType>("AssetTypeCode"); }
+            set { this.SetPropertyValue<Enumerator.emAssetType>("AssetTypeCode", value); }
         }
-        
+
         /// <summary>
         /// 资产类别
         /// </summary>
@@ -298,17 +311,97 @@ namespace SmartOffice.Models.Models
             get { return this.GetPropertyValue<System.String>("Location"); }
             set { this.SetPropertyValue<System.String>("Location", value); }
         }
-        
+
         /// <summary>
-        /// 存放部门
+        /// 所属公司Id
         /// </summary>
-        [PropertyMapping(FieldName = "Department", DbType = typeof(String))]
-        public System.String Department
+        [PropertyMapping(FieldName = "InvCompanyId", DbType = typeof(String))]
+        public System.String InvCompanyId
         {
-            get { return this.GetPropertyValue<System.String>("Department"); }
-            set { this.SetPropertyValue<System.String>("Department", value); }
+            get { return this.GetPropertyValue<System.String>("InvCompanyId"); }
+            set { this.SetPropertyValue<System.String>("InvCompanyId", value); }
         }
-        
+
+        /// <summary>
+        /// 记账公司
+        /// </summary>
+        [PropertyMapping(FieldName = "InvCompanyName", DbType = typeof(String), IsLink = true, LinkTable = "AccountingCompany", ShowField = "ACName", LeftField = "InvCompanyId", RightField = "ACCode")]
+        public System.String InvCompanyName
+        {
+            get { return this.GetPropertyValue<System.String>("InvCompanyName"); }
+            set { this.SetPropertyValue<System.String>("InvCompanyName", value); }
+        }
+
+        /// <summary>
+        /// 部门编码
+        /// </summary>
+        [PropertyMapping(FieldName = "InvOrganizationCode", DbType = typeof(String))]
+        public System.String InvOrganizationCode
+        {
+            get { return this.GetPropertyValue<System.String>("InvOrganizationCode"); }
+            set { this.SetPropertyValue<System.String>("InvOrganizationCode", value); }
+        }
+
+        /// <summary>
+        /// 部门名称
+        /// </summary>
+        [PropertyMapping(FieldName = "InvOrganizationName", DbType = typeof(String), IsLink = true, LinkTable = "Organization", ShowField = "Name", LeftField = "InvOrganizationCode", RightField = "Code")]
+        public System.String InvOrganizationName
+        {
+            get { return this.GetPropertyValue<System.String>("InvOrganizationName"); }
+            set { this.SetPropertyValue<System.String>("InvOrganizationName", value); }
+        }
+
+        /// <summary>
+        /// 费用类型Code
+        /// </summary>
+        [PropertyMapping(FieldName = "CostTypeCode", DbType = typeof(String))]
+        public System.String CostTypeCode
+        {
+            get { return this.GetPropertyValue<System.String>("CostTypeCode"); }
+            set { this.SetPropertyValue<System.String>("CostTypeCode", value); }
+        }
+
+        /// <summary>
+        /// 费用类型名称
+        /// </summary>
+        [PropertyMapping(FieldName = "CostTypeName", DbType = typeof(String), IsLink = true, LinkTable = "CostType", ShowField = "Name", LeftField = "CostTypeCode,CompanyId", RightField = "Code,CompanyId")]
+        public System.String CostTypeName
+        {
+            get { return this.GetPropertyValue<System.String>("CostTypeName"); }
+            set { this.SetPropertyValue<System.String>("CostTypeName", value); }
+        }
+
+        /// <summary>
+        /// 费用类型类型
+        /// </summary>
+        [PropertyMapping(FieldName = "CostTypeType", DbType = typeof(String), IsLink = true, LinkTable = "CostType", ShowField = "Type", LeftField = "CostTypeCode,CompanyId", RightField = "Code,CompanyId")]
+        public System.String CostTypeType
+        {
+            get { return this.GetPropertyValue<System.String>("CostTypeType"); }
+            set { this.SetPropertyValue<System.String>("CostTypeType", value); }
+        }
+
+        /// <summary>
+        /// 基础单据类型
+        /// </summary>
+        [PropertyMapping(FieldName = "BaseType", DbType = typeof(String))]
+        public System.String BaseType
+        {
+            get { return this.GetPropertyValue<System.String>("BaseType"); }
+            set { this.SetPropertyValue<System.String>("BaseType", value); }
+        }
+
+        /// <summary>
+        /// 基础单据
+        /// </summary>
+        [PropertyMapping(FieldName = "BaseEntry", DbType = typeof(Int32))]
+        public System.Int32 BaseEntry
+        {
+            get { return this.GetPropertyValue<System.Int32>("BaseEntry"); }
+            set { this.SetPropertyValue<System.Int32>("BaseEntry", value); }
+        }
+
         /// <summary>
         /// ref
         /// </summary>
@@ -358,37 +451,7 @@ namespace SmartOffice.Models.Models
             get { return this.GetPropertyValue<System.String>("ref5"); }
             set { this.SetPropertyValue<System.String>("ref5", value); }
         }
-
-        /// <summary>
-        /// 费用类型Code
-        /// </summary>
-        [PropertyMapping(FieldName = "CostTypeCode", DbType = typeof(String))]
-        public System.String CostTypeCode
-        {
-            get { return this.GetPropertyValue<System.String>("CostTypeCode"); }
-            set { this.SetPropertyValue<System.String>("CostTypeCode", value); }
-        }
-
-        /// <summary>
-        /// 费用类型名称
-        /// </summary>
-        [PropertyMapping(FieldName = "CostTypeName", DbType = typeof(String), IsLink = true, LinkTable = "CostType", ShowField = "Name", LeftField = "CostTypeCode,CompanyId", RightField = "Code,CompanyId")]
-        public System.String CostTypeName
-        {
-            get { return this.GetPropertyValue<System.String>("CostTypeName"); }
-            set { this.SetPropertyValue<System.String>("CostTypeName", value); }
-        }
-
-        /// <summary>
-        /// 费用类型类型
-        /// </summary>
-        [PropertyMapping(FieldName = "CostTypeType", DbType = typeof(String), IsLink = true, LinkTable = "CostType", ShowField = "Type", LeftField = "CostTypeCode,CompanyId", RightField = "Code,CompanyId")]
-        public System.String CostTypeType
-        {
-            get { return this.GetPropertyValue<System.String>("CostTypeType"); }
-            set { this.SetPropertyValue<System.String>("CostTypeType", value); }
-        }
-
+        
         /// <summary>
         /// UI状态
         /// </summary>
@@ -445,17 +508,40 @@ namespace SmartOffice.Models.Models
         /// 资产图片存储集合
         /// </summary>
         public IFixedAssetImageLines FixedAssetImageLines { get { return _FixedAssetImageLines; } }
-        
+        /// <summary>
+        /// 折旧运行明细集合
+        /// </summary>
+        private IFixedAssetDepreclationLines _FixedAssetDepreclationLines;
+        /// <summary>
+        /// 折旧运行明细集合
+        /// </summary>
+        public IFixedAssetDepreclationLines FixedAssetDepreclationLines { get { return _FixedAssetDepreclationLines; } }
+
+        /// <summary>
+        /// 分摊明细
+        /// </summary>
+        private IFixedAssetDividingLines _FixedAssetDividingLines;
+        /// <summary>
+        /// 分摊明细
+        /// </summary>
+        public IFixedAssetDividingLines FixedAssetDividingLines { get { return _FixedAssetDividingLines; } }
+
         #endregion
         /// <summary>
         /// 资产主数据构造函数
         /// </summary>
         public FixedAssets()
         {
-            
-            _FixedAssetImageLines = new FixedAssetImageLines(this);            
+
+            _FixedAssetImageLines = new FixedAssetImageLines(this);
             base.SetPropertyValue<IFixedAssetImageLines>("FixedAssetImageLines", _FixedAssetImageLines);
-            
+
+            _FixedAssetDepreclationLines = new FixedAssetDepreclationLines(this);
+            base.SetPropertyValue<IFixedAssetDepreclationLines>("FixedAssetDepreclationLines", _FixedAssetDepreclationLines);
+
+            _FixedAssetDividingLines = new FixedAssetDividingLines(this);
+            base.SetPropertyValue<IFixedAssetDividingLines>("FixedAssetDividingLines", _FixedAssetDividingLines);
+
             this.ObjectType = "FixedAssets";
         }
     }

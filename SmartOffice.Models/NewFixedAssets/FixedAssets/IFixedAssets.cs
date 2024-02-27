@@ -2,7 +2,7 @@ using System;
 using MagicBox;
 using MagicBox.Core;
 
-namespace SmartOffice.Models.Models
+namespace SmartOffice.Models
 {
     /// <summary>
     /// 资产主数据
@@ -45,11 +45,11 @@ namespace SmartOffice.Models.Models
         /// 外文名称
         /// </summary>
         System.String  ForeignName { get; set; }
-        
+
         /// <summary>
         /// 资产类别
         /// </summary>
-        System.String  AssetTypeCode { get; set; }
+        Enumerator.emAssetType AssetTypeCode { get; set; }
         
         /// <summary>
         /// 资产类别
@@ -105,12 +105,38 @@ namespace SmartOffice.Models.Models
         /// 存放位置
         /// </summary>
         System.String  Location { get; set; }
-        
+
+
         /// <summary>
-        /// 存放部门
+        /// 所属公司Id
         /// </summary>
-        System.String  Department { get; set; }
-        
+        System.String InvCompanyId { get; set; }
+
+        /// <summary>
+        /// 记账公司
+        /// </summary>
+        System.String InvCompanyName { get; set; }
+
+        /// <summary>
+        /// 所属部门Id
+        /// </summary>
+        System.String InvOrganizationCode { get; set; }
+
+        /// <summary>
+        /// 所属部门名称
+        /// </summary>
+        System.String InvOrganizationName { get; set; }
+
+        /// <summary>
+        /// 基础单据类型
+        /// </summary>
+        System.String BaseType { get; set; }
+
+        /// <summary>
+        /// 基础单据
+        /// </summary>
+        System.Int32 BaseEntry { get; set; }
+
         /// <summary>
         /// ref
         /// </summary>
@@ -158,7 +184,17 @@ namespace SmartOffice.Models.Models
         /// 资产图片存储集合
         /// </summary>
         IFixedAssetImageLines FixedAssetImageLines { get; }
-		
+
+        /// <summary>
+        /// 折旧运行明细集合
+        /// </summary>
+        IFixedAssetDepreclationLines FixedAssetDepreclationLines { get; }
+
+        /// <summary>
+        ///分摊明细集合
+        /// </summary>
+        IFixedAssetDividingLines FixedAssetDividingLines { get; }
+
         #endregion
     }
 }
