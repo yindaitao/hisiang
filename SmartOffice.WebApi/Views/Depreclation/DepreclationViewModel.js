@@ -188,15 +188,18 @@ define(['Enumerator', 'DepreclationModel'],
                                 return false;
                             }
                         }
-
-                        Common.Utilities.ajax("api/Depreclation/Save", ko.toJSON(self.selectedList()), function (response) {
-                            self.DepreclationGridView.refresh();
-                            app.loading(false);
-                            toastr.success('保存成功!');
-                            self.selectedList([]);
-                            self.IsDelete(false);
-                        }, function (error) {
-                            app.message(error);
+                        app.message("折旧运行之后不能恢复，确认是否开始折旧？", "YesNo", function (result) {
+                            if (result) {
+                                Common.Utilities.ajax("api/Depreclation/Save", ko.toJSON(self.selectedList()), function (response) {
+                                    self.DepreclationGridView.refresh();
+                                    app.loading(false);
+                                    toastr.success('保存成功!');
+                                    self.selectedList([]);
+                                    self.IsDelete(false);
+                                }, function (error) {
+                                    app.message(error);
+                                });
+                            }
                         });
                     } catch (e) {
                         app.message(e);
