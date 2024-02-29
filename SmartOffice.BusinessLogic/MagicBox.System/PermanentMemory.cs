@@ -129,6 +129,8 @@ namespace MagicBox.BusinessLogic
                                         newLine.InvoiceCode = oldLine.InvoiceCode;
                                         newLine.AmountBeforeVat = oldLine.AmountBeforeVat;
                                         newLine.AmountVat = oldLine.AmountVat;
+                                        newLine.AssetCode = oldLine.AssetCode;
+                                        newLine.AssetName = oldLine.AssetName;
                                     }
                                     //冲销明细----应付款
                                     foreach (var item in request.ReimbursementRequestAccountsPayableLines)

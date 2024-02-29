@@ -68,6 +68,11 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                                     flagData(true);
                                 }
                                 break;
+                            case "Base"://关联的单据打开
+                                {
+                                    dataloading(options.baseObject.AssetCode());
+                                }
+                                break;
                             case "Search"://根据单据号加载
                                 {
 
@@ -219,13 +224,19 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
             /*=================================================================================================*/
 
 
-            var dataloading = function () {
+            var dataloading = function (AssetCode) {
+                var code = "";
+                if (!Common.Utilities.isEmpty(AssetCode)) {
+                    code = AssetCode;
+                } else {
+                    code = options.baseObject.AssetCode();
+                }
 
                 var criteria = {
                     type: "Search",
                     Parameter: {
                         Conditions: [
-                            { FieldName: "AssetCode", Operation: "EQUAL", ConditionValue: options.baseObject.AssetCode() }
+                            { FieldName: "AssetCode", Operation: "EQUAL", ConditionValue: code }
                         ]
                     }
                 };

@@ -228,6 +228,9 @@ define(['Enumerator', 'DepreclationModel'],
                         }
                         if (!Common.Utilities.isEmpty(self.currentYearMonth())) {
                             conds.push({ FieldName: "DepreclationDate", Operation: "EQUAL", ConditionValue: self.currentYearMonth().substr(0, 7), Relationship: "AND" });
+                        } else {
+                            app.message("请选择折旧月份");
+                            return;
                         }
                         ko.utils.arrayForEach(conds, function (item, index) {
                             self.Conditions.push(item);

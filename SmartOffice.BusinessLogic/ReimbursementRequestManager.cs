@@ -217,6 +217,35 @@ namespace SmartOffice.BusinessLogic
                     Logger.Writer("最终保存前的 报销单数据");
                     Logger.Writer(Newtonsoft.Json.JsonConvert.SerializeObject(entity.ReimbursementRequestDividingLines));
                     checkInvalid(parser, entity);
+                    if (entity.Canceled == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes) {
+                        #region 折旧运行之后生成的报销申请作废时  对应月份折旧数据删除
+                        if (!string.IsNullOrEmpty(entity.ReimbursementRequestLines.FirstOrDefault().AssetCode))
+                        {
+                            foreach (var inner in entity.ReimbursementRequestLines)
+                            {
+                                var criD = new Criteria();
+                                var conD = criD.Conditions.New();
+                                conD.FieldName = "ItemCode";
+                                conD.ConditionType = emConditionType.FieldValue;
+                                conD.Operation = emOperateSymbol.EQUAL;
+                                conD.ConditionValue = inner.AssetCode;
+                                conD.Relationship = Relationship.AND;
+                                conD = criD.Conditions.New();
+                                conD.FieldName = "DepreclationDate";
+                                conD.ConditionType = emConditionType.FieldValue;
+                                conD.Operation = emOperateSymbol.EQUAL;
+                                conD.ConditionValue = Convert.ToDateTime(entity.InvDate + "-01");
+                                conD.Relationship = Relationship.AND;
+                                var resD = parser.Search<Depreclation>(criD);
+                                if (resD.ResultFlag == false) throw new Exception("查询折旧数据时错误：" + resD.ResultMessage);
+                                var resDResult = resD.BusinessObjects.FirstOrDefault();
+                                resDResult.UIStatus = Enumerator.emUIStatus.Delete;
+                                var resDepResult = parser.Save<Depreclation>(resDResult);
+                                if (resDepResult.ResultFlag == false) { throw new Exception("删除折旧记录错误:" + resDepResult.ResultMessage); }
+                            }
+                        }
+                        #endregion
+                    }
                     SaveInApprove(parser, entity, currentUserId);
 
                     //检查发票是否存在

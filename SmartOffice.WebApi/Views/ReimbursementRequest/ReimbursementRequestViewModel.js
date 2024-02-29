@@ -618,6 +618,27 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                 }
             };
 
+            //打开详情---固定资产
+            self.showAsset = function (value) {
+                try {
+                    app.loading(true);
+                    console.log(value.AssetCode());
+                    var args = {
+                        app: app,
+                        Method: "Base",
+                        BusinessObjectName: "FixedAssets",
+                        BusinessObjectType: requirejs('FixedAssetsViewModel'),
+                        html: "Views/FixedAssets/FixedAssets.html",
+                        Models: self.FixedAssetsList,
+                        baseObject: value,
+                        BaseForm: 'FixedAssets',
+                    };
+                    Common.Utilities.show(args);
+                } catch (e) {
+                    app.message(e);
+                }
+            }
+
             //新对象初始化赋值
             var CreateNewObject = function (jsModel, data, bindUIModel) {
                 Common.Utilities.InitNewObject(jsModel, data, bindUIModel);
@@ -725,12 +746,12 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     return false;
                                 }
                             }
-                            //if (!Common.Utilities.isEmpty(self.ReimbursementRequest.ShareType())) {
-                            //    if (self.ReimbursementRequest.ReimbursementRequestDividingLines().length <= 0) {
-                            //        app.message("请添加分摊明细");
-                            //        return false;
-                            //    }
-                            //}
+                            if (!Common.Utilities.isEmpty(self.ReimbursementRequest.ShareType())) {
+                                if (self.ReimbursementRequest.ReimbursementRequestDividingLines().length <= 0) {
+                                    app.message("请添加分摊明细");
+                                    return false;
+                                }
+                            }
                             if (self.ReimbursementRequest.IsRepaymentBorrow() === "Yes") {
                                 if (self.ReimbursementRequest.ReimbursementRequestRepaymentLines().length <= 0) {
                                     app.message("请添加冲销明细");

@@ -523,7 +523,12 @@
                                                                 <input type="text" class="input-xs" data-bind="value:InvoiceNo,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.ReimbursementRequest.IsWaitInvoice() !== 'Yes') || ($parent.ReimbursementRequest.IsWaitInvoice() === 'Yes')" />
                                                             </td>
                                                             <td width="40">
+                                                                <!--ko if: $parent.ReimbursementRequest.UIStatus() === 'New'-->
                                                                 <input type="text" class="input-xs" data-bind="value:AssetName,valueUpdate:'afterkeydown'" />
+                                                                <!-- /ko -->
+                                                                <!--ko if:$parent.ReimbursementRequest.UIStatus() !== 'New' -->
+                                                                <a data-bind="text:AssetName,click:$parent.showAsset.bind($data,$data,null)"></a>
+                                                                <!-- /ko -->
                                                             </td>
                                                             <td width="100">
                                                                 <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.ReimbursementRequest.IsWaitInvoice() !== 'Yes') || ($parent.ReimbursementRequest.IsWaitInvoice() === 'Yes')" />

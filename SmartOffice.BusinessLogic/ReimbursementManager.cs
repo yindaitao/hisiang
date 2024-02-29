@@ -220,6 +220,31 @@ where T0.Canceled = 'N' And T0.Closed='N' And T0.DocStatus = 'O' AND T0.BaseType
                 {
                     requestEntity.FinalState = Enumerator.emFinalState.Delete;
                     requestEntity.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                    #region 折旧运行之后生成的报销单作废时  对应月份折旧数据删除
+                    if (!string.IsNullOrEmpty(Entity.ReimbursementLines.FirstOrDefault().AssetCode)) {
+                        foreach (var inner in Entity.ReimbursementLines) {
+                            var criD = new Criteria();
+                            var conD = criD.Conditions.New();
+                            conD.FieldName = "ItemCode";
+                            conD.ConditionType = emConditionType.FieldValue;
+                            conD.Operation = emOperateSymbol.EQUAL;
+                            conD.ConditionValue = inner.AssetCode;
+                            conD.Relationship = Relationship.AND;
+                            conD = criD.Conditions.New();
+                            conD.FieldName = "DepreclationDate";
+                            conD.ConditionType = emConditionType.FieldValue;
+                            conD.Operation = emOperateSymbol.EQUAL;
+                            conD.ConditionValue = Convert.ToDateTime(Entity.InvDate + "-01");
+                            conD.Relationship = Relationship.AND;
+                            var resD = parser.Search<Depreclation>(criD);
+                            if (resD.ResultFlag == false) throw new Exception("查询折旧数据时错误：" + resD.ResultMessage);
+                            var resDResult = resD.BusinessObjects.FirstOrDefault();
+                            resDResult.UIStatus = Enumerator.emUIStatus.Delete;
+                            var resDepResult = parser.Save<Depreclation>(resDResult);
+                            if (resDepResult.ResultFlag == false) { throw new Exception("删除折旧记录错误:" + resDepResult.ResultMessage); }
+                        }
+                    }
+                    #endregion
                 }
                 #endregion
                 #region 完结

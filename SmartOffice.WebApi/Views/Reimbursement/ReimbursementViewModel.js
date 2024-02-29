@@ -31,6 +31,9 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
             //分摊费用的权限控制
             self.isDividing = ko.observable(true);
 
+            //判断明细固定资产是否为空
+            self.IsNullAssetCode = ko.observable(false);
+
             //收款核销
             self.Reimbursement = new myModel.Reimbursement({});
 
@@ -264,6 +267,9 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                 if (!Common.Utilities.isEmpty(line.Amount()) && !Common.Utilities.isEmpty(line.VatRate())) {
                                     line.AmountVat(Common.Convert.ToDouble(line.Amount() - line.Amount() / (1 + line.VatRate())).Digits2());
                                     line.AmountBeforeVat(Common.Convert.ToDouble(line.Amount() / (1 + line.VatRate())).Digits2());
+                                }
+                                if (Common.Utilities.isEmpty(line.AssetCode()) && i === 0) {
+                                    self.IsNullAssetCode(true);
                                 }
                             }
 
@@ -589,12 +595,12 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                     return false;
                                 }
                             }
-                            if (self.Reimbursement.ReimbursementType() === "Share") {
-                                if (self.Reimbursement.ReimbursementDividingLines().length <= 0) {
-                                    app.message("请添加分摊明细");
-                                    return false;
-                                }
-                            }
+                            //if (self.Reimbursement.ReimbursementType() === "Share") {
+                            //    if (self.Reimbursement.ReimbursementDividingLines().length <= 0) {
+                            //        app.message("请添加分摊明细");
+                            //        return false;
+                            //    }
+                            //}
                             if (self.Reimbursement.IsRepaymentBorrow() === "Yes") {
                                 if (self.Reimbursement.ReimbursementRepaymentLines().length <= 0) {
                                     app.message("请添加冲销明细");
