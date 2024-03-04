@@ -728,7 +728,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             //验证如果报销类型是固定资产，报销明细只允许录入一条
                             if (self.ReimbursementRequest.CostTypeCode() === 'GDZC' || self.ReimbursementRequest.CostTypeCode() === 'GDZCTX1' ||
                                 self.ReimbursementRequest.CostTypeCode() === 'GDZCTX2' || self.ReimbursementRequest.CostTypeCode() === 'GDZCTX3') {
-                                if (self.ReimbursementRequest.ReimbursementRequestLines().length >1) {
+                                if (self.ReimbursementRequest.ReimbursementRequestLines().length > 1 && self.ReimbursementRequest.UIStatus() === "New") {//如果是折旧运行过来的报销申请，不走这个验证，点添加进入的报销申请走这个验证
                                     app.message("费用类型为固定资产，报销明细只允许录入一条！");
                                     return false;
                                 }

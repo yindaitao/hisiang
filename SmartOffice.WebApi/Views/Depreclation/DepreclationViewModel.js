@@ -232,6 +232,12 @@ define(['Enumerator', 'DepreclationModel'],
                             app.message("请选择折旧月份");
                             return;
                         }
+                        if (!Common.Utilities.isEmpty(self.Depreclation.AssetTypeCode())) {
+                            conds.push({ FieldName: "AssetTypeCode", Operation: "EQUAL", ConditionValue: self.Depreclation.AssetTypeCode(), Relationship: "AND" });
+                        } else {
+                            app.message("请选择资产类别");
+                            return;
+                        }
                         ko.utils.arrayForEach(conds, function (item, index) {
                             self.Conditions.push(item);
                         });
