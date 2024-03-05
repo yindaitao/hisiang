@@ -1339,6 +1339,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             var conds = [
                                 { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: InvCompanyId, Relationship: "AND" },
                                 { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: BPCode, Relationship: "AND" },
+                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                             ];
                             var args = {
                                 url: "api/PePrePayment/GetOpenPrepayList",
