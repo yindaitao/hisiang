@@ -329,6 +329,12 @@
                                             <div class="panel-tab">
                                                 <div class="row">
                                                     <div class="row">
+                                                        <div class="col-sm-8">
+                                                            <div class="col-sm-3">
+                                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:newLineEvent1">添加行</button>
+                                                                <button type="button" class="btn btn-xs btn-default" data-bind="click:deleteLineEvent1">删除行</button>
+                                                            </div>
+                                                        </div>
                                                     </div>
                                                     <hr />
                                                     <div id="HtmlStringTemplate-gridview3" class="FixedAssetImageLines-gridview">
@@ -350,17 +356,17 @@
                                                                         <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-UserName-'+($index()+1)
                                                                                    ,bindField:$data.EmployeeName
                                                                                    ,bindTitle:'选择人员'
-                                                                                   ,enable:false">
+                                                                                   ,selectEvent:$parent.selectUserEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeUserEvent.bind($data,$data)">
                                                                         </my-inputselectbox>
                                                                     </td>
                                                                     <td width="120">
-                                                                        <input type="text" disabled class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'">
+                                                                        <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'">
                                                                     </td>
                                                                     <td width="120">
                                                                         <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox3-'+($index()+1)
                                                                                  ,bindField:DocDate
-                                                                                 ,bindTitle:'分摊日期'
-                                                                                 ,enable:false">
+                                                                                 ,bindTitle:'分摊日期'">
                                                                         </my-inputdatebox>
                                                                     </td>
                                                                 </tr>

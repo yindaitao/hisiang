@@ -244,7 +244,7 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                     if (response.RecordCount >= 1) {
                         Common.Utilities.InitNewObject(myModel.FixedAssets, response.data[0], self.FixedAssets);
 
-                        
+
                         //加载折旧明细
                         self.FixedAssetsLineGridView2.dataLoading({
                             url: "api/View_Depreclation/GetRecords",
@@ -260,7 +260,7 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                                 ]
                             },
                         });
-                        
+
 
                     }
                     flagData(true);
@@ -336,9 +336,35 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                             app.message("请输入资产类别");
                             return false;
                         }
+                        //验证明细内容-分摊明细
+                        {
+                            ko.utils.arrayForEach(self.FixedAssets.FixedAssetDividingLines(), function (data, index) {
+                                if (Common.Utilities.isEmpty(data.EmployeeId())) {
+                                    app.message("分摊明细,第" + (index + 1) + "行，请选择分摊人员");
+                                    isNull = true;
+                                    return false;
+                                }
+                                if (Common.Utilities.isEmpty(data.Amount())) {
+                                    app.message("分摊明细,第" + (index + 1) + "行，请输入分摊金额");
+                                    isNull = true;
+                                    return false;
+                                }
+                            });
+                            if (isNull) {
+                                return false;
+                            }
+                        }
+                        //分摊总金额是否等于报销总金额
+                        if (self.FixedAssets.Amount() !== self.sum.amountTotal().Digits2()) {
+                            app.message("分摊金额不等于折旧金额");
+                            return false;
+                        }
                         //子对象删除行处理
                         DeleteDataList.forEach(function (line) {
                             self.FixedAssets.FixedAssetsLines().push(line);
+                        });
+                        DeleteDataList1.forEach(function (line) {
+                            self.FixedAssets.FixedAssetDividingLines().push(line);
                         });
 
 
@@ -448,6 +474,51 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                             app.message(e);
                         }
                     }
+                }
+
+                //gridview(分摊明细)添加行删除行处理
+                {
+                    //被删除行的集合
+                    var DeleteDataList1 = [];
+
+                    //添加行
+                    self.newLineEvent1 = function () {
+                        try {
+                            self.FixedAssetsLineGridView3.addRow({
+                                AssetCode: self.FixedAssets.AssetCode(),
+                                LineNum: Common.Utilities.GetNextLineNum(self.FixedAssets.FixedAssetDividingLines().concat(DeleteDataList1)),
+                                VisibleOrder: Common.Utilities.GetNextLineNum(self.FixedAssets.FixedAssetDividingLines().concat(DeleteDataList1)),
+                                Count: 1,
+                                DocDate: (new Date()).format("yyyy-MM-dd"),
+                                UIStatus: "New"
+                            });
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //删除行
+                    self.deleteLineEvent1 = function () {
+                        try {
+                            var line = self.FixedAssetsLineGridView3.selectedRow;
+                            if (Common.Utilities.isEmpty(line)) {
+                                app.message("未选中任何行");
+                                return;
+                            }
+                            //新添加的行可以直接删除，不需要传到后台
+                            if (line.UIStatus() !== "New") {
+                                line.UIStatus("Delete");
+                                DeleteDataList1.push(line);
+                                self.FixedAssets.UIStatus("Modify");
+                            }
+                            self.isSave(true);
+                            self.FixedAssetsLineGridView3.deleteRow();
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    }
+
+
                 }
             }
 
@@ -762,7 +833,7 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                                         obj.CostTypeCode(null);
                                         obj.CostTypeName(null);
                                         obj.CostTypeType(null);
-                                       
+
                                     }
                                 }
                             };
@@ -802,7 +873,7 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                                 if (response.RecordCount === 1) {
                                     obj.CostTypeCode(response.data[0].Code);
                                     obj.CostTypeName(response.data[0].Name);
-                                 
+
                                 } else {
                                     self.selectCostTypeNameEvent(obj, conditions);
                                 }
@@ -821,6 +892,114 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                     }
                 }
 
+                /////////////分摊选择人员/////////////////////////////////////////////////////////
+                {
+                    //获取执行人
+                    self.selectUserEvent = function (line, conditions) {
+                        try {
+                            var conds = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" },
+                                { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "W", Relationship: "AND" }
+                            ];
+                            if (conditions) {
+                                conds = conditions;
+                            }
+                            var args = {
+                                url: "api/Employee/GetRecords",
+                                isSingle: true,
+                                title: "选择分摊人员",
+                                searchField: "姓名",
+                                primaryKey: "EmployeeName",
+                                init: {
+                                    fields: [
+                                        { name: "EmployeeName", description: "姓名", width: 100 },
+                                        { name: "OrganizationName", description: "部门名称", width: 100 },
+                                    ]
+                                },
+                                model: function (entity) {
+                                    var myself = this;
+                                    myself.Choosed = ko.observable(false);
+                                    myself.EmployeeId = ko.observable(entity.EmployeeId);
+                                    myself.EmployeeName = ko.observable(entity.EmployeeName);
+                                    myself.OrganizationCode = ko.observable(entity.OrganizationCode);
+                                    myself.OrganizationName = ko.observable(entity.OrganizationName);
+                                },
+                                searchCriteria: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conds
+                                },
+                                selectedCallBack: function (selectedData) {
+                                    line.EmployeeId(selectedData.EmployeeId);
+                                    line.EmployeeName(selectedData.EmployeeName);
+                                    line.InvOrganizationCode(selectedData.OrganizationCode);
+                                    line.InvOrganizationName(selectedData.OrganizationName);
+                                },
+                                noSelectedValueCallBack: function () {
+                                    if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                        line.EmployeeId(null);
+                                        line.EmployeeName(null);
+                                        line.InvOrganizationCode(null);
+                                        line.InvOrganizationName(null);
+                                    }
+                                }
+                            };
+                            Common.ChooseFormList.show(app, args);
+                        } catch (e) {
+                            app.message(e);
+                        }
+                    };
+
+                    //值改变时触发
+                    self.changeUserEvent = function (line, value) {
+                        try {
+                            if (Common.Utilities.isEmpty(value)) {
+                                line.EmployeeId(null);
+                                line.EmployeeName(null);
+                                line.InvOrganizationCode(null);
+                                line.InvOrganizationName(null);
+                                return;
+                            }
+                            app.loading(true);
+                            var conditions = [
+                                { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" },
+                                { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "W", Relationship: "AND" },
+                                { FieldName: "EmployeeName", Operation: "CONTAIN", ConditionValue: value },
+                            ];
+                            //获取执行人
+                            var criteria = {
+                                type: "Search",
+                                Parameter: {
+                                    LoadChildren: "NoLoad",
+                                    Conditions: conditions,
+                                },
+                            };
+                            var response = Common.Utilities.ajaxAsync("api/Employee/GetRecords", criteria);
+                            if (response.RecordCount >= 1) {
+                                if (response.RecordCount === 1) {
+                                    line.EmployeeId(response.data[0].EmployeeId);
+                                    line.EmployeeName(response.data[0].EmployeeName);
+                                    line.InvOrganizationCode(response.data[0].OrganizationCode);
+                                    line.InvOrganizationName(response.data[0].OrganizationName);
+                                } else {
+                                    self.selectUserEvent(line, conditions);
+                                }
+                            } else {
+                                line.EmployeeId(null);
+                                line.EmployeeName(null);
+                                line.InvOrganizationCode(null);
+                                line.InvOrganizationName(null);
+                                app.message("您输入的值不存在，请重新输入");
+                            }
+                        }
+                        catch (e) {
+                            app.message(e);
+                        } finally {
+                            app.loading(false);
+                        }
+                    }
+                }
             }
 
         };
