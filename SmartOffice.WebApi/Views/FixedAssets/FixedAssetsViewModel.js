@@ -109,7 +109,7 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                             tableId: self.modelId + "-gridview3",
                             isNavigator: false,
                             model: myModel.FixedAssetDividingLine,
-                            models: self.FixedAssetDividingLineList,
+                            models: self.FixedAssets.FixedAssetDividingLines,
                         });
 
                         //gridView 加载数据状态
@@ -133,7 +133,9 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                     {
                         //总计金额
                         ko.computed(function () {
-                            self.sum.qtyTotal(0);
+                            self.sum.qtyTotal(0)
+                            self.sum.amountTotal(0);
+
                             //分摊明细
                             for (var i in self.FixedAssets.FixedAssetDividingLines()) {
                                 var line = self.FixedAssets.FixedAssetDividingLines()[i];
@@ -338,6 +340,7 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                         }
                         //验证明细内容-分摊明细
                         {
+                            var isNull = false;
                             ko.utils.arrayForEach(self.FixedAssets.FixedAssetDividingLines(), function (data, index) {
                                 if (Common.Utilities.isEmpty(data.EmployeeId())) {
                                     app.message("分摊明细,第" + (index + 1) + "行，请选择分摊人员");
@@ -354,11 +357,14 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                                 return false;
                             }
                         }
-                        //分摊总金额是否等于报销总金额
-                        if (self.FixedAssets.Amount() !== self.sum.amountTotal().Digits2()) {
-                            app.message("分摊金额不等于折旧金额");
-                            return false;
+                        if (self.FixedAssets.FixedAssetDividingLines().length > 0) {
+                            //分摊总金额是否等于报销总金额
+                            if (self.FixedAssets.OrDpAcc() !== self.sum.amountTotal().Digits2()) {
+                                app.message("分摊金额不等于折旧金额");
+                                return false;
+                            }
                         }
+                        
                         //子对象删除行处理
                         DeleteDataList.forEach(function (line) {
                             self.FixedAssets.FixedAssetsLines().push(line);
@@ -489,6 +495,7 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                                 LineNum: Common.Utilities.GetNextLineNum(self.FixedAssets.FixedAssetDividingLines().concat(DeleteDataList1)),
                                 VisibleOrder: Common.Utilities.GetNextLineNum(self.FixedAssets.FixedAssetDividingLines().concat(DeleteDataList1)),
                                 Count: 1,
+                                Amount: 0,
                                 DocDate: (new Date()).format("yyyy-MM-dd"),
                                 UIStatus: "New"
                             });
@@ -899,6 +906,7 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                         try {
                             var conds = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: "seajet", Relationship: "AND" },
                                 { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" },
                                 { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "W", Relationship: "AND" }
                             ];
@@ -963,6 +971,7 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                             app.loading(true);
                             var conditions = [
                                 { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: "seajet", Relationship: "AND" },
                                 { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" },
                                 { FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "W", Relationship: "AND" },
                                 { FieldName: "EmployeeName", Operation: "CONTAIN", ConditionValue: value },

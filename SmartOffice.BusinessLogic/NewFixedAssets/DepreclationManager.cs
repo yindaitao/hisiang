@@ -95,7 +95,7 @@ namespace SmartOffice.BusinessLogic
             newObj.InvDate = ((DateTime)entity[0].DepreclationDate).ToString("yyyy-MM");
 
             int i = 0;
-            foreach (var item in entity)
+            foreach (var item in entity)//报销申请的费用明细
             {
                 i = i + 1;
                 var newLine = newObj.ReimbursementRequestLines.New();
@@ -112,29 +112,45 @@ namespace SmartOffice.BusinessLogic
                 newLine.AssetName = item.ItemName;
             }
             //查找对应固定资产的分摊明细
-            var cri = new Criteria();
-            var con = cri.Conditions.New();
-            con.FieldName = "AssetCode";
-            con.Operation = emOperateSymbol.EQUAL;
-            con.ConditionValue = entity[0].ItemCode;
-            con.Relationship = Relationship.AND;
-            var res = parser.Search<FixedAssetDividingLine>(cri);
-            if (res.ResultFlag == false) throw new Exception(res.ResultMessage);
-            //分摊明细
-            if (res.BusinessObjects.Count > 0)
+            var LineNum = 0;
+            foreach (var item in entity)
             {
-                foreach (var item in res.BusinessObjects)
+                decimal AllTotal = 0;
+                var cri = new Criteria();
+                var con = cri.Conditions.New();
+                con.FieldName = "AssetCode";
+                con.Operation = emOperateSymbol.EQUAL;
+                con.ConditionValue = item.ItemCode;
+                con.Relationship = Relationship.AND;
+                var res = parser.Search<FixedAssetDividingLine>(cri);
+                if (res.ResultFlag == false) throw new Exception(res.ResultMessage);
+                //分摊明细
+                decimal lineAmount = 0;
+                if (res.BusinessObjects.Count > 0)
                 {
-                    var newItem = newObj.ReimbursementRequestDividingLines.New();
-                    newItem.LineNum = item.LineNum;
-                    newItem.Remarks = item.Remarks;
-                    newItem.Amount = (decimal)item.Amount;
-                    newItem.Count = item.Count;
-                    newItem.InvOrganizationCode = item.InvOrganizationCode;
-                    newItem.EmployeeId = item.EmployeeId;
-                    newItem.DocDate = item.DocDate;
+                    for (var line = 0; line < res.BusinessObjects.Count(); line++)
+                    {
+                        if (line != res.BusinessObjects.Count() - 1)
+                        {    //当月的折旧金额除以分摊人数总额
+                            lineAmount = decimal.Round((decimal)(item.DepreciationAmount / res.BusinessObjects.Count()), 2);
+                            AllTotal += lineAmount;
+                        }
+                        else
+                        {
+                            lineAmount = item.DepreciationAmount - AllTotal;
+                        }
+                        var newItem = newObj.ReimbursementRequestDividingLines.New();
+                        newItem.LineNum = LineNum++;
+                        newItem.Remarks = res.BusinessObjects[line].Remarks;
+                        newItem.Amount = lineAmount;
+                        newItem.Count = res.BusinessObjects[line].Count;
+                        newItem.InvOrganizationCode = res.BusinessObjects[line].InvOrganizationCode;
+                        newItem.EmployeeId = res.BusinessObjects[line].EmployeeId;
+                        newItem.DocDate = res.BusinessObjects[line].DocDate;
+                    }
                 }
             }
+            
             var resultRei = parser.Save<ReimbursementRequest>(newObj);
             if (resultRei.ResultFlag == false) throw new Exception(resultRei.ResultMessage);
             return new WebApiResponse()
