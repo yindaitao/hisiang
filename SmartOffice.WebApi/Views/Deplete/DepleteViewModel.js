@@ -255,10 +255,10 @@ define(['Enumerator', 'DepleteModel', 'DepleteDetailsModel'],
                             app.message("请输选择所属公司");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.Deplete.InvOrganizationName())) {
-                            app.message("请输选择所属部门");
-                            return false;
-                        }
+                        //if (Common.Utilities.isEmpty(self.Deplete.InvOrganizationName())) {
+                        //    app.message("请输选择所属部门");
+                        //    return false;
+                        //}
 
                         Common.Utilities.ajax("api/Deplete/Save", ko.toJSON(self.Deplete),
                             //执行成功

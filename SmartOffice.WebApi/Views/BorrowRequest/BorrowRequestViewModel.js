@@ -248,10 +248,10 @@ define(['Enumerator', 'BorrowRequestModel', 'WriteOffForBorrowModel'],
                             app.message("请选择所属公司");
                             return false;
                         }
-                        if (Common.Utilities.isEmpty(self.BorrowRequest.InvOrganizationName())) {
-                            app.message("请选择所属部门");
-                            return false;
-                        }
+                        //if (Common.Utilities.isEmpty(self.BorrowRequest.InvOrganizationName())) {
+                        //    app.message("请选择所属部门");
+                        //    return false;
+                        //}
 
                         var saveUrl = "";
                         if (self.baseFrom() === "approveNote") {

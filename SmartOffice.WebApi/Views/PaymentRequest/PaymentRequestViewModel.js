@@ -424,10 +424,10 @@ define(['Enumerator', 'PaymentRequestModel'],
                                 app.message("请选择所属分公司");
                                 return false;
                             }
-                            if (Common.Utilities.isEmpty(self.PaymentRequest.InvOrganizationCode())) {
-                                app.message("请选择所属部门");
-                                return false;
-                            }
+                            //if (Common.Utilities.isEmpty(self.PaymentRequest.InvOrganizationCode())) {
+                            //    app.message("请选择所属部门");
+                            //    return false;
+                            //}
 
                             if (self.PaymentRequest.ReimbursementType() === "Person") {//是私人费用，私人费用姓名不可为空
                                 if (Common.Utilities.isEmpty(self.PaymentRequest.EmployeePersonId())) {

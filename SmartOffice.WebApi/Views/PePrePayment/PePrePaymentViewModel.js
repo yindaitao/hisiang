@@ -300,10 +300,10 @@ define(['Enumerator', 'PePrePaymentModel', 'WriteOffForPePrePaymentModel', 'Jour
                                     app.message("请选择所属分公司");
                                     return false;
                                 }
-                                if (Common.Utilities.isEmpty(self.PePrePayment.InvOrganizationCode())) {
-                                    app.message("请选择所属部门");
-                                    return false;
-                                }
+                                //if (Common.Utilities.isEmpty(self.PePrePayment.InvOrganizationCode())) {
+                                //    app.message("请选择所属部门");
+                                //    return false;
+                                //}
 
                                 app.loading(true);
                                 self.PePrePayment.Canceled("No");

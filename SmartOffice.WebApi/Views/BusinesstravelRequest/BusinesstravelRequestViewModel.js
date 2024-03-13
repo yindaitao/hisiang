@@ -456,10 +456,10 @@ define(['Enumerator', 'BusinessTravelRequestModel'],
                                 app.message("请选择所属分公司");
                                 return false;
                             }
-                            if (Common.Utilities.isEmpty(self.BusinessTravelRequest.InvOrganizationCode())) {
-                                app.message("请选择所属部门");
-                                return false;
-                            }
+                            //if (Common.Utilities.isEmpty(self.BusinessTravelRequest.InvOrganizationCode())) {
+                            //    app.message("请选择所属部门");
+                            //    return false;
+                            //}
 
                             if (self.BusinessTravelRequest.BusinessTravelRequestLines().length <= 0) {
                                 app.message("请添加报销明细");
