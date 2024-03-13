@@ -27,6 +27,7 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
 
             //单据是否可编辑
             self.OrderEdit = ko.observable(false);
+            self.CarryoverAmount = ko.observable();
 
             //
             self.FixedAssets = new myModel.FixedAssets({});
@@ -54,6 +55,7 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
             }
             //分摊行合计
             self.lineTotal = ko.observable("");
+            var FixedAssetList = []; 
             //ViewModel初始化
             self.initialize = function () {
                 try {
@@ -71,13 +73,12 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                             case "Base"://关联的单据打开
                                 {
                                     dataloading(options.baseObject.AssetCode());
+                                    
                                 }
                                 break;
                             case "Search"://根据单据号加载
                                 {
-
                                     dataloading();
-
                                 }
                                 break;
                         }
@@ -166,6 +167,7 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
 
                     //监听
                     {
+                      
                         self.FixedAssets.DprStartData.subscribe(function (newValue) {
                             if (!Common.Utilities.isEmpty(newValue)) {
                                 // 获取折旧开始日期
@@ -214,9 +216,41 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                                     date = currentDate.getDate();
                                 }
                                 self.FixedAssets.DprEndData(currentDate.getFullYear() + "-" + month + "-" + date);
-                                console.log(self.FixedAssets.DprEndData());
                             }
                         }, self.FixedAssets.UsefulLife);
+                        self.FixedAssets.UsefulLife.subscribe(function (newValue) {
+                            if (!Common.Utilities.isEmpty(newValue)) {
+                                //计算剩余时限
+                                var RemainLife = 0;
+                                if (self.FixedAssetDepreclationLineList().length > 0) {
+                                    for (var i in self.FixedAssetDepreclationLineList()) {
+                                        var line = self.FixedAssetDepreclationLineList()[i];
+                                        if (line.LineStatus == "Y") {
+                                            FixedAssetList.push(line);
+                                            RemainLife += 1; //累计折旧了多少个月
+                                        }
+                                    }
+                                }
+                                if (RemainLife > 0) {
+                                    RemainLife = self.FixedAssetDepreclationLineList().length - RemainLife;
+                                    self.FixedAssets.RemainLife(RemainLife);
+                                }
+                                else {
+                                    self.FixedAssets.RemainLife(self.FixedAssetDepreclationLineList().length);
+                                }
+                                var min;
+                                if (FixedAssetList.length > 0) {
+                                    min = FixedAssetList[0].CarryoverAmount;
+                                    //已经折旧过的月份里，取最小的结转金额
+                                    for (var i in FixedAssetList) {
+                                        if (FixedAssetList[i].CarryoverAmount < min) {
+                                            min = FixedAssetList[i].CarryoverAmount;
+                                        }
+                                    }
+                                }
+                                self.CarryoverAmount(min);
+                            }
+                        }, self.FixedAssets.RemainLife);
                     }
                 }
                 catch (e) {
@@ -245,14 +279,9 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                 Common.Utilities.ajax("api/FixedAssets/GetRecords", JSON.stringify(criteria), function (response) {
                     if (response.RecordCount >= 1) {
                         Common.Utilities.InitNewObject(myModel.FixedAssets, response.data[0], self.FixedAssets);
-
-
-                        //加载折旧明细
-                        self.FixedAssetsLineGridView2.dataLoading({
-                            url: "api/View_Depreclation/GetRecords",
-                            model: myModel.FixedAssetDepreclationLine,
-                            models: self.FixedAssetDepreclationLineList,
-                            data: {
+                        var cri = {
+                            type: "Search",
+                            Parameter: {
                                 LoadChildren: "NoLoad",
                                 Conditions: [
                                     { FieldName: "ItemCode", Operation: "EQUAL", ConditionValue: self.FixedAssets.AssetCode(), Relationship: "AND" },
@@ -260,17 +289,47 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                                 Sorts: [
                                     { FieldName: "DepreclationDate", type: "Ascending" }
                                 ]
-                            },
+                            }
+                        }
+                       
+                        Common.Utilities.ajax("api/View_Depreclation/GetRecords", JSON.stringify(cri), function (response) {
+                            if (response.RecordCount >= 1) {
+                                self.FixedAssetDepreclationLineList(response.data);
+                                //加载折旧明细
+                                self.FixedAssetsLineGridView2.dataLoading({
+                                    model: myModel.FixedAssetDepreclationLine,
+                                    models: self.FixedAssetDepreclationLineList,
+                                });
+                                //计算剩余时限
+                                var RemainLife = 0;
+                                if (self.FixedAssetDepreclationLineList().length > 0) {
+                                    for (var i in self.FixedAssetDepreclationLineList()) {
+                                        var line = self.FixedAssetDepreclationLineList()[i];
+                                        if (line.LineStatus == "Y") {
+                                            FixedAssetList.push(line);
+                                        }
+                                    }
+                                }
+                                var min;
+                                if (FixedAssetList.length > 0) {
+                                    min = FixedAssetList[0].CarryoverAmount;
+                                    //已经折旧过的月份里，取最小的结转金额
+                                    for (var i in FixedAssetList) {
+                                        if (FixedAssetList[i].CarryoverAmount < min) {
+                                            min = FixedAssetList[i].CarryoverAmount;
+                                        }
+                                    }
+                                }
+                                self.CarryoverAmount(min);
+                            }
+                            flagData(true);
+                        }, function (error) {
+                            throw error;
                         });
-
-
                     }
-                    flagData(true);
-                }, function (error) {
-                    throw error;
-                });
 
-            }
+                });
+                }
 
 
             //关闭

@@ -149,11 +149,11 @@
                                         <input class="form-control input-xs" type="text" placeholder="折旧结束日期" disabled="disabled" data-bind="value:FixedAssets.DprEndData,disable:true">
                                     </div>
                                     <div class="col-sm-2">
-                                        <label class="control-label">剩余年限</label>
+                                        <label class="control-label">剩余时限(月)</label>
                                     </div>
                                     <div class="col-sm-3">
                                         <div class="input-class">
-                                            <input class="form-control input-text input-xs isnumber" type="text" placeholder="剩余年限" data-bind="value:FixedAssets.RemainLife,valueUpdate:'afterkeydown'" />
+                                            <input class="form-control input-text input-xs isnumber" type="text" placeholder="剩余时限"  disabled="disabled" data-bind="value:FixedAssets.RemainLife,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
                                 </div>
@@ -171,9 +171,17 @@
                                     <div class="col-sm-2">
                                         <label class="control-label">存放位置</label>
                                     </div>
-                                    <div class="col-sm-5">
+                                    <div class="col-sm-3">
                                         <div>
                                             <input class="form-control input-text input-xs" type="text" placeholder="存放位置" data-bind="value:FixedAssets.Location,valueUpdate:'afterkeydown'" />
+                                        </div>
+                                    </div>
+                                    <div class="col-sm-2">
+                                        <label class="control-label">结转金额</label>
+                                    </div>
+                                    <div class="col-sm-3">
+                                        <div>
+                                            <input class="form-control input-text input-xs" type="text" placeholder="结转金额" disabled="disabled" data-bind="value:CarryoverAmount,valueUpdate:'afterkeydown'" />
                                         </div>
                                     </div>
                                 </div>
