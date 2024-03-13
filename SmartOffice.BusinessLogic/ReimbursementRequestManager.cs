@@ -351,9 +351,11 @@ namespace SmartOffice.BusinessLogic
             #region 判断分摊金额是否等报销金额
             if (entity.ReimbursementType == Enumerator.emReimbursementType.Share) //公司费用
             {
-                if (entity.ReimbursementRequestDividingLines.ToList().FindAll(key => key.UIStatus != Enumerator.emUIStatus.Delete).Sum(key => key.Amount) != entity.ReimbursementAmount)
-                {
-                    throw new Exception("分摊金额不等于报销金额，请检查");
+                if (entity.CostTypeCode != "GDZCTX1" && entity.CostTypeCode != "GDZCTX2" && entity.CostTypeCode != "GDZCTX3") {
+                    if (entity.ReimbursementRequestDividingLines.ToList().FindAll(key => key.UIStatus != Enumerator.emUIStatus.Delete).Sum(key => key.Amount) != entity.ReimbursementAmount)
+                    {
+                        throw new Exception("分摊金额不等于报销金额，请检查");
+                    }
                 }
             }
             #endregion

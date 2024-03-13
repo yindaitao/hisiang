@@ -735,9 +735,12 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             }
 
                             if (self.ReimbursementRequest.ReimbursementType() === "Share") {
-                                if (self.ReimbursementRequest.ReimbursementRequestDividingLines().length <= 0) {
-                                    app.message("请添加分摊明细");
-                                    return false;
+                                //费用类型，包含固定资产摊销字样的，分摊都可以为空
+                                if (self.ReimbursementRequest.CostTypeCode() !== 'GDZCTX1' && self.ReimbursementRequest.CostTypeCode() !== 'GDZCTX2' && self.ReimbursementRequest.CostTypeCode() !== 'GDZCTX3') {
+                                    if (self.ReimbursementRequest.ReimbursementRequestDividingLines().length <= 0) {
+                                        app.message("请添加分摊明细");
+                                        return false;
+                                    }
                                 }
                             }
                             if (self.ReimbursementRequest.ReimbursementType() === "Person") {//是私人费用，私人费用姓名不可为空
@@ -747,9 +750,12 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 }
                             }
                             if (!Common.Utilities.isEmpty(self.ReimbursementRequest.ShareType())) {
-                                if (self.ReimbursementRequest.ReimbursementRequestDividingLines().length <= 0) {
-                                    app.message("请添加分摊明细");
-                                    return false;
+                                //费用类型，包含固定资产摊销字样的，分摊都可以为空
+                                if (self.ReimbursementRequest.CostTypeCode() !== 'GDZCTX1' && self.ReimbursementRequest.CostTypeCode() !== 'GDZCTX2' && self.ReimbursementRequest.CostTypeCode() !== 'GDZCTX3') {
+                                    if (self.ReimbursementRequest.ReimbursementRequestDividingLines().length <= 0) {
+                                        app.message("请添加分摊明细");
+                                        return false;
+                                    }
                                 }
                             }
                             if (self.ReimbursementRequest.IsRepaymentBorrow() === "Yes") {
