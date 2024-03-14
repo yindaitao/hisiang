@@ -376,7 +376,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             app.loading(true);
                         }
                        //费用类型为固定资产，分摊明细不允许编辑
-                        if (self.ReimbursementRequest.CostTypeCode() === 'GDZC' || self.ReimbursementRequest.CostTypeCode() === 'GDZCTX1' ||
+                        if ( self.ReimbursementRequest.CostTypeCode() === 'GDZCTX1' ||
                             self.ReimbursementRequest.CostTypeCode() === 'GDZCTX2' || self.ReimbursementRequest.CostTypeCode() === 'GDZCTX3') {
                             self.isEdit(true);
                         }
@@ -602,7 +602,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         OpenReceive(response.data[0].InvCompanyId);
                         Common.Utilities.InitNewObject(myModel.ReimbursementRequest, response.data[0], self.ReimbursementRequest);
                         //费用类型为固定资产，分摊明细不允许编辑
-                        if (self.ReimbursementRequest.CostTypeCode() === 'GDZC' || self.ReimbursementRequest.CostTypeCode() === 'GDZCTX1' ||
+                        if (self.ReimbursementRequest.CostTypeCode() === 'GDZCTX1' ||
                             self.ReimbursementRequest.CostTypeCode() === 'GDZCTX2' || self.ReimbursementRequest.CostTypeCode() === 'GDZCTX3') {
                             self.isEdit(true);
                         }
