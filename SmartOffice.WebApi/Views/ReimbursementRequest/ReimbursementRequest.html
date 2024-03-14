@@ -69,8 +69,8 @@
                             </div>
                         </div>
                         <hr>
-                        <div class="row" data-bind="allDisable:OrderDisable">
-                            <div class="row">
+                        <div class="row" >
+                            <div class="row" data-bind="allDisable:OrderDisable">
                                 <div class="col-md-6">
                                     <div class="col-sm-6">
                                         <div class="col-sm-4">
@@ -100,7 +100,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row">
+                            <div class="row" data-bind="allDisable:OrderDisable">
                                 <div class="col-md-6">
                                     <div class="row">
                                         <div class="col-md-6">
@@ -298,7 +298,7 @@
                                     <!-- /ko -->
                                 </div>
                             </div>
-                            <div class="row">
+                            <div class="row" data-bind="allDisable:OrderDisable">
                                 <!-- ko if:ReimbursementRequest.CostTypeType() !== 'BackupCash' -->
                                 <!-- ko if:borrowBalance() > 0 -->
                                 <div class="col-sm-4">
@@ -335,7 +335,7 @@
                                 </div>
                                 <!-- /ko -->
                             </div>
-                            <div class="row">
+                            <div class="row" data-bind="allDisable:OrderDisable">
                                 <!-- ko if:prepayBalance() > 0 -->
                                 <div class="col-sm-6">
                                     <span class="text-danger">
@@ -351,7 +351,7 @@
                                 </div>
                                 <!-- /ko -->
                             </div>
-                            <div class="row">
+                            <div class="row" data-bind="allDisable:OrderDisable">
                                 <!-- ko if:accountsPayableBalance() > 0 -->
                                 <div class="col-sm-6">
                                     <span class="text-danger">
@@ -367,7 +367,7 @@
                                 </div>
                                 <!-- /ko -->
                             </div>
-                            <div class="row">
+                            <div class="row" data-bind="allDisable:OrderDisable">
                                 <!-- ko if:advanceReceiveBalance() > 0 -->
                                 <div class="col-sm-6">
                                     <span class="text-danger">
@@ -412,7 +412,7 @@
                             </ul>
                             <div class="tab-content">
                                 <!--报销明细-->
-                                <div id="HtmlStringTemplate-ApprovalTemplate-tabinfo" class="tab-pane fade in active">
+                                <div id="HtmlStringTemplate-ApprovalTemplate-tabinfo" class="tab-pane fade in active" data-bind="allDisable:OrderDisable">
                                     <div class="panel-tab">
                                         <div class="row">
                                             <div class="row">
@@ -560,7 +560,7 @@
                                 </div>
 
                                 <!--冲销明细-->
-                                <div id="HtmlStringTemplate-Stages-tabinfo" class="tab-pane fade" data-bind="visible:ReimbursementRequest.IsRepaymentBorrow() === 'Yes'">
+                                <div id="HtmlStringTemplate-Stages-tabinfo" class="tab-pane fade" data-bind="visible:ReimbursementRequest.IsRepaymentBorrow() === 'Yes',allDisable:OrderDisable">
                                     <div class="panel-tab">
                                         <div class="row">
                                             <div class="row">
@@ -610,7 +610,7 @@
                                 </div>
 
                                 <!--冲预付款-->
-                                <div id="HtmlStringTemplate-Stages-tabinfo-2" class="tab-pane fade" data-bind="visible:ReimbursementRequest.IsRepaymentPrepay() === 'Yes'">
+                                <div id="HtmlStringTemplate-Stages-tabinfo-2" class="tab-pane fade" data-bind="visible:ReimbursementRequest.IsRepaymentPrepay() === 'Yes',allDisable:OrderDisable">
                                     <div class="panel-tab">
                                         <div class="row">
                                             <div class="row">
@@ -665,7 +665,7 @@
                                 </div>
 
                                 <!--冲收款（收款记录余额）-->
-                                <div id="HtmlStringTemplate-Stages-tabinfo-3" class="tab-pane fade" data-bind="visible:ReimbursementRequest.IsRepaymentCollect() === 'Yes'">
+                                <div id="HtmlStringTemplate-Stages-tabinfo-3" class="tab-pane fade" data-bind="visible:ReimbursementRequest.IsRepaymentCollect() === 'Yes',allDisable:OrderDisable">
                                     <div class="panel-tab">
                                         <div class="row">
                                             <div class="row">
@@ -716,7 +716,7 @@
                                     </div>
                                 </div>
                                 <!--冲应付明细-->
-                                <div id="HtmlStringTemplate-Stages-tabinfo-4" class="tab-pane fade" data-bind="visible:ReimbursementRequest.IsRepaymentAccountsPayable() === 'Yes'">
+                                <div id="HtmlStringTemplate-Stages-tabinfo-4" class="tab-pane fade" data-bind="visible:ReimbursementRequest.IsRepaymentAccountsPayable() === 'Yes',allDisable:OrderDisable">
                                     <div class="panel-tab">
                                         <div class="row">
                                             <div class="row">
@@ -768,7 +768,7 @@
                                     </div>
                                 </div>
                                 <!--冲预收明细-->
-                                <div id="HtmlStringTemplate-Stages-tabinfo-5" class="tab-pane fade" data-bind="visible:ReimbursementRequest.IsRepaymentReceive() === 'Yes'">
+                                <div id="HtmlStringTemplate-Stages-tabinfo-5" class="tab-pane fade" data-bind="visible:ReimbursementRequest.IsRepaymentReceive() === 'Yes',allDisable:OrderDisable">
                                     <div class="panel-tab">
                                         <div class="row">
                                             <div class="row">
@@ -816,7 +816,7 @@
 
                                 <!--分摊明细-->
                                 <div id="HtmlStringTemplate-Terms-tabinfo" class="tab-pane fade"
-                                     data-bind="visible:(ReimbursementRequest.ReimbursementType()==='Share'||ReimbursementRequest.ReimbursementType()==='Person')&&isDividing()">
+                                     data-bind="visible:(ReimbursementRequest.ReimbursementType()==='Share'||ReimbursementRequest.ReimbursementType()==='Person')&&isDividing(),allDisable:isEdit">
                                     <div class="panel-tab">
                                         <div class="row">
                                             <div class="row">
@@ -859,7 +859,7 @@
                                                 </div>
                                             </div>
                                             <hr />
-                                            <div id="HtmlStringTemplate-gridview3" class="ReimbursementRequestLines-gridview">
+                                            <div id="HtmlStringTemplate-gridview3" class="ReimbursementRequestLines-gridview"  data-bind="allDisable:isEdit">
                                                 <table>
                                                     <thead>
                                                         <tr>
@@ -895,21 +895,19 @@
                                                                                    ,bindTitle:'选择人员'
                                                                                    ,selectEvent:$parent.selectUserEvent.bind($data,$data,null)
                                                                                    ,changedEvent:$parent.changeUserEvent.bind($data,$data)
-                                                                                   ,enable:$parent.OrderDisable()===false
+                                                                                   ,enable:$parent.isEdit()===false
                                                                                    ">
                                                                 </my-inputselectbox>
                                                             </td>
-                                                            <!--<td width="120">
-                                        <input type="text" class="input-xs" data-bind="value:Count,valueUpdate:'afterkeydown'" />
-                                    </td>-->
+                                                          
                                                             <td width="120">
-                                                                <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown'">
+                                                                <input type="text" class="input-xs" data-bind="value:Amount,valueUpdate:'afterkeydown',enable:$parent.isEdit()===false">
                                                             </td>
                                                             <td width="120">
                                                                 <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox3-'+($index()+1)
                                                                                  ,bindField:DocDate
                                                                                  ,bindTitle:'分摊日期'
-                                                                                 ,enable:$parent.OrderDisable()===false">
+                                                                                 ,enable:$parent.isEdit()===false">
                                                                 </my-inputdatebox>
                                                             </td>
                                                         </tr>
@@ -1012,7 +1010,7 @@
                                 </div>
                             </div>
                             <hr />
-                            <div class="row">
+                            <div class="row" data-bind="allDisable:OrderDisable">
                                 <div class="col-sm-6">
                                     <div class="col-sm-6">
                                         <div class="row">
@@ -1080,7 +1078,7 @@
                             </div>
                         </div>
 
-                        <div class="row">
+                        <div class="row" data-bind="allDisable:OrderDisable">
                             <div class="col-sm-2">
                                 <div class="col-sm-5">
                                     <label class="control-label">创建人</label>
