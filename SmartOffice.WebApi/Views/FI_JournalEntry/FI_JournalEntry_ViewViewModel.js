@@ -263,6 +263,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel', 'FI_JournalEn
                                     return false;
                                 }
                             }
+
                             Common.Utilities.ajax("api/FI_JournalEntry/Save", ko.toJSON(self.FI_JournalEntry),
                                 //执行成功
                                 function (response) {
@@ -292,6 +293,27 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel', 'FI_JournalEn
                                     app.message(e);
                                 }
                             );
+                            if (options.baseOrder.IsJE() !== "Yes" && options.baseOrder.InvCompanyId() === "31" && (options.baseOrder.ObjectType() === "Reimbursement" || options.baseOrder.ObjectType() === "Collection" ||
+                                options.baseOrder.ObjectType() === "AdvanceReceive" || options.baseOrder.ObjectType() === "Cash")) {//没有记账的  记账公司是服务公司  报销单，收入收款单，预收款单，出纳
+
+                                if (options.baseOrder.CostTypeCode() === "JSFFY" || options.baseOrder.CostTypeCode() === "JSFCB" || options.baseOrder.CostTypeCode() === "JSFSR"
+                                    || options.baseOrder.CostTypeCode() === "GDZCTX2") {//费用类型是健身房费用，健身房成本，健身房收入，固定资产摊销二
+                                    self.FI_JournalEntry.InvCompanyId("33");  //服务公司第二个
+                                    Common.Utilities.ajax("api/FI_JournalEntry/Save", ko.toJSON(self.FI_JournalEntry),
+                                        //执行成功
+                                        function (response) {
+                                            if (response.RecordCount >= 1) {
+                                                toastr.success('保存成功!');
+                                                app.loading(false);
+                                            }
+                                        },
+                                        //执行错误
+                                        function (e) {
+                                            app.message(e);
+                                        }
+                                    );
+                                }
+                            }
                         }
                         else {
                             app.FI_JournalEntry_ViewClose(args);
@@ -431,7 +453,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel', 'FI_JournalEn
             //金额
             {
                 self.AmountViewBlur = function (data, e) {
-                    console.log(data.Credit())  
+                    console.log(data.Credit())
                     if (data.Credit() === "") {
                         data.Credit(0);
                     }
@@ -1011,7 +1033,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel', 'FI_JournalEn
                             try {
                                 var conds = [
                                     //{ FieldName: "BPType", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" },
-                                    { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company() , Relationship: "AND" },
+                                    { FieldName: "CompanyId", Operation: "EQUAL", ConditionValue: app.user.company(), Relationship: "AND" },
                                     { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
                                     { FieldName: "isSupplier", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
 

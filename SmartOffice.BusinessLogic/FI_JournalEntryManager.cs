@@ -148,6 +148,15 @@ namespace SmartOffice.BusinessLogic
 
                 foreach (FI_JournalEntry_Line line in entity.FI_JournalEntry_Lines)
                 {
+                    var InvCompanyId = "";
+                    if (entity.InvCompanyId == "33")
+                    {
+                        InvCompanyId = "31";
+                    }
+                    else
+                    {
+                        InvCompanyId = entity.InvCompanyId;
+                    }
                     var cri_line = new Criteria();
                     var con_line = cri_line.Conditions.New();
                     con_line.FieldName = "Code";
@@ -158,7 +167,7 @@ namespace SmartOffice.BusinessLogic
                     con_line = cri_line.Conditions.New();
                     con_line.FieldName = "InvCompanyId";
                     con_line.Operation = emOperateSymbol.EQUAL;
-                    con_line.ConditionValue = entity.InvCompanyId;
+                    con_line.ConditionValue = InvCompanyId;
                     con_line.Relationship = Relationship.AND;
 
                     con_line = cri_line.Conditions.New();
