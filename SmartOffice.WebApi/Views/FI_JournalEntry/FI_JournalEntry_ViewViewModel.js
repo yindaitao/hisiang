@@ -295,24 +295,67 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel', 'FI_JournalEn
                             );
                             if (options.baseOrder.IsJE() !== "Yes" && options.baseOrder.InvCompanyId() === "31" && (options.baseOrder.ObjectType() === "Reimbursement" || options.baseOrder.ObjectType() === "Collection" ||
                                 options.baseOrder.ObjectType() === "AdvanceReceive" || options.baseOrder.ObjectType() === "Cash")) {//没有记账的  记账公司是服务公司  报销单，收入收款单，预收款单，出纳
-
-                                if (options.baseOrder.CostTypeCode() === "JSFFY" || options.baseOrder.CostTypeCode() === "JSFCB" || options.baseOrder.CostTypeCode() === "JSFSR"
-                                    || options.baseOrder.CostTypeCode() === "GDZCTX2") {//费用类型是健身房费用，健身房成本，健身房收入，固定资产摊销二
-                                    self.FI_JournalEntry.InvCompanyId("33");  //服务公司第二个
-                                    Common.Utilities.ajax("api/FI_JournalEntry/Save", ko.toJSON(self.FI_JournalEntry),
-                                        //执行成功
-                                        function (response) {
-                                            if (response.RecordCount >= 1) {
-                                                toastr.success('保存成功!');
-                                                app.loading(false);
+                                if (options.baseOrder.ObjectType() === "Cash") {//出纳需要找对应出纳完结的单据
+                                    if (options.baseOrder.CashLines()[0].BaseType() === "Reimbursement") {
+                                        var criteria = {
+                                            type: "Search",
+                                            Parameter: {
+                                                Conditions: [
+                                                    { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseOrder.CashLines()[0].BaseEntry() }
+                                                ]
                                             }
-                                        },
-                                        //执行错误
-                                        function (e) {
-                                            app.message(e);
-                                        }
-                                    );
+                                        };
+                                        Common.Utilities.ajax("api/Reimbursement/GetRecords", JSON.stringify(criteria), function (response) {
+                                            if (response.RecordCount >= 1) {
+                                                if (response.data[0].CostTypeCode === "JSFFY" || response.data[0].CostTypeCode === "JSFCB" || response.data[0].CostTypeCode === "JSFSR"
+                                                    || response.data[0].CostTypeCode === "GDZCTX2") {//费用类型是健身房费用，健身房成本，健身房收入，固定资产摊销二
+                                                    self.FI_JournalEntry.InvCompanyId("33");  //服务公司第二个
+                                                    Common.Utilities.ajax("api/FI_JournalEntry/Save", ko.toJSON(self.FI_JournalEntry),
+                                                        //执行成功
+                                                        function (response) {
+                                                            if (response.RecordCount >= 1) {
+                                                                toastr.success('保存成功!');
+                                                                app.loading(false);
+                                                            }
+                                                            else {
+                                                                app.message(response.data);
+                                                            }
+                                                        },
+                                                        //执行错误
+                                                        function (e) {
+                                                            app.message(e);
+                                                        }
+                                                    );
+                                                }
+                                            }
+                                        }, function (error) {
+                                            app.message(error);
+                                        });
+
+                                    }
+                                } else {
+                                    if (options.baseOrder.CostTypeCode() === "JSFFY" || options.baseOrder.CostTypeCode() === "JSFCB" || options.baseOrder.CostTypeCode() === "JSFSR"
+                                        || options.baseOrder.CostTypeCode() === "GDZCTX2") {//费用类型是健身房费用，健身房成本，健身房收入，固定资产摊销二
+                                        self.FI_JournalEntry.InvCompanyId("33");  //服务公司第二个
+                                        Common.Utilities.ajax("api/FI_JournalEntry/Save", ko.toJSON(self.FI_JournalEntry),
+                                            //执行成功
+                                            function (response) {
+                                                if (response.RecordCount >= 1) {
+                                                    toastr.success('保存成功!');
+                                                    app.loading(false);
+                                                }
+                                                else {
+                                                    app.message(response.data);
+                                                }
+                                            },
+                                            //执行错误
+                                            function (e) {
+                                                app.message(e);
+                                            }
+                                        );
+                                    }
                                 }
+
                             }
                         }
                         else {
