@@ -636,17 +636,21 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                 try {
                     app.loading(true);
                     console.log(value.AssetCode());
-                    var args = {
-                        app: app,
-                        Method: "Base",
-                        BusinessObjectName: "FixedAssets",
-                        BusinessObjectType: requirejs('FixedAssetsViewModel'),
-                        html: "Views/FixedAssets/FixedAssets.html",
-                        Models: self.FixedAssetsList,
-                        baseObject: value,
-                        BaseForm: 'FixedAssets',
-                    };
-                    Common.Utilities.show(args);
+                    if (Common.Utilities.isEmpty(value.AssetCode())) {
+                        app.message("固定资产还未资产化，不能查看！");
+                    } else {
+                        var args = {
+                            app: app,
+                            Method: "Base",
+                            BusinessObjectName: "FixedAssets",
+                            BusinessObjectType: requirejs('FixedAssetsViewModel'),
+                            html: "Views/FixedAssets/FixedAssets.html",
+                            Models: self.FixedAssetsList,
+                            baseObject: value,
+                            BaseForm: 'FixedAssets',
+                        };
+                        Common.Utilities.show(args);
+                    }
                 } catch (e) {
                     app.message(e);
                 }

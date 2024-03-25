@@ -343,6 +343,30 @@ namespace SmartOffice.BusinessLogic
             {
                 throw new Exception("请选择所属部门");
             }
+            foreach (var ivn in entity.ReimbursementRequestLines)
+            {
+                if (string.IsNullOrEmpty(ivn.AssetCode)) {//固定资产编码为空(没有资产化--》采购资产)，如果资产名称已存在，不让保存，重新输入名称
+                    var cri = new Criteria();
+                    var con = cri.Conditions.New();
+                    con.FieldName = "AssetName";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = ivn.AssetName;
+                    con.Relationship = Relationship.AND;
+
+                    con = cri.Conditions.New();
+                    con.FieldName = "Activated";
+                    con.Operation = emOperateSymbol.EQUAL;
+                    con.ConditionValue = 'Y';
+                    con.Relationship = Relationship.AND;
+
+                    var result = parser.Search<FixedAssets>(cri);
+                    if (result.ResultFlag == false) throw new Exception(result.ResultMessage);
+                    if (result.BusinessObjects.Count > 0)
+                    {
+                        throw new Exception("固定资产 '"+ ivn.AssetName + "' 已存在，请重新输入资产名称");
+                    }
+                }
+            }
             //if (entity.Amount < 0)
             //{
             //    throw new Exception("需支付金额不能小于0，请检查");
