@@ -515,6 +515,18 @@ namespace SmartOffice.BusinessLogic
                         var res_Save_Rep = parser.Save<Repayment>(Rep_Molde);
                         if (!res_Save_Rep.ResultFlag) throw new Exception(res_Save_Rep.ResultMessage);
                         break;
+                    case "AdvanceReceive":
+                        var result_Ad = parser.Search<AdvanceReceive>(cri);
+                        if (!result_Ad.ResultFlag)
+                        {
+                            throw new Exception("无此单据！");
+                        }
+                        var Ad_Molde = result_Ad.BusinessObjects.FirstOrDefault();
+                        Ad_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                        Ad_Molde.JournalEntry = entity.DocEntry.ToString();
+                        var res_Save_Ad = parser.Save<AdvanceReceive>(Ad_Molde);
+                        if (!res_Save_Ad.ResultFlag) throw new Exception(res_Save_Ad.ResultMessage);
+                        break;
                     case "Collection"://收款
                         var result_Col = parser.Search<Collection>(cri);
                         if (!result_Col.ResultFlag)
