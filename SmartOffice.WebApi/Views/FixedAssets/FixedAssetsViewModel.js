@@ -251,6 +251,14 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                                 self.CarryoverAmount(min);
                             }
                         }, self.FixedAssets.RemainLife);
+
+                        self.FixedAssets.OrDpAcc.subscribe(function (newValue) {
+                            if (!Common.Utilities.isEmpty(newValue)) {
+
+                                var SalvageVal = Number((self.FixedAssets.APC() - newValue)).Digits2();
+                                self.FixedAssets.SalvageVal(SalvageVal);
+                            }
+                        }, self.FixedAssets.OrDpAcc);
                     }
                 }
                 catch (e) {
@@ -418,7 +426,7 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                         }
                         if (self.FixedAssets.FixedAssetDividingLines().length > 0) {
                             //分摊总金额是否等于报销总金额
-                            if (self.FixedAssets.OrDpAcc() !== self.sum.amountTotal().Digits2()) {
+                            if (Number(self.FixedAssets.OrDpAcc()) !== self.sum.amountTotal().Digits2()) {
                                 app.message("分摊金额不等于折旧金额");
                                 return false;
                             }

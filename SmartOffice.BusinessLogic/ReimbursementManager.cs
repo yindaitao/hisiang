@@ -606,7 +606,7 @@ where T0.Canceled = 'N' And T0.Closed='N' And T0.DocStatus = 'O'
                         foreach (var oldLine in entity.ReimbursementDividingLines)
                         {
                             var newline = newObj.FixedAssetDividingLines.New();
-                            newline.AssetCode = item.ReimbursementTypeCode;
+                            newline.AssetCode = resourceId;
                             newline.LineNum = oldLine.LineNum;
                             newline.Remarks = oldLine.Remarks;
                             newline.Amount = oldLine.Amount;
