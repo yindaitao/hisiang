@@ -603,13 +603,32 @@ where T0.Canceled = 'N' And T0.Closed='N' And T0.DocStatus = 'O'
                         newObj.InvCompanyId = entity.InvCompanyId;
                         newObj.BaseType = entity.ObjectType;
                         newObj.BaseEntry = entity.DocEntry;
+                        #region 分摊行数
+                        var avg = 0;
+                        var criqty = new Criteria();
+                        var conqty = criqty.Conditions.New();
+                        conqty.FieldName = "DocEntry";
+                        conqty.ConditionType = emConditionType.FieldValue;
+                        conqty.Operation = emOperateSymbol.EQUAL;
+                        conqty.ConditionValue = entity.DocEntry;
+                        var searResultqty = parser.Search<ReimbursementDividingLine>(criqty);
+                        if (searResultqty.BusinessObjects.Count >0 )
+                        {
+                            avg = searResultqty.BusinessObjects.Count;
+                        }
+                        #endregion
+                        var index = 0;
                         foreach (var oldLine in entity.ReimbursementDividingLines)
                         {
+                            index = index + 1;
                             var newline = newObj.FixedAssetDividingLines.New();
                             newline.AssetCode = resourceId;
                             newline.LineNum = oldLine.LineNum;
                             newline.Remarks = oldLine.Remarks;
-                            newline.Amount = oldLine.Amount;
+                            newline.Amount = newObj.APC / avg;
+                            if (avg == index) {
+                                newline.Amount = newObj.APC - (newObj.APC / avg) * (avg - 1);
+                            }
                             newline.Count = oldLine.Count;
                             newline.InvOrganizationCode = oldLine.InvOrganizationCode;
                             newline.EmployeeId = oldLine.EmployeeId;
