@@ -588,13 +588,13 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                 return false;
                             }
                             //验证如果报销类型是固定资产，报销明细只允许录入一条
-                            if (self.Reimbursement.CostTypeCode() === 'GDZC' || self.Reimbursement.CostTypeCode() === 'GDZCTX1' ||
-                                self.Reimbursement.CostTypeCode() === 'GDZCTX2' || self.Reimbursement.CostTypeCode() === 'GDZCTX3') {
-                                if (self.Reimbursement.ReimbursementLines().length > 1) {
-                                    app.message("费用类型为固定资产，报销明细只允许录入一条！");
-                                    return false;
-                                }
-                            }
+                            //if (self.Reimbursement.CostTypeCode() === 'GDZC' || self.Reimbursement.CostTypeCode() === 'GDZCTX1' ||
+                            //    self.Reimbursement.CostTypeCode() === 'GDZCTX2' || self.Reimbursement.CostTypeCode() === 'GDZCTX3') {
+                            //    if (self.Reimbursement.ReimbursementLines().length > 1) {
+                            //        app.message("费用类型为固定资产，报销明细只允许录入一条！");
+                            //        return false;
+                            //    }
+                            //}
                             //if (self.Reimbursement.ReimbursementType() === "Share") {
                             //    if (self.Reimbursement.ReimbursementDividingLines().length <= 0) {
                             //        app.message("请添加分摊明细");
