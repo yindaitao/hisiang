@@ -405,6 +405,10 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                             app.message("请输入资产类别");
                             return false;
                         }
+                        if (Common.Utilities.isEmpty(self.FixedAssets.Location())) {
+                            app.message("请输入存放位置");
+                            return false;
+                        }
                         //验证明细内容-分摊明细
                         {
                             var isNull = false;
