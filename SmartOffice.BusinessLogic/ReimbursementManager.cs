@@ -221,8 +221,10 @@ where T0.Canceled = 'N' And T0.Closed='N' And T0.DocStatus = 'O'
                     requestEntity.FinalState = Enumerator.emFinalState.Delete;
                     requestEntity.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                     #region 折旧运行之后生成的报销单作废时  对应月份折旧数据删除
-                    if (!string.IsNullOrEmpty(Entity.ReimbursementLines.FirstOrDefault().AssetCode)) {
-                        foreach (var inner in Entity.ReimbursementLines) {
+                    if (!string.IsNullOrEmpty(Entity.ReimbursementLines.FirstOrDefault().AssetCode))
+                    {
+                        foreach (var inner in Entity.ReimbursementLines)
+                        {
                             var criD = new Criteria();
                             var conD = criD.Conditions.New();
                             conD.FieldName = "ItemCode";
@@ -568,7 +570,7 @@ where T0.Canceled = 'N' And T0.Closed='N' And T0.DocStatus = 'O'
                 {
                     parser.BeginTransaction();
 
-               
+
                     foreach (var item in entity.ReimbursementLines)
                     {
                         var newObj = new FixedAssets();
@@ -578,9 +580,10 @@ where T0.Canceled = 'N' And T0.Closed='N' And T0.DocStatus = 'O'
                         con.FieldName = "AssetCode";
                         con.ConditionType = emConditionType.FieldValue;
                         con.Operation = emOperateSymbol.EQUAL;
-                        con.ConditionValue = item.AssetCode;         
+                        con.ConditionValue = item.AssetCode;
                         var searResult = parser.Search<IFixedAssets>(cri);
-                        if (searResult.BusinessObjects.Count>=1) {
+                        if (searResult.BusinessObjects.Count >= 1)
+                        {
                             throw new Exception("固定资产已经存在，不能重复资本化！" + searResult.ResultMessage);
                         }
                         #endregion
@@ -594,8 +597,34 @@ where T0.Canceled = 'N' And T0.Closed='N' And T0.DocStatus = 'O'
                         newObj.AssetCode = resourceId;
                         newObj.AssetName = item.AssetName;
                         newObj.Qty = 1;
-                        newObj.APC = (decimal)item.AmountBeforeVat;//原值=不含税总额
-                        newObj.SalvageVal = Math.Round((decimal)item.AmountBeforeVat * 5 / 100, 2);//残值 = 原值 * 0.05
+                        #region 发票类型是否含税
+                        decimal total = 0;
+                        var criqtotal = new Criteria();
+                        var conqtotal = criqtotal.Conditions.New();
+                        conqtotal.FieldName = "Code";
+                        conqtotal.ConditionType = emConditionType.FieldValue;
+                        conqtotal.Operation = emOperateSymbol.EQUAL;
+                        conqtotal.ConditionValue = item.VatCode;
+                        var searResultotal = parser.Search<Vat>(criqtotal);
+                        if (searResultotal.BusinessObjects.Count > 0)
+                        {
+                            var resTotal = searResultotal.BusinessObjects.FirstOrDefault();
+                            if (resTotal.InvoiceType == Enumerator.emInvoiceType.Dedicated)//专票含税
+                            {
+                                total = (decimal)item.AmountBeforeVat;
+                            }
+                            else
+                            {
+                                total = item.Amount;
+                            }
+                        }
+                        else
+                        {
+                            throw new Exception("发票类型不存在！" + searResult.ResultMessage);
+                        }
+                        #endregion
+                        newObj.APC = total;//原值
+                        newObj.SalvageVal = Math.Round(total * 5 / 100, 2);//残值 = 原值 * 0.05
                         newObj.OrDpAcc = newObj.APC - newObj.SalvageVal;
                         newObj.CreatorId = entity.CreatorId;
                         newObj.CreateDate = new DateTime();
@@ -612,7 +641,7 @@ where T0.Canceled = 'N' And T0.Closed='N' And T0.DocStatus = 'O'
                         conqty.Operation = emOperateSymbol.EQUAL;
                         conqty.ConditionValue = entity.DocEntry;
                         var searResultqty = parser.Search<ReimbursementDividingLine>(criqty);
-                        if (searResultqty.BusinessObjects.Count >0 )
+                        if (searResultqty.BusinessObjects.Count > 0)
                         {
                             avg = searResultqty.BusinessObjects.Count;
                         }
@@ -626,7 +655,8 @@ where T0.Canceled = 'N' And T0.Closed='N' And T0.DocStatus = 'O'
                             newline.LineNum = oldLine.LineNum;
                             newline.Remarks = oldLine.Remarks;
                             newline.Amount = newObj.APC / avg;
-                            if (avg == index) {
+                            if (avg == index)
+                            {
                                 newline.Amount = newObj.APC - (newObj.APC / avg) * (avg - 1);
                             }
                             newline.Count = oldLine.Count;
