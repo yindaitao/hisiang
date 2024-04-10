@@ -544,7 +544,7 @@
                                                                 <input type="text" class="input-xs" data-bind="value:InvoiceNo,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')" />
                                                             </td>
                                                             <td width="40">
-                                                                <input type="text" class="input-xs" data-bind="value:AssetName,valueUpdate:'afterkeydown'" />
+                                                                <a data-bind="text:AssetName,click:$parent.showAsset.bind($data,$data,null)"></a>
                                                             </td>
                                                             <td width="100">
                                                                 <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.Reimbursement.IsWaitInvoice() !== 'Yes') || ($parent.Reimbursement.IsWaitInvoice() === 'Yes')" />
