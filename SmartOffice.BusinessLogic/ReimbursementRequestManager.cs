@@ -212,6 +212,23 @@ namespace SmartOffice.BusinessLogic
                         line.VisibleOrder = n;
                         line.UIStatus = Enumerator.emUIStatus.New;
                         line.Version = 1;
+                        //判断是否有离职的
+                        var criE = new Criteria();
+                        var conE = criE.Conditions.New();
+                        conE.FieldName = "EmployeeId";
+                        conE.Operation = emOperateSymbol.EQUAL;
+                        conE.ConditionValue = line.EmployeeId;
+                        conE.Relationship = Relationship.AND;
+                        var resE = parser.Search<Employee>(criE);
+                        if (resE.ResultFlag == false) throw new Exception(resE.ResultMessage);
+                        if (resE.BusinessObjects.Count == 0)
+                        {
+                            throw new Exception("员工不存在，请检查");
+                        }
+                        var emp = resE.BusinessObjects.FirstOrDefault();
+                        if (emp.EmployeeStatus == Enumerator.emEmployeeStatus.LeaveJob || emp.EmployeeStatus == Enumerator.emEmployeeStatus.LeaveJobWaitSalary) {  //离职或者离职待薪
+                            throw new Exception("员工工号为"+ line.EmployeeId + "；姓名为"+line.EmployeeName+"已离职，请核查分摊明细");
+                        }
                         n++;
                     }
                     Logger.Writer("最终保存前的 报销单数据");
