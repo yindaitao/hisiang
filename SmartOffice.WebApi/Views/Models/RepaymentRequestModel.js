@@ -189,6 +189,21 @@ define([], function () {
                 }
             }, self.BaseEntry);
 
+            //基础单据单号
+            self.BaseNum = ko.observable(entity.BaseNum);
+            self.BaseNum.subscribe(function (oldValue) {
+                //todo
+            }, self.BaseNum, "beforeChange");
+            self.BaseNum.subscribe(function (newValue) {
+                if (self.UIStatus() !== undefined) {
+                    if (self.UIStatus() === "Original") {
+                        self.UIStatus("Modify");
+                        self.Status(true);
+                        myModel.Status(true);
+                    }
+                }
+            }, self.BaseNum);
+
             //原单未清金额
             self.OpenAmount = ko.observable(entity.OpenAmount);
             self.OpenAmount.subscribe(function (oldValue) {

@@ -322,7 +322,7 @@ define(['Enumerator', 'RepaymentRequestModel'],
                                 primaryKey: "DocEntry",
                                 init: {
                                     fields: [
-                                        { name: "DocEntry", description: "借款单号", width: 100 },
+                                        { name: "DocNum", description: "借款单号", width: 100 },
                                         { name: "CreateDate", description: "借款日期", width: 80 },
                                         { name: "Amount", description: "借款金额", width: 100 },
                                         { name: "OpenAmount", description: "未还金额", width: 100 },
@@ -334,6 +334,7 @@ define(['Enumerator', 'RepaymentRequestModel'],
                                     myself.Choosed = ko.observable(false);
                                     myself.ObjectType = ko.observable(entity.ObjectType);
                                     myself.DocEntry = ko.observable(entity.DocEntry);
+                                    myself.DocNum = ko.observable(entity.DocNum);
                                     myself.CreateDate = ko.observable(entity.CreateDate);
                                     myself.Amount = ko.observable(entity.Amount);
                                     myself.OpenAmount = ko.observable(entity.OpenAmount);
@@ -352,6 +353,7 @@ define(['Enumerator', 'RepaymentRequestModel'],
                                             VisibleOrder: Common.Utilities.GetNextLineNum(self.RepaymentRequest.RepaymentRequestLines().concat(DeleteDataList)),
                                             BaseType: selectedData.ObjectType,
                                             BaseEntry: selectedData.DocEntry,
+                                            BaseNum: selectedData.DocNum,
                                             TotalAmount: selectedData.Amount,
                                             OpenAmount: selectedData.OpenAmount,
                                             Amount: amount,

@@ -20,7 +20,12 @@ namespace SmartOffice.Models
         /// 基础单据
         /// </summary>
         System.String  BaseEntry { get; set; }
-        
+
+        /// <summary>
+        /// 基础单据编号
+        /// </summary>
+        System.String BaseNum { get; set; }
+
         /// <summary>
         /// 还款金额
         /// </summary>

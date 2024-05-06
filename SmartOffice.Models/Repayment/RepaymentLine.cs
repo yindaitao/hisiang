@@ -145,7 +145,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Decimal>("Amount"); }
             set { this.SetPropertyValue<System.Decimal>("Amount", value); }
         }
-        
+
+        /// <summary>
+        /// 基础单据编号
+        /// </summary>
+        [PropertyMapping(FieldName = "BaseNum", DbType = typeof(Decimal), IsLink = true, LinkTable = "Borrow", ShowField = "DocNum", LeftField = "BaseType,BaseEntry", RightField = "ObjType,DocEntry")]
+        public System.String BaseNum
+        {
+            get { return this.GetPropertyValue<System.String>("BaseNum"); }
+            set { this.SetPropertyValue<System.String>("BaseNum", value); }
+        }
+
         /// <summary>
         /// 借款总额
         /// </summary>

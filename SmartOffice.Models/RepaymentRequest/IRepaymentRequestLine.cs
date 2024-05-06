@@ -22,6 +22,11 @@ namespace SmartOffice.Models
         System.String BaseEntry { get; set; }
 
         /// <summary>
+        /// 基础单据编号
+        /// </summary>
+        System.String BaseNum { get; set; }
+
+        /// <summary>
         /// 还款金额
         /// </summary>
         System.Decimal Amount { get; set; }
