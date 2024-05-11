@@ -35,7 +35,12 @@ namespace SmartOffice.Models
         /// 付费的客户公司
         /// </summary>
         System.String  CompanyName { get; set; }
-        
+
+        /// <summary>
+        /// 核销状态
+        /// </summary>
+        Enumerator.emDocStatus WriteOffStatus { get; set; }
+
         /// <summary>
         /// 其他提示
         /// </summary>

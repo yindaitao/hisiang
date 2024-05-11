@@ -1362,13 +1362,13 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             var conds = [
                                 { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: InvCompanyId, Relationship: "AND" },
                                 { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: BPCode, Relationship: "AND" },
-                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                { FieldName: "Canceled", Operation: "NOT_EQUAL", ConditionValue: "Y", Relationship: "AND" },
                             ];
                             var args = {
                                 url: "api/PePrePayment/GetOpenPrepayList",
                                 isSingle: false,
                                 title: "未清的预付款单",
-                                searchField: "名称",
+                                searchField: "预付款单号(财务)",
                                 primaryKey: "DocEntry",
                                 init: {
                                     fields: [
@@ -1376,7 +1376,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         { name: "DocNum", description: "预付款单号(财务)", width: 120 },
                                         { name: "CreateDate", description: "付款日期", width: 80 },
                                         { name: "Amount", description: "预付款金额", width: 100 },
-                                        { name: "OpenAmount", description: "未清金额", width: 100 },
+                                        { name: "OpenCollAmount", description: "未核销金额", width: 100 },
                                         { name: "Remarks", description: "付款用途", width: 100 },
                                     ]
                                 },
@@ -1389,7 +1389,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     myself.BaseEntry = ko.observable(entity.BaseEntry);
                                     myself.CreateDate = ko.observable(entity.CreateDate);
                                     myself.Amount = ko.observable(entity.Amount);
-                                    myself.OpenAmount = ko.observable(entity.OpenCollAmount);
+                                    myself.OpenCollAmount = ko.observable(entity.OpenCollAmount);
                                     myself.Remarks = ko.observable(entity.Remarks);
                                 },
                                 searchCriteria: {
@@ -1400,12 +1400,12 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     selectedDatas.forEach(function (selectedData) {
                                         console.log(selectedData);
                                         var amount = 0;
-                                        if (self.ReimbursementRequest.ReimbursementAmount() <= selectedData.OpenAmount && self.ReimbursementRequest.ReimbursementRequestPrepaymentLines().length === 0) {
+                                        if (self.ReimbursementRequest.ReimbursementAmount() <= selectedData.OpenCollAmount && self.ReimbursementRequest.ReimbursementRequestPrepaymentLines().length === 0) {
                                             amount = self.ReimbursementRequest.ReimbursementAmount();
                                         } else {
-                                            if (self.sum.costAmountTotal() - self.sum.writeOffPrepaymentTotal() > selectedData.OpenAmount) {
-                                                amount = selectedData.OpenAmount;
-                                            } else if (self.sum.costAmountTotal() - self.sum.writeOffPrepaymentTotal() <= selectedData.OpenAmount) {
+                                            if (self.sum.costAmountTotal() - self.sum.writeOffPrepaymentTotal() > selectedData.OpenCollAmount) {
+                                                amount = selectedData.OpenCollAmount;
+                                            } else if (self.sum.costAmountTotal() - self.sum.writeOffPrepaymentTotal() <= selectedData.OpenCollAmount) {
                                                 amount = (self.sum.costAmountTotal() - self.sum.writeOffPrepaymentTotal()).Digits2();
                                             }
                                         }
@@ -1415,8 +1415,9 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                             VisibleOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestPrepaymentLines().concat(DeleteDataList4)),
                                             BaseType: selectedData.ObjectType,
                                             BaseEntry: selectedData.DocEntry,
+                                            BaseNum: selectedData.DocNum,
                                             TotalAmount: selectedData.Amount,
-                                            OpenAmount: selectedData.OpenAmount,
+                                            OpenAmount: selectedData.OpenCollAmount,
                                             Amount: amount,
                                             PrepaymentDate: selectedData.CreateDate,
                                             PrepaymentReason: selectedData.Remarks,
@@ -2351,6 +2352,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         }
                                         if (Common.Utilities.isEmpty(EmployeeName) === false) {
                                             conditions.push({ FieldName: "EmployeeName", Operation: "EQUAL", ConditionValue: EmployeeName, Relationship: "AND" });
+                                            conditions.push({ FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "L", Relationship: "AND" });
+                                            conditions.push({ FieldName: "EmployeeStatus", Operation: "NOT_EQUAL", ConditionValue: "W", Relationship: "AND" });
                                         }
                                         //获取分支机构
                                         var criteria = {

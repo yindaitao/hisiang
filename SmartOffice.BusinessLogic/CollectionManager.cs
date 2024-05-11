@@ -337,6 +337,7 @@ namespace SmartOffice.BusinessLogic
                             {
                                 pepreEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
                                 pepreEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                pepreEntity.WriteOffStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;//核销金额等于0.核销状态变为已清
                             }
                             var _retSavePePrePayment = parser.Save<IPePrePayment>(pepreEntity);
                             if (_retSavePePrePayment.ResultFlag == false) throw new Exception("错误:" + _retSavePePrePayment.ResultMessage);

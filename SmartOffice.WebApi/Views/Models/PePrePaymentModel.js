@@ -478,6 +478,21 @@ define([], function () {
 					}
 				}
 			}, self.DocStatus);
+
+			//核销状态
+			self.WriteOffStatus = ko.observable(entity.WriteOffStatus);
+			self.WriteOffStatus.subscribe(function (oldValue) {
+				//todo
+			}, self.WriteOffStatus, "beforeChange");
+			self.WriteOffStatus.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.WriteOffStatus);
 			
 			//审批
 			self.Approve = ko.observable(entity.Approve);

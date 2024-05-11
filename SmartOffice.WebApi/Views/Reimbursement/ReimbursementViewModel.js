@@ -846,7 +846,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                     myself.DocEntry = ko.observable(entity.DocEntry);
                                     myself.CreateDate = ko.observable(entity.CreateDate);
                                     myself.Amount = ko.observable(entity.Amount);
-                                    myself.OpenCollAmount = ko.observable(entity.OpenAmount);
+                                    myself.OpenCollAmount = ko.observable(entity.OpenCollAmount);
                                     myself.Remarks = ko.observable(entity.Remarks);
                                 },
                                 searchCriteria: {

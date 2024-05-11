@@ -834,14 +834,14 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                                 url: "api/PePrePayment/GetOpenPrepayList",
                                 isSingle: false,
                                 title: "未清的预付款单",
-                                searchField: "名称",
-                                primaryKey: "DocEntry",
+                                searchField: "预付款单号",
+                                primaryKey: "DocNum",
                                 init: {
                                     fields: [
                                         { name: "DocNum", description: "预付款单号", width: 100 },
                                         { name: "CreateDate", description: "付款日期", width: 80 },
                                         { name: "Amount", description: "预付款金额", width: 100 },
-                                        { name: "OpenAmount", description: "未清金额", width: 100 },
+                                        { name: "OpenCollAmount", description: "未核销金额", width: 100 },
                                         { name: "Remarks", description: "付款用途", width: 100 },
                                     ]
                                 },
@@ -853,7 +853,7 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                                     myself.DocNum = ko.observable(entity.DocNum);
                                     myself.CreateDate = ko.observable(entity.CreateDate);
                                     myself.Amount = ko.observable(entity.Amount);
-                                    myself.OpenAmount = ko.observable(entity.OpenAmount);
+                                    myself.OpenCollAmount = ko.observable(entity.OpenCollAmount);
                                     myself.Remarks = ko.observable(entity.Remarks);
                                 },
                                 searchCriteria: {
@@ -864,12 +864,12 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                                     selectedDatas.forEach(function (selectedData) {
                                         console.log(selectedData);
                                         var amount = 0;
-                                        if (self.Collection.Amount() <= selectedData.OpenAmount && self.Collection.CollectionLines().length === 0) {
+                                        if (self.Collection.Amount() <= selectedData.OpenCollAmount && self.Collection.CollectionLines().length === 0) {
                                             amount = self.Collection.Amount();
                                         } else {
-                                            if (self.Collection.Amount() - self.sum.writeOffPrepaymentTotal() > selectedData.OpenAmount) {
-                                                amount = selectedData.OpenAmount;
-                                            } else if (self.Collection.Amount() - self.sum.writeOffPrepaymentTotal() <= selectedData.OpenAmount) {
+                                            if (self.Collection.Amount() - self.sum.writeOffPrepaymentTotal() > selectedData.OpenCollAmount) {
+                                                amount = selectedData.OpenCollAmount;
+                                            } else if (self.Collection.Amount() - self.sum.writeOffPrepaymentTotal() <= selectedData.OpenCollAmount) {
                                                 amount = (self.Collection.Amount() - self.sum.writeOffPrepaymentTotal()).Digits2();
                                             }
                                         }
@@ -881,7 +881,7 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                                             BaseEntry: selectedData.DocEntry,
                                             BaseNum: selectedData.DocNum,
                                             TotalAmount: selectedData.Amount,
-                                            OpenAmount: selectedData.OpenAmount,
+                                            OpenAmount: selectedData.OpenCollAmount,
                                             Amount: amount,
                                             PrepaymentDate: selectedData.CreateDate,
                                             PrepaymentReason: selectedData.Remarks,

@@ -471,6 +471,7 @@ namespace SmartOffice.BusinessLogic
                                             {
                                                 pepreEntity.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
                                                 pepreEntity.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                                                pepreEntity.WriteOffStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;//核销金额等于0.核销状态变为已清
                                             }
                                             var _retSavePePrePayment = parser.Save<IPePrePayment>(pepreEntity);
                                             if (_retSavePePrePayment.ResultFlag == false) throw new Exception("错误:" + _retSavePePrePayment.ResultMessage);
@@ -808,6 +809,7 @@ namespace SmartOffice.BusinessLogic
                                         }
                                         Pepre.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
                                         Pepre.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                                        Pepre.WriteOffStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Open;//已完结未核销.核销状态变为未清
                                         Pepre.FinalState = Enumerator.emFinalState.Finish;
                                     }
                                     #region 有冲销应付款，重新计算应付余额情况

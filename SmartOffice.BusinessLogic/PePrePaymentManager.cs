@@ -45,7 +45,7 @@ namespace SmartOffice.BusinessLogic
         public WebApiResponse GetOpenPrepayList(WebApiRequest request, int currentUserId)
         {
             var cri = MagicBoxSystemUtilities.AdpaterCriteria(request);
-            cri = new Criteria();
+            //cri = new Criteria();
             //var con = cri.Conditions.New();
             //con.FieldName = "Canceled";
             //con.Operation = emOperateSymbol.EQUAL;
@@ -63,6 +63,8 @@ namespace SmartOffice.BusinessLogic
             //con.Operation = emOperateSymbol.EQUAL;
             //con.ConditionValue = "C";
             //con.Relationship = Relationship.AND;
+            var crii = cri.Conditions.LastOrDefault();
+            crii.Relationship = Relationship.AND;
 
             var con = cri.Conditions.New();
             con.FieldName = "OpenCollAmount";
