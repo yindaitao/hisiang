@@ -66,7 +66,7 @@ Common.BusinessLogic = new function () {
             var invoice = JSON.parse(fileObject.invoiceResult);
             console.log(line.ObjectType());
             if (invoice.Invoice_Type === "增值税发票") {
-                if (invoice.InvoiceType === "电子普通发票" || invoice.InvoiceType === "普通发票") {
+                if (invoice.InvoiceType === "电子普通发票" || invoice.InvoiceType === "普通发票" || invoice.InvoiceType === "电子发票(普通发票)") {
                     getVatRate(line, "增值税普通发票", invoice.InvoiceDetail[0].VatRate, "C");
                 } else {
                     getVatRate(line, "增值税专用发票", invoice.InvoiceDetail[0].VatRate, "D");
