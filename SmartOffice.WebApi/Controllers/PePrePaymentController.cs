@@ -50,7 +50,7 @@ namespace SmartOffice.Controllers
             try
             {
                 var manager = new PePrePaymentManager();
-                return manager.GetPrepayBalance(pePrePayment);
+                return manager.GetPrepayBalance(pePrePayment, CurrentUserId);
 
             }
             catch (Exception ex)

@@ -24,9 +24,9 @@ namespace SmartOffice.BusinessLogic
         /// </summary>
         /// <param name="entity"></param>
         /// <returns></returns>
-        public WebApiResponse GetPrepayBalance(PePreobj entity)
+        public WebApiResponse GetPrepayBalance(PePreobj entity, int currentUserId)
         {
-            var sql = $@"EXEC GetPrepayBalance '{entity.InvCompanyId.ToString()}','{entity.BPCode.ToString()}'";
+            var sql = $@"EXEC GetPrepayBalance '{entity.InvCompanyId}','{entity.BPCode}','{currentUserId}'";
             var parser = new BusinessObjectParser();
             var result = parser.ExecuteScalar(sql);
             var balance = Convert.ToDecimal(string.IsNullOrEmpty(result.ToString()) ? "0" : result.ToString());

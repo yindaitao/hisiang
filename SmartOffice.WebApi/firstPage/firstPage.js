@@ -145,12 +145,44 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
                 self.unreadRecordChatCounter = ko.observable(0);
             }
 
-            //待办事项
-            {
-                //待办事项
-                self.tasklistCount = ko.observable(0);
+            ////待办事项
+            //{
+            //    //待办事项
+            //    self.tasklistCount = ko.observable(0);
 
-                var taskListFunction = function () {
+            //    var taskListFunction = function () {
+            //        var cons = [];
+            //        var criteria = {
+            //            type: "Search",
+            //            Parameter: {
+            //                Conditions: [],
+            //            },
+            //        };
+            //        Common.Utilities.ajax("api/Backlog/GetRecords", JSON.stringify(criteria), function (response) {
+            //            self.tasklistCount(response.RecordCount);
+            //        }, function (error) {
+            //            app.message(error);
+            //        });
+            //    };
+
+            //    //待办事项
+            //    self.openTasklistEvent = function () {
+            //        if (self.tasklistCount() <= 0) return;
+            //        parentPlatform.menuClick({
+            //            Code: "5",
+            //            MenuDataCode: "BacklogList",
+            //            MenuDataType: "Object",
+            //            MenuType: "System",
+            //        });
+            //    };
+            //}
+
+        //未核销预付款
+            {
+                //未核销预付款
+                self.prepaylistCount = ko.observable(0);
+
+                var prepayListFunction = function () {
                     var cons = [];
                     var criteria = {
                         type: "Search",
@@ -158,19 +190,19 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
                             Conditions: [],
                         },
                     };
-                    Common.Utilities.ajax("api/Backlog/GetRecords", JSON.stringify(criteria), function (response) {
-                        self.tasklistCount(response.RecordCount);
+                    Common.Utilities.ajax("api/PePrePayment/GetPrepayBalance", JSON.stringify(criteria), function (response) {
+                        self.prepaylistCount(response.data);
                     }, function (error) {
                         app.message(error);
                     });
                 };
 
-                //待办事项
-                self.openTasklistEvent = function () {
-                    if (self.tasklistCount() <= 0) return;
+                //未核销预付款
+                self.openPrePaylistEvent = function () {
+                    if (self.prepaylistCount() <= 0) return;
                     parentPlatform.menuClick({
-                        Code: "5",
-                        MenuDataCode: "BacklogList",
+                        Code: "PePrePaymentList",
+                        MenuDataCode: "PePrePaymentList",
                         MenuDataType: "Object",
                         MenuType: "System",
                     });
@@ -292,7 +324,9 @@ define(['Enumerator', 'UserModel', 'MessageRecordsModel', 'NoticeViewModel'], fu
             //获取公告数据
             noticeFunction(noticeRunEvent);
             //待办事项
-            taskListFunction();
+            //taskListFunction();
+            //未核销预付款
+            prepayListFunction();
             //我的审批
             approveFunction();
             //报销金额
