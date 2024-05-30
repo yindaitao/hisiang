@@ -267,7 +267,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel', 'FI_JournalEn
                             Common.Utilities.ajax("api/FI_JournalEntry/Save", ko.toJSON(self.FI_JournalEntry),
                                 //执行成功
                                 function (response) {
-                                    if (response.RecordCount = 0) {//用友返回0代表成功，返回1代表报错
+                                    if (response.RecordCount === 0) {//用友返回0代表成功，返回1代表报错
                                         //Common.Utilities.InitNewObject(myModel.FI_JournalEntry, response.data, self.FI_JournalEntry);
                                         self.FI_JournalEntry.UIStatus("Modify");
                                         TwoSave();
@@ -327,7 +327,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel', 'FI_JournalEn
                                             Common.Utilities.ajax("api/FI_JournalEntry/Save", ko.toJSON(self.FI_JournalEntry),
                                                 //执行成功
                                                 function (response) {
-                                                    if (response.RecordCount = 0) {//用友返回0代表成功，返回1代表报错
+                                                    if (response.RecordCount === 0) {//用友返回0代表成功，返回1代表报错
                                                         toastr.success('保存成功!');
                                                         app.loading(false);
                                                     }
@@ -356,7 +356,7 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel', 'FI_JournalEn
                                 Common.Utilities.ajax("api/FI_JournalEntry/Save", ko.toJSON(self.FI_JournalEntry),
                                     //执行成功
                                     function (response) {
-                                        if (response.RecordCount = 0) {//用友返回0代表成功，返回1代表报错
+                                        if (response.RecordCount === 0) {//用友返回0代表成功，返回1代表报错
                                             toastr.success('保存成功!');
                                             app.loading(false);
                                         }

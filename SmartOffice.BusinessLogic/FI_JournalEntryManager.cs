@@ -559,7 +559,7 @@ namespace SmartOffice.BusinessLogic
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
                 return new WebApiResponse
                 {
-                    RecordCount = result.RecordCount,
+                    RecordCount = resp.RecordCount,
                     data = entity
                 };
             }
