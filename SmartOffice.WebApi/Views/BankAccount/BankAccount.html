@@ -154,6 +154,30 @@
                             </div>
                         </div>
                         <!-- /ko -->
+                        <!-- ko if: BankAccount.AccountCode() === "ZSCNYHX"
+                        || BankAccount.AccountCode() === "ZSEURHX"
+                        || BankAccount.AccountCode() === "ZSUSDHX"-->
+                        <!--浙商银行-->
+                        <div class="row">
+                            <div class="col-sm-1">
+                                <label class="control-label">格式</label>
+                            </div>
+                            <div class="col-sm-10">
+                                <div class="input-class" data-bind="">
+                                    <h5 class="text-danger">A：流水号</h5>
+                                    <h5 class="text-danger">B：交易时间 单元格格式设置为日期，再转成文本格式：数据-分列-文本</h5>
+                                    <h5 class="text-danger">C：摘要</h5>
+                                    <h5 class="text-danger">F：借方发生金额(元)</h5>
+                                    <h5 class="text-danger">G：贷方发生金额(元)</h5>
+                                    <h5 class="text-danger">H：交易后余额(元)</h5>
+                                    <h5 class="text-danger">I：对方名称</h5>
+                                    <h5 class="text-danger">J：对方账号</h5>
+                                    <h5 class="text-danger">L：用途/附言</h5>
+
+                                </div>
+                            </div>
+                        </div>
+                        <!-- /ko -->
                         <div class="row">
                             <div class="col-sm-8 col-md-1">
 

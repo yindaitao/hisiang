@@ -515,6 +515,90 @@ namespace SmartOffice.BusinessLogic
                             #endregion
                         }
                         #endregion
+
+                        #region 浙商银行  海翔 - 人民币、美元、欧元
+                        if ((accountCode == "100215" && InvCompany == "9") //海翔 浙商银行（人民币）(100215)
+                            || (accountCode == "100216" && InvCompany == "9") //海翔 浙商银行（美元）(100216)
+                            || (accountCode == "100217" && InvCompany == "9") //海翔 浙商银行（欧元）(100217)
+                            )
+                        {
+                            //前五行不解析，直接跳过
+                            if (row.RowIndex < 5) continue;
+                            #region 解析列数据
+                            var impo = entity.BankAccountLines.New();
+                            impo.LineNum = entity.BankAccountLines.Count();
+                            var rowNum = row.RowIndex.InnerText;
+                            #region 流水号:Col-A
+                            var ocell = row.Descendants<Cell>().Where(c => c.CellReference == "A" + row.RowIndex).FirstOrDefault();
+                            var BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                            impo.SerialNum = BaseCode;
+                            #endregion
+                            #region 交易日期:Col-B
+                            ocell = row.Descendants<Cell>().Where(c => c.CellReference == "B" + row.RowIndex).FirstOrDefault();
+                            BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                            if (string.IsNullOrEmpty(BaseCode))
+                            {
+                                throw new Exception("【交易时间】不能为空！行号：" + rowNum);
+                            }
+                            try
+                            {
+                                impo.BusinessDate = Convert.ToDateTime(BaseCode);
+                            }
+                            catch (Exception)
+                            {
+                                throw new Exception("【交易日期格式不对】要求Excel中日期格式如：2024-05-31 16:22！行号：" + rowNum);
+                            }
+
+                            #region 摘要:Col-C
+                            ocell = row.Descendants<Cell>().Where(c => c.CellReference == "C" + row.RowIndex).FirstOrDefault();
+                            BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                            impo.AbstractContent = BaseCode;
+                            #endregion
+
+                            #endregion
+                            #region 借方发生金额(元):Col-F
+                            ocell = row.Descendants<Cell>().Where(c => c.CellReference == "F" + row.RowIndex).FirstOrDefault();
+                            BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                            impo.Debit = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
+                            #endregion
+
+                            #region 贷方发生金额(元):Col-G
+                            ocell = row.Descendants<Cell>().Where(c => c.CellReference == "G" + row.RowIndex).FirstOrDefault();
+                            BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                            impo.Credit = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
+                            #endregion
+
+                            #region 交易后余额(元):Col-H
+                            ocell = row.Descendants<Cell>().Where(c => c.CellReference == "H" + row.RowIndex).FirstOrDefault();
+                            BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                            impo.Balance = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
+                            #endregion
+
+                            #region 对方户名:Col-I
+                            ocell = row.Descendants<Cell>().Where(c => c.CellReference == "I" + row.RowIndex).FirstOrDefault();
+                            BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                            impo.OtherAccontName = BaseCode;
+                            #endregion
+
+                            #region 对方账号:Col-J
+                            ocell = row.Descendants<Cell>().Where(c => c.CellReference == "J" + row.RowIndex).FirstOrDefault();
+                            BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                            impo.OtherAccont = BaseCode;
+                            #endregion
+
+                            #region 用途/附言:Col-L
+                            ocell = row.Descendants<Cell>().Where(c => c.CellReference == "L" + row.RowIndex).FirstOrDefault();
+                            BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
+                            impo.Remarks = BaseCode;
+                            #endregion
+
+                            #region 币种
+                            impo.Currency = entity.Currency;
+                            #endregion
+
+                            #endregion
+                        }
+                        #endregion
                     }
                 }
                 catch (Exception ex)

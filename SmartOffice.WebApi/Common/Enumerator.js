@@ -30,6 +30,11 @@ var Enumerator = {
 
         { Code: "GSCNYKWX", Value: "100201", Name: "恺韦翔 建行（人民币）(100201)" },
         { Code: "NBCNYKWX", Value: "100204", Name: "恺韦翔 宁波银行（人民币）(100204)" },
+
+        //浙商银行  海翔
+        { Code: "ZSCNYHX", Value: "100215", Name: "海翔 浙商银行（人民币）(100215)" },
+        { Code: "ZSUSDHX", Value: "100216", Name: "海翔 浙商银行（美元）(100216)" },
+        { Code: "ZSEURHX", Value: "100217", Name: "海翔 浙商银行（欧元）(100217)" },
     ]),
 
     //收款账户类型

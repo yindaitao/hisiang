@@ -179,6 +179,18 @@ namespace SmartOffice
             [Value("100204")]
             [Description("恺韦翔 宁波银行（人民币）(100204)")]
             NBCNYKWX,
+
+            [Value("100215")]
+            [Description("海翔 浙商银行（人民币）(100215)")]
+            ZSCNYHX,
+
+            [Value("100216")]
+            [Description("海翔 浙商银行（美元）(100216)")]
+            ZSUSDHX,
+
+            [Value("100217")]
+            [Description("海翔 浙商银行（欧元）(100217)")]
+            ZSEURHX,
         }
 
 
