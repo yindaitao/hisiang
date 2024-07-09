@@ -2431,15 +2431,17 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         self.ReimbursementRequest.ApprovalCount(null);
                         self.ReimbursementRequest.ApproveNoteEntry(null);
                         self.ReimbursementRequest.IsRepaymentAccountsPayable("No");
+                        self.ReimbursementRequest.IsRepaymentPrepay("No");
+                        self.ReimbursementRequest.IsRepaymentBorrow("No");
 
                         for (var i = 0; i < self.ReimbursementRequest.ReimbursementRequestLines().length; i++) {
                             var line = self.ReimbursementRequest.ReimbursementRequestLines()[i];
                             line.UIStatus("New");
                         }
-                        for (var i = 0; i < self.ReimbursementRequest.ReimbursementRequestRepaymentLines().length; i++) {
-                            var line = self.ReimbursementRequest.ReimbursementRequestRepaymentLines()[i];
-                            line.UIStatus("New");
-                        }
+                        //for (var i = 0; i < self.ReimbursementRequest.ReimbursementRequestRepaymentLines().length; i++) {
+                        //    var line = self.ReimbursementRequest.ReimbursementRequestRepaymentLines()[i];
+                        //    line.UIStatus("New");
+                        //}
                         //分摊
                         if (self.ReimbursementRequest.ReimbursementType() === 'Share' && self.isDividing()) {
                             for (var i = 0; i < self.ReimbursementRequest.ReimbursementRequestDividingLines().length; i++) {
@@ -2450,6 +2452,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                             self.ReimbursementRequest.ReimbursementRequestDividingLines([]);
                         }
                         self.ReimbursementRequest.ReimbursementRequestAccountsPayableLines([]);
+                        self.ReimbursementRequest.ReimbursementRequestPrepaymentLines([]);
+                        self.ReimbursementRequest.ReimbursementRequestRepaymentLines([]);
                     } catch (e) {
                         app.message(e);
                     }
