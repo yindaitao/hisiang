@@ -64,8 +64,9 @@ namespace SmartOffice.BusinessLogic
             //con.ConditionValue = "C";
             //con.Relationship = Relationship.AND;
             var crii = cri.Conditions.LastOrDefault();
-            crii.Relationship = Relationship.AND;
-
+            if (crii != null) {
+                crii.Relationship = Relationship.AND;
+            }
             var con = cri.Conditions.New();
             con.FieldName = "OpenCollAmount";
             con.Operation = emOperateSymbol.GRATER_THAN;

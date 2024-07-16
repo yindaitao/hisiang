@@ -824,9 +824,10 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                     //添加行
                     self.newLineEvent1 = function () {
                         try {
-                            var conds = [
-                                { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.Collection.InvCompanyId(), Relationship: "AND" },
-                            ];
+                            var conds = [];
+                            if (self.Collection.InvCompanyId() !== "100") {//海翔工会
+                                conds.push({ FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.Collection.InvCompanyId(), Relationship: "AND" })
+                            }
                             if (!Common.Utilities.isEmpty(self.Collection.BPCode())) {
                                 conds.push({ FieldName: "BPCode", Operation: "EQUAL", ConditionValue: self.Collection.BPCode(), Relationship: "AND" })
                             }
