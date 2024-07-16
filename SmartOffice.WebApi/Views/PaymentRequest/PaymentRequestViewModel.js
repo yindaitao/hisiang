@@ -1464,6 +1464,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                         self.PaymentRequest.ApproveStatus(null);
                         self.PaymentRequest.ApprovalCount(null);
                         self.PaymentRequest.ApproveNoteEntry(null);
+                        self.PaymentRequest.IsRepaymentAccountsPayable("No");
 
                         for (var i = 0; i < self.PaymentRequest.PaymentRequestDetailLines().length; i++) {
                             var line = self.PaymentRequest.PaymentRequestDetailLines()[i];
@@ -1473,6 +1474,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                             var line2 = self.PaymentRequest.PaymentRequestDividingLines()[n];
                             line2.UIStatus("New");
                         }
+                        self.PaymentRequest.PaymentRequestAccountsPayableLines([]);
 
                     } catch (e) {
                         app.message(e);
