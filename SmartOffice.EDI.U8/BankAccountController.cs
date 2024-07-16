@@ -25,6 +25,9 @@ namespace SmartOffice.EDI.U8
         {
             try
             {
+
+                Logger.Writer("导入信息");
+                Logger.Writer(bankAccount);
                 var conn = ConfigurationManager.ConnectionStrings[bankAccount.InvCompanyId].ConnectionString;
                 var db = MagicBox.Database.DatabaseFactory.CreateDatabase(conn);
 

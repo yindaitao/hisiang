@@ -523,7 +523,7 @@ namespace SmartOffice.BusinessLogic
                             )
                         {
                             //前五行不解析，直接跳过
-                            if (row.RowIndex < 5) continue;
+                            if (row.RowIndex < 2) continue;
                             #region 解析列数据
                             var impo = entity.BankAccountLines.New();
                             impo.LineNum = entity.BankAccountLines.Count();
@@ -631,7 +631,8 @@ namespace SmartOffice.BusinessLogic
             if (resultSearch.ResultFlag == false) throw new Exception(resultSearch.ResultMessage);
             var YMMatch = resultSearch.BusinessObjects.Where(a => a.CreateDate.Year == entity.CreateDate.Year && a.CreateDate.Month == entity.CreateDate.Month);
             if (YMMatch.Count() > 0) throw new Exception("EXCEL的数据已导入系统中，无需重复导入");
-
+            Logger.Writer("导入信息");
+            Logger.Writer(Newtonsoft.Json.JsonConvert.SerializeObject(entity));
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(entity);
             var ediurl = ConfigurationManager.AppSettings["EDI-U8"];
             var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(ediurl + "/api/BankAccount/CreateBankAccount", json, "application/json", true);

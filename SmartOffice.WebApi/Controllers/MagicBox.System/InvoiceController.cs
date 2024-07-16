@@ -251,7 +251,7 @@ namespace MagicBox.Controllers
             {
                 Logger.Writer(filePath);
                 var base64String = string.Empty;
-                if (extension.Contains("pdf"))
+                if (extension.Contains("pdf") || extension.Contains("PDF"))
                 {
                     var image = MagicBox.InvoiceParserSerivces.ConvertEx.PDFToImage(filePath);
                     if (image != null)
