@@ -27,7 +27,8 @@ namespace SmartOffice.EDI.U8
             {
 
                 Logger.Writer("导入信息");
-                Logger.Writer(bankAccount);
+                Logger.Writer(Newtonsoft.Json.JsonConvert.SerializeObject(bankAccount).ToString());
+                Logger.Writer(MagicBox.Common.ConvertEx.GetEnumValue(bankAccount.AccountCode).ToString());
                 var conn = ConfigurationManager.ConnectionStrings[bankAccount.InvCompanyId].ConnectionString;
                 var db = MagicBox.Database.DatabaseFactory.CreateDatabase(conn);
 
