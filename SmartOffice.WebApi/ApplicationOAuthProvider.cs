@@ -60,7 +60,6 @@ namespace MagicBox.Providers
         {
             try
             {
-                Console.WriteLine(test.flag);
 
                 //实例化用户管理类型
                 Logger.Writer("进入  GrantResourceOwnerCredentials");
