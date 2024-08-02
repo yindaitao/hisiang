@@ -29,6 +29,16 @@ namespace SmartOffice.EDI.U8
                 Logger.Writer("导入信息");
                 Logger.Writer(Newtonsoft.Json.JsonConvert.SerializeObject(bankAccount).ToString());
                 Logger.Writer(MagicBox.Common.ConvertEx.GetEnumValue(bankAccount.AccountCode).ToString());
+                var cur = "";
+                if (bankAccount.InvCompanyId == "114" ) {
+                    if (bankAccount.Currency == "USD") {
+                        cur = "美圆";
+                    }
+                    if (bankAccount.Currency == "EUR")
+                    {
+                        cur = "欧元";
+                    }
+                }
                 var conn = ConfigurationManager.ConnectionStrings[bankAccount.InvCompanyId].ConnectionString;
                 var db = MagicBox.Database.DatabaseFactory.CreateDatabase(conn);
 
@@ -49,13 +59,14 @@ namespace SmartOffice.EDI.U8
                         mmoney = line.Debit;
                     }
                     sql += $@"insert into rp_bankrecp(ddate,ccode,csettle,cn_id,bd_c,mmoney,iflag,ibegin,bdelete,mbalance,cexch_name) 
-                                values('{line.BusinessDate.Value:yyyy-MM-dd}', '{ MagicBox.Common.ConvertEx.GetEnumValue(bankAccount.AccountCode)}', Null, '{line.SerialNum}', {bd_c}, {mmoney}, Null, 2, 0, 0, Null)" + "\r\n";
+                                values('{line.BusinessDate.Value:yyyy-MM-dd}', '{ MagicBox.Common.ConvertEx.GetEnumValue(bankAccount.AccountCode)}', Null, '{line.SerialNum}', {bd_c}, {mmoney}, Null, 2, 0, 0, {cur})" + "\r\n";
 
                 }
                 Logger.Writer(sql);
                 try
                 {
                     var result = db.ExecuteNonQuery(sql);
+                    Logger.Writer(result.ToString());
                     return new WebApiResponse
                     {
                         RecordCount = 1,
