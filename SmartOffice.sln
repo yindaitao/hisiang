@@ -1,7 +1,7 @@
 ﻿
 Microsoft Visual Studio Solution File, Format Version 12.00
-# Visual Studio Version 17
-VisualStudioVersion = 17.8.34525.116
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.33130.400
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.BusinessLogic", "SmartOffice.BusinessLogic\SmartOffice.BusinessLogic.csproj", "{C9C39B16-E192-4894-9392-3EBDCEA99E03}"
 EndProject
@@ -172,10 +172,10 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Views", "Views", "{442715BF
 		DataStructures\Views\JournalEntryView.xml = DataStructures\Views\JournalEntryView.xml
 		DataStructures\Views\SalaryComputeView.xml = DataStructures\Views\SalaryComputeView.xml
 		DataStructures\Views\sql.sql = DataStructures\Views\sql.sql
-		DataStructures\Views\View_CheckUserInfoForDividing.xml = DataStructures\Views\View_CheckUserInfoForDividing.xml
-		DataStructures\Views\View_RepaymentBorrowDetailLine.xml = DataStructures\Views\View_RepaymentBorrowDetailLine.xml
 		DataStructures\Views\V_FI_FinModel.xml = DataStructures\Views\V_FI_FinModel.xml
 		DataStructures\Finance\V_FI_JournalEntry.xml = DataStructures\Finance\V_FI_JournalEntry.xml
+		DataStructures\Views\View_CheckUserInfoForDividing.xml = DataStructures\Views\View_CheckUserInfoForDividing.xml
+		DataStructures\Views\View_RepaymentBorrowDetailLine.xml = DataStructures\Views\View_RepaymentBorrowDetailLine.xml
 		DataStructures\Views\WriteOffForAccountsPayable.xml = DataStructures\Views\WriteOffForAccountsPayable.xml
 		DataStructures\Views\WriteOffForBorrow.sql = DataStructures\Views\WriteOffForBorrow.sql
 		DataStructures\Views\WriteOffForBorrow.xml = DataStructures\Views\WriteOffForBorrow.xml
@@ -272,6 +272,8 @@ Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "conf", "conf", "{215BCCE1-A
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MagicBox.BankLRP", "MagicBox.BankLRP\MagicBox.BankLRP.csproj", "{55A6AE1D-E641-4BFB-AE12-D212FEEA6ECB}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartOffice.EDI.U8", "SmartOffice.EDI.U8\SmartOffice.EDI.U8.csproj", "{A1EB03A8-5E88-40B1-A229-248FB83F055F}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -330,6 +332,10 @@ Global
 		{55A6AE1D-E641-4BFB-AE12-D212FEEA6ECB}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{55A6AE1D-E641-4BFB-AE12-D212FEEA6ECB}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{55A6AE1D-E641-4BFB-AE12-D212FEEA6ECB}.Release|Any CPU.Build.0 = Release|Any CPU
+		{A1EB03A8-5E88-40B1-A229-248FB83F055F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{A1EB03A8-5E88-40B1-A229-248FB83F055F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{A1EB03A8-5E88-40B1-A229-248FB83F055F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{A1EB03A8-5E88-40B1-A229-248FB83F055F}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
