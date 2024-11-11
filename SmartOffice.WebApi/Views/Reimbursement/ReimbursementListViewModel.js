@@ -203,6 +203,23 @@ define(['Enumerator', 'ReimbursementModel', 'ReimbursementViewModel', 'batchFina
             self.searchEvent = function (columnName, fieldValue) {
                 try {
                     var conds = []; self.Conditions = [];
+                    if (self.noFinalCheckbox() === "Yes" && self.FinalCheckbox() === "No") {
+                        conds.push({ FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" });
+                        conds.push({ FieldName: "Closed", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" });
+                        conds.push({ FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" });
+                    }
+                    if (self.FinalCheckbox() === "Yes" && self.noFinalCheckbox() === "Yes") {
+                        conds = [];
+                    }
+                    if (self.FinalCheckbox() === "Yes" && self.noFinalCheckbox() === "No") {
+                        conds = [];
+                        conds.push({ FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" });
+                        conds.push({ FieldName: "Closed", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" });
+                        conds.push({ FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "C", Relationship: "AND" });
+                    }
+                    if (self.FinalCheckbox() === "No" && self.noFinalCheckbox() === "No") {
+                        conds = [];
+                    }
                     if (!Common.Utilities.isEmpty(fieldValue)) {
                         if (Common.Utilities.isEmpty(columnName.Code)) {
                             app.message("请选择查询依据的字段名称");
