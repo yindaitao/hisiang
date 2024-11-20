@@ -18,9 +18,17 @@
 
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:deleteEvent,enable:false">作废</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent,enable:isSave">保 存</button>
                                 <!--ko if:FixedAssets.DocStatus()!=='Close' -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent,enable:isSave">保 存</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:cleanAssetEvent,enable:isSave()===false">资产清理</button>
+                                <!-- /ko -->
+                            </div>
+                            <div class="col-sm-6 text-right">
+                                <!-- ko if:(FixedAssets.DocStatus()==='Open')-->
+                                <span class="label label-info label-tag-lg">未清</span>
+                                <!-- /ko -->
+                                <!-- ko if:FixedAssets.DocStatus()==='Close'-->
+                                <span class="label label-success label-tag-lg">已清</span>
                                 <!-- /ko -->
                             </div>
                         </div>

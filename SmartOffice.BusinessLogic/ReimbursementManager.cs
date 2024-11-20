@@ -413,6 +413,7 @@ where T0.Canceled = 'N' And T0.Closed='N' And T0.DocStatus = 'O'
                         if (searF.ResultFlag == false) throw new Exception("查询固定资产时错误：" + searF.ResultMessage);
                         var FixObj = searF.BusinessObjects.FirstOrDefault();
                         FixObj.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                        FixObj.RemainLife = 0;
                         var Fixres = parser.Save<FixedAssets>(FixObj);
                         if (!Fixres.ResultFlag)
                         {

@@ -34,6 +34,7 @@
                                             <th width="90" data-field="SalvageVal">残值</th>
                                             <th width="240" data-field="InvCompanyName">记账公司</th>
                                             <th width="120" data-field="CapData">资本化日期</th>
+                                            <th width="80" data-field="DocStatus" data-emtype="Yes" data-emname="emDocStatus">资产状态</th>
 
                                             <th width="120" data-field="Remarks">备注</th>
                                             <th width="60" data-field="Creator">创建人</th>
@@ -56,6 +57,10 @@
                                             <td width="90" data-bind="text:SalvageVal"></td>
                                             <td width="240" data-bind="text:InvCompanyName"></td>
                                             <td width="120" data-bind="text:CapData"></td>
+                                            <td width="80">
+                                                <select disabled class="form-control input-xs"
+                                                        data-bind="options:Enumerator.emDocStatus,optionsText:'Name',optionsValue:'Code',value:DocStatus" />
+                                            </td>
 
                                             <td width="120" data-bind="text:Remarks"></td>
                                             <td width="60" data-bind="text:Creator"></td>
