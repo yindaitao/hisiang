@@ -199,7 +199,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.Int32?>("ApproveNoteEntry"); }
             set { this.SetPropertyValue<System.Int32?>("ApproveNoteEntry", value); }
         }
-        
+
+        /// <summary>
+        /// 资产处理
+        /// </summary>
+        [PropertyMapping(FieldName = "FixHandle", DbType = typeof(String))]
+        public System.String FixHandle
+        {
+            get { return this.GetPropertyValue<System.String>("FixHandle"); }
+            set { this.SetPropertyValue<System.String>("FixHandle", value); }
+        }
+
         /// <summary>
         /// 付费的客户公司Id
         /// </summary>

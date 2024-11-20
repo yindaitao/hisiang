@@ -219,6 +219,16 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 资产处理
+        /// </summary>
+        [PropertyMapping(FieldName = "FixHandle", DbType = typeof(String))]
+        public System.String FixHandle
+        {
+            get { return this.GetPropertyValue<System.String>("FixHandle"); }
+            set { this.SetPropertyValue<System.String>("FixHandle", value); }
+        }
+
+        /// <summary>
         /// 月份
         /// </summary>
         [PropertyMapping(FieldName = "InvDate", DbType = typeof(String))]

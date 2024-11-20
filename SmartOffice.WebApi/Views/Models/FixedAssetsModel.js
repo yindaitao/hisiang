@@ -964,6 +964,21 @@ define([], function () {
 					}
 				}
 			}, self.Remarks);
+
+			//资产状态
+			self.DocStatus = ko.observable(entity.DocStatus);
+			self.DocStatus.subscribe(function (oldValue) {
+				//todo
+			}, self.DocStatus, "beforeChange");
+			self.DocStatus.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.DocStatus);
 			
 			//资产代码
 			self.AssetCode = ko.observable(entity.AssetCode);

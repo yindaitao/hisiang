@@ -50,6 +50,11 @@ namespace SmartOffice.Models
         /// 资产类别
         /// </summary>
         Enumerator.emAssetType AssetTypeCode { get; set; }
+
+        /// <summary>
+        /// 资产状态
+        /// </summary>
+        Enumerator.emDocStatus DocStatus { get; set; }
         
         /// <summary>
         /// 资产类别

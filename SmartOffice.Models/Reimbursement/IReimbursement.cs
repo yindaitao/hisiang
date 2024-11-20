@@ -52,6 +52,11 @@ namespace SmartOffice.Models
         System.String OrganizationName { get; set; }
 
         /// <summary>
+        /// 资产处理
+        /// </summary>
+        System.String FixHandle { get; set; }
+
+        /// <summary>
         /// 月份
         /// </summary>
         System.String InvDate { get; set; }

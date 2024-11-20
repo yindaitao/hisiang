@@ -2775,6 +2775,21 @@ define([], function () {
 					}
 				}
 			}, self.Remarks);
+
+			//资产处理
+			self.FixHandle = ko.observable(entity.FixHandle);
+			self.FixHandle.subscribe(function (oldValue) {
+				//todo
+			}, self.FixHandle, "beforeChange");
+			self.FixHandle.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.FixHandle);
 			
 			//发票操作流程备注
 			self.OperatingRemarks = ko.observable(entity.OperatingRemarks);

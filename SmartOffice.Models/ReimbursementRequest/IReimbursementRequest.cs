@@ -60,7 +60,12 @@ namespace SmartOffice.Models
         /// 最终状态
         /// </summary>
         Enumerator.emFinalState  FinalState { get; set; }
-        
+
+        /// <summary>
+        /// 资产处理
+        /// </summary>
+        System.String FixHandle { get; set; }
+
         /// <summary>
         /// 报销日期
         /// </summary>

@@ -397,6 +397,53 @@ where T0.Canceled = 'N' And T0.Closed='N' And T0.DocStatus = 'O'
                     //    throw new Exception("错误:" + res_Pay.ResultMessage);
                     //}
                     #endregion
+
+                    #region 如果是固定资产清理，1.固定资产状态调整为已清  2.生成一条折旧记录
+                    if (Entity.FixHandle == "资产清理")
+                    {
+                        var reimLineF = Entity.ReimbursementLines.FirstOrDefault();
+                        var criF = new Criteria();
+                        var conF = criF.Conditions.New();
+                        conF.FieldName = "AssetCode";
+                        conF.ConditionType = emConditionType.FieldValue;
+                        conF.Operation = emOperateSymbol.EQUAL;
+                        conF.ConditionValue = reimLineF.AssetCode;
+                        conF.Relationship = Relationship.AND;
+                        var searF = parser.Search<FixedAssets>(criF);
+                        if (searF.ResultFlag == false) throw new Exception("查询固定资产时错误：" + searF.ResultMessage);
+                        var FixObj = searF.BusinessObjects.FirstOrDefault();
+                        FixObj.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Close;
+                        var Fixres = parser.Save<FixedAssets>(FixObj);
+                        if (!Fixres.ResultFlag)
+                        {
+                            throw new Exception("固定资产保存失败,信息:" + Fixres.ResultMessage.ToString());
+                        }
+                        //生成一条折旧记录
+                        var EntityNew = new Depreclation();
+                        EntityNew.CreatorId = currentUserId;
+                        EntityNew.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                        EntityNew.Closed = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                        EntityNew.CompanyId = "seajet";
+                        EntityNew.CreateDate = DateTime.Now;
+                        EntityNew.CreatorId = currentUserId;
+                        EntityNew.DepreciationAmount = Entity.ReimbursementAmount;
+                        EntityNew.DepreclationDate = Convert.ToDateTime(Entity.InvDate);
+                        EntityNew.DocEntry = new DepreclationManager().GetMaxDocEntry();
+                        EntityNew.DocNum = EntityNew.DocEntry.ToString();
+                        EntityNew.DocStatus = MagicBox.Core.Data.Enumerator.emDocStatus.Open;
+                        EntityNew.InvCompanyId = FixObj.InvCompanyId;
+                        EntityNew.InvOrganizationCode = FixObj.InvOrganizationCode;
+                        EntityNew.ItemCode = FixObj.AssetCode;
+                        EntityNew.ItemName = FixObj.AssetName;
+                        EntityNew.ObjectType = "Depreclation";
+                        EntityNew.UIStatus = Enumerator.emUIStatus.New;
+                        var resultD = parser.Save<Depreclation>(EntityNew);
+                        if (!resultD.ResultFlag)
+                        {
+                            throw new Exception("折旧记录保存失败,信息:" + resultD.ResultMessage.ToString());
+                        }
+                    }
+                    #endregion
                 }
                 #endregion
                 var secResult = parser.Save<IReimbursementRequest>(requestEntity);

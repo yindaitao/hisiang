@@ -96,6 +96,9 @@ namespace MagicBox.BusinessLogic
                                     newObj.PersonName = request.PersonName;
                                     newObj.EmployeePersonId = request.EmployeePersonId;
                                     newObj.IsWaitInvoice = request.IsWaitInvoice;
+                                    if (!string.IsNullOrEmpty(request.FixHandle)) {
+                                        newObj.FixHandle = request.FixHandle;
+                                    }
                                     //如果报销申请支付方式选择了“无需支付”，财务报销单从哪里付直接赋值“无需支付”
                                     if (request.PayType == SmartOffice.Enumerator.emPayType.NoPayment)
                                     {

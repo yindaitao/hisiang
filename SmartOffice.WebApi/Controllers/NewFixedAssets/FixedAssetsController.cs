@@ -59,6 +59,27 @@ namespace SmartOffice.Controllers
         }
 
         /// <summary>
+        /// 固定资产清理
+        /// </summary>
+        /// <param name="Entity"></param>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpPost]
+        [Route("api/FixedAssets/cleanAsset")]
+        public WebApiResponse cleanAsset(FixedAssets Entity)
+        {
+            try
+            {
+                var manager = new FixedAssetsManager();
+                return manager.cleanAsset(Entity, CurrentUserId);
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 保存
         /// </summary>
         /// <param name="Entity"></param>

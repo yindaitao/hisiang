@@ -2994,6 +2994,21 @@ define([], function () {
 					}
 				}
 			}, self.CostTypeType);
+
+			//资产处理
+			self.FixHandle = ko.observable(entity.FixHandle);
+			self.FixHandle.subscribe(function (oldValue) {
+				//todo
+			}, self.FixHandle, "beforeChange");
+			self.FixHandle.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.FixHandle);
 			
 			//费用车辆Code
 			self.VehicleCode = ko.observable(entity.VehicleCode);

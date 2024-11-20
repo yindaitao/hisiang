@@ -479,6 +479,44 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                     }
                 };
 
+                //保存事件
+                self.cleanAssetEvent = function () {
+                    try {
+                        app.loading(true);
+                        
+                        Common.Utilities.ajax("api/FixedAssets/cleanAsset", ko.toJSON(self.FixedAssets),
+                            //执行成功
+                            function (response) {
+                                if (response.RecordCount >= 1) {
+                                    Common.Utilities.InitNewObject(myModel.FixedAssets, response.data, self.FixedAssets);
+                                    if (options.Method === "Search") {
+                                        self.isSave(false);
+                                        app.loading(false);
+                                    }
+                                    else {
+                                        options.Models.splice(0, 0, new myModel.FixedAssets(response.data));
+                                        self.isSave(false);
+                                    }
+                                    toastr.success('保存成功!');
+                                    app.loading(false);
+                                    if (options.callback) {
+                                        options.callback();
+                                    }
+                                }
+                                else {
+                                    app.message(response.data);
+                                }
+                            },
+                            //执行错误
+                            function (e) {
+                                app.message(e);
+                            }
+                        );
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
                 //获取一个新编码
                 self.getNewAssetCodeEvent = function () {
                     getNewAssetCode();

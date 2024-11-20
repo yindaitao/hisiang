@@ -45,7 +45,18 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<Enumerator.emYesOrNo>("Activated"); }
             set { this.SetPropertyValue<Enumerator.emYesOrNo>("Activated", value); }
         }
-        
+
+        /// <summary>
+        /// 资产状态
+        /// </summary>
+        [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]
+        [PropertyMapping(FieldName = "DocStatus", DbType = typeof(String), DefaultValue = "O")]
+        public Enumerator.emDocStatus DocStatus
+        {
+            get { return this.GetPropertyValue<Enumerator.emDocStatus>("DocStatus"); }
+            set { this.SetPropertyValue<Enumerator.emDocStatus>("DocStatus", value); }
+        }
+
         /// <summary>
         /// 创建人Id
         /// </summary>
