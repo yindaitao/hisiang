@@ -377,6 +377,25 @@ namespace SmartOffice.BusinessLogic
                     #endregion
                 }
                 #endregion
+                #region 作废
+                if (method == emSaveMethod.Canceled)
+                {
+                    #region 有冲预收款，重新计算预收款剩余情况
+                    if (Entity.IsRepaymentReceive == Enumerator.emYesOrNo.Yes)
+                    {
+                        foreach (var item in Entity.CollectionAdvanceReceiveLines)
+                        {
+                            #region 预收款回写
+                            var advEntity = GetAdvanceReceiveInfo(item.BaseEntry, parser);
+                            advEntity.OpenAmount += item.Amount;
+                            var _retSaveAdvanceReceive = parser.Save<IAdvanceReceive>(advEntity);
+                            if (_retSaveAdvanceReceive.ResultFlag == false) throw new Exception("错误:" + _retSaveAdvanceReceive.ResultMessage);
+                            #endregion
+                        }
+                    }
+                    #endregion
+                }
+                #endregion
                 parser.EndTransaction(MagicBox.Database.TransactionOptions.Commit);
             }
             catch (Exception ex)
