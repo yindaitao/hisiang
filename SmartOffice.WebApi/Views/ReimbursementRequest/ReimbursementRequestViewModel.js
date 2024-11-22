@@ -2416,6 +2416,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         self.ReimbursementRequest.UpdatorId("");
                         self.ReimbursementRequest.UpdateDate("");
                         self.ReimbursementRequest.Remarks("");
+                        self.ReimbursementRequest.IsWaitInvoice("N");
 
                         self.ReimbursementRequest.CompanyId(app.user.company());
                         self.ReimbursementRequest.CompanyName(app.user.companyname());
