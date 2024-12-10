@@ -75,11 +75,10 @@
                                     </div>
                                     <div class="col-sm-5">
                                         <div class="input-class" data-bind="css:{requireVerification:Common.Utilities.isEmpty(FixedAssets.AssetTypeCode())}">
-                                            <select class="form-control input-xs"
+                                            <select disabled class="form-control input-xs"
                                                     data-bind="options:Enumerator.emAssetType,optionsText:'Name',
                                                                 optionsValue:'Code',
-                                                                value:FixedAssets.AssetTypeCode,
-                                                                optionsCaption:'请选择'" />
+                                                                value:FixedAssets.AssetTypeCode" />
 
                                         </div>
                                     </div>

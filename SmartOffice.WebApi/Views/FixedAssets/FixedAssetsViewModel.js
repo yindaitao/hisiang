@@ -943,6 +943,13 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                                 selectedCallBack: function (selectedData) {
                                     obj.CostTypeCode(selectedData.Code);
                                     obj.CostTypeName(selectedData.Name);
+                                    if (obj.CostTypeCode() === "GDZCTX1") {
+                                        self.FixedAssets.AssetTypeCode("CompanyExpenses");
+                                    } else if (obj.CostTypeCode() === "GDZCTX2") {
+                                        self.FixedAssets.AssetTypeCode("AffiliationFees");
+                                    } else if (obj.CostTypeCode() === "GDZCTX3") {
+                                        self.FixedAssets.AssetTypeCode("HousingExpenses");
+                                    }
                                 },
                                 noSelectedValueCallBack: function () {
                                     if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
