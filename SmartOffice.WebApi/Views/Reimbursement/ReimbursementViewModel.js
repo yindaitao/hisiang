@@ -268,7 +268,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                     line.AmountVat(Common.Convert.ToDouble(line.Amount() - line.Amount() / (1 + line.VatRate())).Digits2());
                                     line.AmountBeforeVat(Common.Convert.ToDouble(line.Amount() / (1 + line.VatRate())).Digits2());
                                 }
-                                if (Common.Utilities.isEmpty(line.AssetCode())) {
+                                if (Common.Utilities.isEmpty(line.AssetCode()) && !Common.Utilities.isEmpty(line.AssetName())) {
                                     self.IsNullAssetCode(true);
                                 }
                             }
