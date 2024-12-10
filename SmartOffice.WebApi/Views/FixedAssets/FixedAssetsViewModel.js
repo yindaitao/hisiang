@@ -996,7 +996,13 @@ define(['Enumerator', 'FixedAssetsModel', 'ContractViewModel', 'ContractModel'],
                                 if (response.RecordCount === 1) {
                                     obj.CostTypeCode(response.data[0].Code);
                                     obj.CostTypeName(response.data[0].Name);
-
+                                    if (obj.CostTypeCode() === "GDZCTX1") {
+                                        self.FixedAssets.AssetTypeCode("CompanyExpenses");
+                                    } else if (obj.CostTypeCode() === "GDZCTX2") {
+                                        self.FixedAssets.AssetTypeCode("AffiliationFees");
+                                    } else if (obj.CostTypeCode() === "GDZCTX3") {
+                                        self.FixedAssets.AssetTypeCode("HousingExpenses");
+                                    }
                                 } else {
                                     self.selectCostTypeNameEvent(obj, conditions);
                                 }
