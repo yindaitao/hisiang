@@ -157,7 +157,15 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                         if (flagData() === true && State === false && State1 === false && State2 === false && State3 === false) {
                             if (self.Collection.Canceled() === "Yes"//单据已取消
                                 || self.Collection.DocStatus() === "Close"//单据已关闭
+                                || (self.Collection.DocStatus() === "Open"
+                                && self.Collection.Approve() === "Yes"
+                                && self.Collection.ApproveStatus() !== 'Rejected')
+                                || (self.Collection.UIStatus() !== "New"
+                                && self.Collection.UIStatus() === "Orignal")
                             ) {
+                                self.OrderDisable(true);
+                            }//只要单据完结，都不可以修改
+                            else if (self.Collection.FinalState() === 'Finish') {
                                 self.OrderDisable(true);
                             } else {
                                 self.OrderDisable(false);
@@ -519,8 +527,20 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                         app.loading(true);
                         //保存前验证
                         {
-
-
+                            if (self.Collection.Amount() > 0 && self.Collection.CollectionType() !== 'NoNeedPay') {
+                                if (Common.Utilities.isEmpty(self.Collection.BankName())) {
+                                    app.message("请选择受理银行！");
+                                    return false;
+                                }
+                            }
+                            if (Common.Utilities.isEmpty(self.Collection.VoucherNo()) && self.Collection.Amount() > 0 && self.Collection.CollectionType() !== 'NoNeedPay') {
+                                app.message("凭证号不能为空！");
+                                return false;
+                            }
+                            if (Common.Utilities.isEmpty(self.Collection.PayDate())) {
+                                self.Collection.PayDate((new Date()).format("yyyy-MM-dd"));
+                            }
+                            
                             if (Common.Utilities.isEmpty(self.Collection.PayType())) {
                                 app.message("请选择支付方式");
                                 return false;
@@ -565,6 +585,42 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                         app.message(e);
                     }
                 };
+
+                //提交审批
+                self.submitApproveEvent = function () {
+                    try {
+                        app.loading(true);
+                        self.OrderDisable(false);
+                        self.Collection.Approve("Yes");
+                        self.Collection.ApproveStatus("Pending");
+                        self.Collection.ApprovalCount(Common.Convert.ToInt(self.Collection.ApprovalCount()) + 1);
+                        self.saveEvent();
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                //审批过程
+                self.approveProcessEvent = function () {
+                    try {
+                        var criteria = {
+                            approveNoteEntry: self.Collection.ApproveNoteEntry()
+                        };
+                        Common.BusinessLogic.approveFlow(criteria);
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
+                //审批意见
+                self.approveComments = function () {
+                    try {
+                        Common.BusinessLogic.ApproveComments("api/Collection/GetCollectionList", self.Collection.DocEntry());
+                    } catch (e) {
+                        app.message(e);
+                    }
+                };
+
 
                 //执行保存
                 self.DoSave = function () {
