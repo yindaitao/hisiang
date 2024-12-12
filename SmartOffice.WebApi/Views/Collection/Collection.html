@@ -19,9 +19,9 @@
                                 <!--ko if:Collection.Canceled()!=='Yes'-->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <!-- ko if:(Collection.Closed()==='No' && Collection.DocStatus()==='Open'&&Collection.Canceled()==='No') -->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
                                 <!-- ko if: Collection.BaseEntry() === '-999' && (Collection.Approve()==='No'||Common.Utilities.isEmpty(Collection.Approve())||(Collection.Approve()==='Yes' && Collection.ApproveStatus()==='Rejected')) -->
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:submitApproveEvent,enable:isSave()===false">提交审批</button>
-                                <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
                                 <!-- /ko -->
                                 <!-- ko if: Collection.BaseEntry() !== '-999' || (Collection.BaseEntry() === '-999' && Collection.Approve()==='Yes' && Collection.ApproveStatus()==='Approved') -->
                                 <button type="button" class="btn btn-default  btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
@@ -59,8 +59,8 @@
 
                         </div>
                         <hr>
-                        <div class="row" data-bind="allDisable:OrderDisable">
-                            <div class="row">
+                        <div class="row">
+                            <div class="row" data-bind="allDisable:OrderDisable">
                                 <div class="row">
                                     <div class="row">
                                         <div class="col-md-6">
@@ -536,7 +536,7 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="row" >
+                            <div class="row"  data-bind="allDisable:OrderDisable">
                                 <ul id="HtmlStringTemplate-tabs" class="nav nav-tabs">
                                     <li class="active" data-bind="visible:Collection.IsHasPrepayLine() === 'Yes'">
                                         <a href="#HtmlStringTemplate-Stages-tabinfo">收款明细</a>
@@ -694,7 +694,7 @@
                                 </div>
                                 <hr />
                             </div>
-                            <div class="row">
+                            <div class="row"  data-bind="allDisable:OrderDisable">
                                 <div class="col-sm-6">
                                     <div class="col-sm-12">
                                         <div class="col-sm-2">
@@ -736,7 +736,7 @@
                                             <label class="control-label">其他提示</label>
                                         </div>
                                         <div class="col-sm-10">
-                                            <textarea class="form-control input-xs" rows="3" data-bind="value:Collection.OtherTip,valueUpdate:'afterkeydown'" placeholder="其他提示"></textarea>
+                                            <textarea class="form-control input-xs" rows="3" data-bind="value:Collection.OtherTip,valueUpdate:'afterkeydown',enable:(Collection.Closed()!=='Yes' || Collection.DocStatus()!=='Close')" placeholder="其他提示"></textarea>
                                         </div>
                                     </div>
 
