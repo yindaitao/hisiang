@@ -28,13 +28,15 @@ namespace SmartOffice.WindowsServices.Alert
                 #region 设置邮件地址
                 if (alert.IsDynaEAddr == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
                 {
-                    //Logger.Writer($"邮件地址SQL:{alert.EmailAddress}");
+                    Logger.Writer($"邮件地址SQL:{alert.EmailAddress}");
                     var dtEAddr = db.ExecuteDataTable(alert.EmailAddress);
                     string EAddrs = "";
                     foreach (DataRow item in dtEAddr.Rows)
                     {
+                        Logger.Writer($"语句执行后输出的邮箱地址:{ item[0].ToString()}");
                         EAddrs += item[0].ToString() + ",";
                     }
+                    Logger.Writer($"拼接完之后的邮箱地址:{ EAddrs}");
                     alert.EmailAddress = EAddrs.Remove(EAddrs.Length - 1);
                     alert.IsDynaEAddr = MagicBox.Core.Data.Enumerator.emYesOrNo.No;//修改内存里面的对象信息，不然再循环一次的时候就把已经算出来的邮件地址当SQL执行了
                     //Logger.Writer($"邮件地址：{alert.EmailAddress}");
