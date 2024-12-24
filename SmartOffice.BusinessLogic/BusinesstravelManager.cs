@@ -81,6 +81,22 @@ namespace SmartOffice.BusinessLogic
                 {
                     requestEntity.FinalState = Enumerator.emFinalState.Delete;
                     requestEntity.Canceled = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                    //差旅报销申请如果选择过出差申请，作废差旅报销单需要把出差单还原为可关联状态
+                    if (requestEntity.TripEntry != 0 ) {
+                        var criT = new Criteria();
+                        var conT = criT.Conditions.New();
+                        conT.FieldName = "DocEntry";
+                        conT.ConditionType = emConditionType.FieldValue;
+                        conT.Operation = emOperateSymbol.EQUAL;
+                        conT.ConditionValue = requestEntity.TripEntry;
+                        conT.Relationship = Relationship.AND;
+                        var searT = parser.Search<ITrip>(criT);
+                        if (searT.ResultFlag == false) throw new Exception("查询差旅报销对应出差单时错误：" + searT.ResultMessage);
+                        var trip = searT.BusinessObjects.FirstOrDefault();
+                        trip.IsBusinessTravel = MagicBox.Core.Data.Enumerator.emYesOrNo.No;
+                        var secT= parser.Save<ITrip>(trip);
+                        if (!secT.ResultFlag) { throw new Exception("保存出差单错误:" + secT.ResultMessage); }
+                    }
                 }
                 #endregion
                 #region 完结
