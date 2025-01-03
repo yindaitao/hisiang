@@ -1377,6 +1377,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         { name: "CreateDate", description: "付款日期", width: 80 },
                                         { name: "Amount", description: "预付款金额", width: 100 },
                                         { name: "OpenCollAmount", description: "未核销金额", width: 100 },
+                                        { name: "Creator", description: "创建人", width: 60 },
                                         { name: "Remarks", description: "付款用途", width: 100 },
                                     ]
                                 },
@@ -1390,6 +1391,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     myself.CreateDate = ko.observable(entity.CreateDate);
                                     myself.Amount = ko.observable(entity.Amount);
                                     myself.OpenCollAmount = ko.observable(entity.OpenCollAmount);
+                                    myself.Creator = ko.observable(entity.Creator);
                                     myself.Remarks = ko.observable(entity.Remarks);
                                 },
                                 searchCriteria: {
@@ -1495,6 +1497,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         { name: "CreateDate", description: "收款日期", width: 80 },
                                         { name: "Amount", description: "收款金额", width: 100 },
                                         { name: "OpenReiAmount", description: "未清金额", width: 100 },
+                                        { name: "Creator", description: "创建人", width: 60 },
                                         { name: "Remarks", description: "收款备注", width: 100 },
                                     ]
                                 },
@@ -1507,6 +1510,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                     myself.CreateDate = ko.observable(entity.CreateDate);
                                     myself.Amount = ko.observable(entity.Amount);
                                     myself.OpenReiAmount = ko.observable(entity.OpenReiAmount);
+                                    myself.Creator = ko.observable(entity.Creator);
                                     myself.Remarks = ko.observable(entity.Remarks);
                                 },
                                 searchCriteria: {
