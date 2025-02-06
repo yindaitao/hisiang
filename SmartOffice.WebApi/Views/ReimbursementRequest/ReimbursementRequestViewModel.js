@@ -2459,6 +2459,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                         self.ReimbursementRequest.ReimbursementRequestAccountsPayableLines([]);
                         self.ReimbursementRequest.ReimbursementRequestPrepaymentLines([]);
                         self.ReimbursementRequest.ReimbursementRequestRepaymentLines([]);
+                        self.ReimbursementRequest.ReimbursementRequestAttLines([]);
                     } catch (e) {
                         app.message(e);
                     }
