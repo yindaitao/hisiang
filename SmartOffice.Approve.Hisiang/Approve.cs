@@ -147,7 +147,7 @@ namespace SmartOffice.Approve.Hisiang
                     break;
                 case "FRP-Contract":
 
-                    if ((BusinessOrderNo.StartsWith("G") == true && BusinessOrderNo.StartsWith("GEMLOG") == false) || BusinessOrderNo.StartsWith("Singa") == true)
+                    if ((BusinessOrderNo.StartsWith("G") == true && BusinessOrderNo.StartsWith("GEMLOG") == false) || BusinessOrderNo.StartsWith("SINGA") == true)
                     {
                         frpUrl = AppSettings("gemfrpUrl");
                         frpUser = AppSettings("gemfrpUser");
@@ -190,7 +190,7 @@ namespace SmartOffice.Approve.Hisiang
                     break;
                 case "FRP-ContractEvaluationContent":
                     //FRP合同贸易安全评估
-                    if ((BusinessOrderNo.StartsWith("G") == true && BusinessOrderNo.StartsWith("GEMLOG") == false) || BusinessOrderNo.StartsWith("Singa") == true)
+                    if ((BusinessOrderNo.StartsWith("G") == true && BusinessOrderNo.StartsWith("GEMLOG") == false) || BusinessOrderNo.StartsWith("SINGA") == true)
                     {
                         frpUrl = AppSettings("gemfrpUrl");
                         frpUser = AppSettings("gemfrpUser");
