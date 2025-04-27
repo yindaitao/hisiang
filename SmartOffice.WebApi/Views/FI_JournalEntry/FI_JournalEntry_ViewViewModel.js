@@ -346,6 +346,43 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel', 'FI_JournalEn
                                     app.message(error);
                                 });
 
+                            } else if (options.baseOrder.CashLines()[0].BaseType() === "PePrePayment") {
+                                var criteria = {
+                                    type: "Search",
+                                    Parameter: {
+                                        Conditions: [
+                                            { FieldName: "DocEntry", Operation: "EQUAL", ConditionValue: options.baseOrder.CashLines()[0].BaseEntry() }
+                                        ]
+                                    }
+                                };
+                                Common.Utilities.ajax("api/PePrePayment/GetRecords", JSON.stringify(criteria), function (response) {
+                                    if (response.RecordCount >= 1) {
+                                        if (response.data[0].CostTypeCode === "JSFFY" || response.data[0].CostTypeCode === "JSFCB" || response.data[0].CostTypeCode === "JSFSR"
+                                            || response.data[0].CostTypeCode === "GDZCTX2") {//费用类型是健身房费用，健身房成本，健身房收入，固定资产摊销二
+                                            self.FI_JournalEntry.InvCompanyId("33");  //服务公司第二个
+                                            self.FI_JournalEntry.UIStatus("New");
+                                            Common.Utilities.ajax("api/FI_JournalEntry/Save", ko.toJSON(self.FI_JournalEntry),
+                                                //执行成功
+                                                function (response) {
+                                                    if (response.RecordCount === 0) {//用友返回0代表成功，返回1代表报错
+                                                        toastr.success('保存成功!');
+                                                        app.loading(false);
+                                                    }
+                                                    else {
+                                                        app.message(response.data);
+                                                    }
+                                                },
+                                                //执行错误
+                                                function (e) {
+                                                    app.message(e);
+                                                }
+                                            );
+                                        }
+                                    }
+                                }, function (error) {
+                                    app.message(error);
+                                });
+
                             }
                         } else {
                             if (options.baseOrder.CostTypeCode() === "JSFFY" || options.baseOrder.CostTypeCode() === "JSFCB" || options.baseOrder.CostTypeCode() === "JSFSR"

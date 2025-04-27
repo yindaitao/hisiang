@@ -554,8 +554,8 @@
                                                                     <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox-VatName-'+($index()+1)
                                                                                    ,bindField:VatName
                                                                                    ,bindTitle:'发票类型'
-                                                                                   ,selectEvent:$parent.selectedVatEvent.bind($data,$data,null)
-                                                                                   ,changedEvent:$parent.changeVatEvent.bind($data,$data)
+                                                                                   ,selectEvent:$parent.selectedVatLineEvent.bind($data,$data,null)
+                                                                                   ,changedEvent:$parent.changeVatLineEvent.bind($data,$data)
                                                                                    ,enable:($parent.OrderDisable()===false && $parent.PaymentRequest.IsWaitInvoice() !== 'Yes') || ($parent.PaymentRequest.IsWaitInvoice() === 'Yes')">
                                                                     </my-inputselectbox>
                                                                 </td>
