@@ -1017,8 +1017,8 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel', 'FI_JournalEn
                                     primaryKey: "CustName",
                                     init: {
                                         fields: [
-                                            { name: "BPCode", description: "公司编码", width: 80 },
                                             { name: "ShortName", description: "公司简称", width: 120 },
+                                            { name: "BPCode", description: "公司编码", width: 80 },
                                             { name: "BPName", description: "公司名称", width: 250 }
                                         ]
                                     },
@@ -1136,8 +1136,8 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel', 'FI_JournalEn
                                     primaryKey: "BPName",
                                     init: {
                                         fields: [
-                                            { name: "BPCode", description: "供应商编码", width: 110 },
-                                            { name: "BPName", description: "供应商名称", width: 300 }
+                                            { name: "BPName", description: "供应商名称", width: 300 },
+                                            { name: "BPCode", description: "供应商编码", width: 110 }
                                         ]
                                     },
                                     model: function (entity) {
