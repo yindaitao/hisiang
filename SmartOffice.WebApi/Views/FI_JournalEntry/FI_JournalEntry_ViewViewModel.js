@@ -141,6 +141,22 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel', 'FI_JournalEn
                                 app.loading(true);
                             }
                         });
+
+                        ko.computed(function () {
+
+                        });
+
+                        {
+                            self.FI_JournalEntry.JeDate.subscribe(function (newValue) {
+                                self.FI_JournalEntry.FI_JournalEntry_Lines().forEach(function (line) {
+                                    if (line.UIStatus() !== "Delete" && line.IsPrj() === "No") {
+                                        if (!Common.Utilities.isEmpty(newValue)) {
+                                            line.BillDate(newValue);
+                                        }
+                                    }
+                                });
+                            })
+                        }
                     }
                     //监听
                     //行数据计算
