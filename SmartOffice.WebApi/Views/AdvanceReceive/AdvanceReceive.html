@@ -230,17 +230,6 @@
                                             </div>
                                         </div>
                                         <div class="col-sm-6">
-                                            <div class="row">
-                                                <div class="col-sm-4 text-right">
-
-                                                </div>
-                                                <my-inputcheckbox params="element:'HtmlStringTemplate-inputcheckbox-Invoice'
-                                                      ,bindTrueValue:'Yes'
-                                                      ,bindField:AdvanceReceive.Invoice
-                                                      ,bindTitle:'是否记销项税'
-                                                      ,enable:OrderDisable()===false">
-                                                </my-inputcheckbox>
-                                            </div>
                                             <!-- ko if: AdvanceReceive.FinalState()==='Finish'-->
                                             <div class="row">
                                                 <div class="col-sm-4 text-right">
@@ -374,65 +363,7 @@
                                             </div>
                                             <!-- /ko -->
                                             <!-- /ko -->
-                                            <!-- ko if:AdvanceReceive.Invoice() === 'Yes' -->
-                                            <div class="row text-right">
-                                                <div class="row">
-                                                    <div class="col-sm-3">
-                                                        <label class="control-label">发票类型</label>
-                                                    </div>
-                                                    <div class="col-sm-7">
-                                                        <div class="input-class">
-                                                            <my-inputselectbox params="element:'HtmlStringTemplate-inputselectbox'
-                                                                           ,bindField:AdvanceReceive.VatName
-                                                                           ,bindTitle:'发票类型'
-                                                                           ,selectEvent:selectedVatEvent.bind(AdvanceReceive,AdvanceReceive,null)
-                                                                           ,changedEvent:changeVatEvent.bind(AdvanceReceive,AdvanceReceive)
-                                                                           ,enable:OrderDisable()===false">
-                                                            </my-inputselectbox>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-sm-2">
-                                                        <input class="form-control input-text input-xs" placeholder="税率"
-                                                               data-bind="value:AdvanceReceive.VatRate,valueUpdate:'afterkeydown'" />
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-sm-3">
-                                                        <label class="control-label">发票日期</label>
-                                                    </div>
-                                                    <div class="col-sm-7">
-                                                        <div>
-                                                            <my-inputdatebox params="element:'HtmlStringTemplate-inputdatebox-InvoiceDate'
-                                                                     ,bindField:AdvanceReceive.InvoiceDate
-                                                                     ,bindTitle:'发票日期'
-                                                                     ,enable:OrderDisable()===false">
-                                                            </my-inputdatebox>
-                                                        </div>
-                                                    </div>
-                                                    <div class="col-sm-2">
-                                                        <input class="form-control input-text input-xs" placeholder="单据张数"
-                                                               data-bind="value:AdvanceReceive.InvoiceQty,valueUpdate:'afterkeydown'" />
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-sm-3">
-                                                        <label class="control-label">发票号</label>
-                                                    </div>
-                                                    <div class="col-sm-9">
-                                                        <input class="form-control input-text input-xs" placeholder="发票号"
-                                                               data-bind="value:AdvanceReceive.InvoiceNo,valueUpdate:'afterkeydown'" />
-                                                    </div>
-                                                </div>
-                                                <div class="row">
-                                                    <div class="col-sm-3">
-                                                        <label class="control-label">税额</label>
-                                                    </div>
-                                                    <div class="col-sm-9">
-                                                        <input class="form-control input-xs" type="text" placeholder="税额" data-bind="value:AdvanceReceive.AmountVat,enable:{requireVerification:AdvanceReceive.UIStatus === 'New'}">
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            <!-- /ko -->
+                                        
                                         </div>
                                     </div>
                                 </div>
