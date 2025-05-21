@@ -564,6 +564,7 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                                 }
                             }
                             
+                         
                              //收款开票模块还没有正式开始使用，所以先注释掉
                             //if (self.Collection.Invoice() === 'Yes') {
                             //    //发票明细
@@ -580,7 +581,40 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                             //    }
                             //}
                         }
-                        self.DoSave();
+
+                        //if (self.isSave()) {
+                        //    app.message("单据未保存，是否要关闭此单据？", "YesNo", function (result) {
+                        //        if (result) {
+                        //            app.CollectionClose(args);
+                        //        }
+                        //    });
+                        //}
+                        //else {
+                        //    app.CollectionClose(args);
+                        //}
+
+                        //提示收款总额跟冲抵金额不一致
+                        if (self.Collection.CollectionAdvanceReceiveLines().length > 0) {
+                            if (self.sum.writeOffAdvanceReceiveTotal() !== self.Collection.Amount()) {
+                                if (self.sum.writeOffAdvanceReceiveTotal() > self.Collection.Amount()) {
+                                    app.message("核销金额不能超过收款总额，请检查");
+                                    return false;
+                                }
+                                var handlingMethod = function (result) {
+                                    if (result) {
+                                        self.DoSave();
+                                    }
+                                }
+                                app.message("收款金额与冲预收核销金额不一致，是否继续保存？", "YesNo", handlingMethod);
+
+                            }
+                            else {
+                                self.DoSave();
+                            }
+                        }
+                        else {
+                            self.DoSave();
+                        }
                     } catch (e) {
                         app.message(e);
                     }
@@ -636,8 +670,8 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                     });
 
                     //子对象删除行处理
-                    DeleteDataList1.forEach(function (line) {
-                        self.Collection.CollectionLines().push(line);
+                    DeleteDataList2.forEach(function (line) {
+                        self.Collection.CollectionAdvanceReceiveLines().push(line);
                     });
 
                     //收款金额-税费
@@ -1048,7 +1082,7 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                                             BaseEntry: selectedData.DocEntry,
                                             TotalAmount: selectedData.Amount,
                                             OpenAmount: selectedData.OpenAmount,
-                                            Amount: amount,
+                                            Amount: selectedData.OpenAmount,
                                             UIStatus: "New"
                                         }, false, {
                                             AmountChanged: function (line, newValue, arg2, arg3, arg4) {
