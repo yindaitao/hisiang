@@ -1827,8 +1827,8 @@ define(['Enumerator', 'PaymentRequestModel'],
                                     primaryKey: "Name",
                                     init: {
                                         fields: [
-                                            { name: "BPCode", description: "合作伙伴编码", width: 100 },
-                                            { name: "BPName", description: "合作伙伴名称", width: 250 }
+                                            { name: "BPName", description: "合作伙伴名称", width: 250 },
+                                             { name: "BPCode", description: "合作伙伴编码", width: 100 }
                                         ]
                                     },
                                     model: function (entity) {
