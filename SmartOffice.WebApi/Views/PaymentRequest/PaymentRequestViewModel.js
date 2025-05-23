@@ -950,6 +950,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                         { name: "DocEntry", description: "应付单号", width: 100 },
                                         { name: "Amount", description: "应付款金额", width: 100 },
                                         { name: "OpenAmount", description: "未还金额", width: 100 },
+                                        { name: "InvCompanyName", description: "所属公司", width: 200 }
                                     ]
                                 },
                                 model: function (entity) {
@@ -959,6 +960,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                     myself.DocEntry = ko.observable(entity.DocEntry);
                                     myself.Amount = ko.observable(entity.Amount);
                                     myself.OpenAmount = ko.observable(entity.OpenAmount);
+                                    myself.InvCompanyName = ko.observable(entity.InvCompanyName);
                                 },
                                 searchCriteria: {
                                     LoadChildren: "NoLoad",
