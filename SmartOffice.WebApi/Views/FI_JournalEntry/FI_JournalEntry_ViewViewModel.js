@@ -155,6 +155,9 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel', 'FI_JournalEn
                                         }
                                     }
                                 });
+                                //更新期间=当前凭证日期的月份
+                                var date = new Date(newValue);
+                                self.FI_JournalEntry.AcctPeriod(date.getMonth() + 1);
                             })
                         }
                     }
