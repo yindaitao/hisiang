@@ -595,7 +595,7 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
 
                         //提示收款总额跟冲抵金额不一致
                         if (self.Collection.CollectionAdvanceReceiveLines().length > 0) {
-                            if (self.sum.writeOffAdvanceReceiveTotal() !== self.Collection.Amount()) {
+                            if (self.sum.writeOffAdvanceReceiveTotal() !== Number(self.Collection.Amount())) {
                                 if (self.sum.writeOffAdvanceReceiveTotal() > self.Collection.Amount()) {
                                     app.message("核销金额不能超过收款总额，请检查");
                                     return false;
@@ -606,7 +606,6 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                                     }
                                 }
                                 app.message("收款金额与冲预收核销金额不一致，是否继续保存？", "YesNo", handlingMethod);
-
                             }
                             else {
                                 self.DoSave();
