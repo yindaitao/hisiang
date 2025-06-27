@@ -64,7 +64,8 @@ namespace SmartOffice.BusinessLogic
                             || (accountCode == "100204" && InvCompany == "114")  //宁波银行（欧元）(100204)   竟成
                             || (accountCode == "100206" && InvCompany == "26")  //宁波银行（人民币）(100206)   上海
                             || (accountCode == "100204" && InvCompany == "39")  //宁波银行（人民币）(100204)   恺韦翔
-                            || (accountCode == "100201" && InvCompany == "39") //建设银行（人民币）(100204)   恺韦翔
+                            || (accountCode == "100201" && InvCompany == "39") //建设银行（人民币）(100201)   恺韦翔
+                            || (accountCode == "100202" && InvCompany == "127") //宁波银行（人民币）(100202) 北京西恩嘉  015
                             )
                         {
                             //前五行不解析，直接跳过
@@ -157,6 +158,7 @@ namespace SmartOffice.BusinessLogic
                         if ((accountCode == "100201" && InvCompany != "30")//人民币 海翔，思捷,武汉 咨询--交通银行8861(100201)，上海--交行人民广场支行(100201)   竟成 -- 交行人民币（100201）
                             || (accountCode == "100202" && InvCompany != "30" && InvCompany != "26" && InvCompany != "114")//美元  海翔，思捷,武汉
                             || (accountCode == "100205" && InvCompany == "27")// 广州 交行（人民币）(100205)
+                            || (accountCode == "100207" && InvCompany == "39")// 恺韦翔 工行(100207)
                             || (accountCode == "100206" && InvCompany == "27")//广州 交行（外币）(100206)
                             || (accountCode == "100205" && InvCompany == "9")//欧元 海翔
                             || (accountCode == "100204" && InvCompany == "29" && InvCompany != "114")//  交通银行（欧元）(100204)  思捷

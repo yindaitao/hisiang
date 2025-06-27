@@ -116,6 +116,10 @@ namespace SmartOffice
             [Description("思捷 宁波银行（美元）(100207)")]
             NBUSDSJ,
 
+            [Value("100207")]
+            [Description("恺韦翔 工商（人民币）(100207)")]
+            GHCNYKWX,
+
             [Value("100213")]
             [Description("海翔 宁波银行（欧元）(100213)")]
             NBEUR,

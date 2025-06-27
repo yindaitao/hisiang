@@ -72,49 +72,100 @@ define(['Enumerator', 'FI_JournalEntryModel'],
                 //添加行
                 self.newEvent = function () {
                     try {
-                        if (Common.Utilities.GetNextLineNum(self.FI_JournalEntry_Prj().concat(DeleteDataList)) <= 1) {
-                            self.FI_JournalEntry_PrjGridView.addRow({
-                                DocEntry: options.baseObject.DocEntry(),
-                                JeLineId: options.baseObject.LineNum(),
-                                LineNum: Common.Utilities.GetNextLineNum(self.FI_JournalEntry_Prj().concat(DeleteDataList)),
-                                VisibleOrder: Common.Utilities.GetNextLineNum(self.FI_JournalEntry_Prj().concat(DeleteDataList)),
-                                UIStatus: "New",
-                                JeType: options.baseOrder.JeType(),
-                                JeNo: options.baseOrder.JeNo(),
-                                JeDate: options.baseOrder.JeDate(),
-                                AcctYear: options.baseOrder.AcctYear(),
-                                AcctPeriod: options.baseOrder.AcctPeriod(),
-                                Debit: 0,
-                                Credit: 0,
-                                Currency: 'RMB',
-                                FcMoney: 0,
-                                ExchRate: 0,
-                                Quantity: 0,
-                                UnitPrice: 0,
-                                BillDate: options.baseOrder.JeDate(),
-                            });
-                        } else if (Common.Utilities.GetNextLineNum(self.FI_JournalEntry_Prj().concat(DeleteDataList)) > 1) {
-                            self.FI_JournalEntry_PrjGridView.addRow({
-                                DocEntry: options.baseObject.DocEntry(),
-                                JeLineId: options.baseObject.LineNum(),
-                                LineNum: Common.Utilities.GetNextLineNum(self.FI_JournalEntry_Prj().concat(DeleteDataList)),
-                                VisibleOrder: Common.Utilities.GetNextLineNum(self.FI_JournalEntry_Prj().concat(DeleteDataList)),
-                                UIStatus: "New",
-                                JeType: options.baseOrder.JeType(),
-                                JeNo: options.baseOrder.JeNo(),
-                                JeDate: options.baseOrder.JeDate(),
-                                AcctYear: options.baseOrder.AcctYear(),
-                                AcctPeriod: options.baseOrder.AcctPeriod(),
-                                Debit: 0,
-                                Credit: 0,
-                                Currency: 'RMB',
-                                FcMoney: 0,
-                                ExchRate: 0,
-                                Quantity: 0,
-                                UnitPrice: 0,
-                                BillDate: options.baseOrder.JeDate(),
-                            });
-                        }
+                        var conds = [
+                            { FieldName: "Activated", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                            { FieldName: "PrjClass", Operation: "EQUAL", ConditionValue: "CashFlow", Relationship: "AND" },
+                        ];
+                        var args = {
+                            url: "api/FI_PrjItem/GetRecords",
+                            title: "现金流",
+                            searchField: "名称",
+                            primaryKey: "Name",
+                            init: {
+                                fields: [
+                                    { name: "Code", description: "代码", width: 80 },
+                                    { name: "Name", description: "名称", width: 250 },
+                                ]
+                            },
+                            model: function (entity) {
+                                var myself = this;
+                                myself.Choosed = ko.observable(false);
+                                myself.Code = ko.observable(entity.Code);
+                                myself.Name = ko.observable(entity.Name);
+                                myself.PrjClass = ko.observable(entity.PrjClass);
+                                myself.PrjClassName = ko.observable(entity.PrjClassName);
+                            },
+                            searchCriteria: {
+                                LoadChildren: "NoLoad",
+                                Conditions: conds
+                            },
+                            selectedCallBack: function (selectedDatas) {
+                                selectedDatas.forEach(function (selectedData) {
+                                    if (Common.Utilities.GetNextLineNum(self.FI_JournalEntry_Prj().concat(DeleteDataList)) <= 1) {
+                                        self.FI_JournalEntry_PrjGridView.addRow({
+                                            DocEntry: options.baseObject.DocEntry(),
+                                            JeLineId: options.baseObject.LineNum(),
+                                            LineNum: Common.Utilities.GetNextLineNum(self.FI_JournalEntry_Prj().concat(DeleteDataList)),
+                                            VisibleOrder: Common.Utilities.GetNextLineNum(self.FI_JournalEntry_Prj().concat(DeleteDataList)),
+                                            UIStatus: "New",
+                                            JeType: options.baseOrder.JeType(),
+                                            JeNo: options.baseOrder.JeNo(),
+                                            JeDate: options.baseOrder.JeDate(),
+                                            AcctYear: options.baseOrder.AcctYear(),
+                                            AcctPeriod: options.baseOrder.AcctPeriod(),
+                                            Debit: 0,
+                                            Credit: 0,
+                                            Currency: 'RMB',
+                                            FcMoney: 0,
+                                            ExchRate: 0,
+                                            Quantity: 0,
+                                            UnitPrice: 0,
+                                            PrjCode: selectedData.Code,
+                                            PrjName: selectedData.Name,
+                                            PrjClass: selectedData.PrjClass,
+                                            PrjClassName: selectedData.PrjClassName,
+                                            BillDate: options.baseOrder.JeDate(),
+                                        });
+                                    } else if (Common.Utilities.GetNextLineNum(self.FI_JournalEntry_Prj().concat(DeleteDataList)) > 1) {
+                                        self.FI_JournalEntry_PrjGridView.addRow({
+                                            DocEntry: options.baseObject.DocEntry(),
+                                            JeLineId: options.baseObject.LineNum(),
+                                            LineNum: Common.Utilities.GetNextLineNum(self.FI_JournalEntry_Prj().concat(DeleteDataList)),
+                                            VisibleOrder: Common.Utilities.GetNextLineNum(self.FI_JournalEntry_Prj().concat(DeleteDataList)),
+                                            UIStatus: "New",
+                                            JeType: options.baseOrder.JeType(),
+                                            JeNo: options.baseOrder.JeNo(),
+                                            JeDate: options.baseOrder.JeDate(),
+                                            AcctYear: options.baseOrder.AcctYear(),
+                                            AcctPeriod: options.baseOrder.AcctPeriod(),
+                                            Debit: 0,
+                                            Credit: 0,
+                                            Currency: 'RMB',
+                                            FcMoney: 0,
+                                            ExchRate: 0,
+                                            Quantity: 0,
+                                            UnitPrice: 0,
+                                            PrjCode: selectedData.Code,
+                                            PrjName: selectedData.Name,
+                                            PrjClass: selectedData.PrjClass,
+                                            PrjClassName:selectedData.PrjClassName,
+                                            BillDate: options.baseOrder.JeDate(),
+                                        });
+                                    }
+                                });
+
+                            },
+                            noSelectedValueCallBack: function () {
+                                if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                    line.PrjCode(null);
+                                    line.PrjName(null);
+                                    line.PrjClass(null);
+                                    line.PrjClassName(null);
+                                }
+                            }
+                        };
+                        Common.ChooseFormList.show(app, args);
+                        
                     } catch (e) {
                         app.message(e);
                     }

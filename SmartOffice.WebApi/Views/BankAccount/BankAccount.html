@@ -41,11 +41,11 @@
                             <div class="col-sm-10">
                                 <div class="input-class" data-bind="">
                                     <!--<h5 class="text-danger">A：日期 单元格格式设置为日期，再转成文本格式：数据-分列-文本</h5>
-                                    <h5 class="text-danger">D：备注</h5>
-                                    <h5 class="text-danger">E：摘要</h5>
-                                    <h5 class="text-danger">F：贷方金额</h5>
-                                    <h5 class="text-danger">G：借方金额</h5>
-                                    <h5 class="text-danger">H：余额</h5>-->
+                <h5 class="text-danger">D：备注</h5>
+                <h5 class="text-danger">E：摘要</h5>
+                <h5 class="text-danger">F：贷方金额</h5>
+                <h5 class="text-danger">G：借方金额</h5>
+                <h5 class="text-danger">H：余额</h5>-->
 
                                     <h5 class="text-danger">A：日期 单元格格式设置为日期，再转成文本格式：数据-分列-文本</h5>
                                     <h5 class="text-danger">E：对方户名</h5>
@@ -54,6 +54,24 @@
                                     <h5 class="text-danger">H：借方金额</h5>
                                     <h5 class="text-danger">I：贷方金额</h5>
                                     <h5 class="text-danger">J：余额</h5>
+
+                                </div>
+                            </div>
+                        </div>
+                        <!-- /ko -->
+                        <!-- ko if: BankAccount.AccountCode() === "GHCNYKWX" -->
+                        <div class="row">
+                            <div class="col-sm-1">
+                                <label class="control-label">格式</label><!--恺韦翔 工商（人民币）(100207)-->
+                            </div>
+                            <div class="col-sm-10">
+                                <div class="input-class" data-bind="">
+                                    <h5 class="text-danger">A：日期 单元格格式设置为日期，再转成文本格式：数据-分列-文本</h5>
+                                    <h5 class="text-danger">K：对方户名</h5>
+                                    <h5 class="text-danger">B：摘要</h5>
+                                    <h5 class="text-danger">F：借方金额</h5>
+                                    <h5 class="text-danger">G：贷方金额</h5>
+                                    <h5 class="text-danger">I：余额</h5>
 
                                 </div>
                             </div>
@@ -96,11 +114,11 @@
                         </div>
                         <!-- /ko -->
                         <!-- ko if: BankAccount.AccountCode() === "JTCNY"
-                        || BankAccount.AccountCode() === "JTUSD"
-                        || BankAccount.AccountCode() === "JTCNYGZ"
-                        || BankAccount.AccountCode() === "JTUSDGZ"
-                        || BankAccount.AccountCode() === "JTEUR"
-                        || BankAccount.AccountCode() === "JTEURSJ" -->
+    || BankAccount.AccountCode() === "JTUSD"
+    || BankAccount.AccountCode() === "JTCNYGZ"
+    || BankAccount.AccountCode() === "JTUSDGZ"
+    || BankAccount.AccountCode() === "JTEUR"
+    || BankAccount.AccountCode() === "JTEURSJ" -->
                         <!--交通银行-->
                         <div class="row">
                             <div class="col-sm-1">
@@ -121,18 +139,18 @@
                         </div>
                         <!-- /ko -->
                         <!-- ko if: BankAccount.AccountCode() === "NBCNY"
-                        || BankAccount.AccountCode() === "NBCNYJHX"
-                        || BankAccount.AccountCode() === "NBCNYJC"
-                        || BankAccount.AccountCode() === "NBCNYSJ"
-                        || BankAccount.AccountCode() === "NBCNYSH"
-                        || BankAccount.AccountCode() === "NBUSD"
-                        || BankAccount.AccountCode() === "NBUSDJHX"
-                        || BankAccount.AccountCode() === "NBUSDJC"
-                        || BankAccount.AccountCode() === "NBUSDSJ"
-                        || BankAccount.AccountCode() === "NBEUR"
-                        || BankAccount.AccountCode() === "NBEURJHX"
-                        || BankAccount.AccountCode() === "NBEURJC"
-                        || BankAccount.AccountCode() === "NBEURSJ"-->
+    || BankAccount.AccountCode() === "NBCNYJHX"
+    || BankAccount.AccountCode() === "NBCNYJC"
+    || BankAccount.AccountCode() === "NBCNYSJ"
+    || BankAccount.AccountCode() === "NBCNYSH"
+    || BankAccount.AccountCode() === "NBUSD"
+    || BankAccount.AccountCode() === "NBUSDJHX"
+    || BankAccount.AccountCode() === "NBUSDJC"
+    || BankAccount.AccountCode() === "NBUSDSJ"
+    || BankAccount.AccountCode() === "NBEUR"
+    || BankAccount.AccountCode() === "NBEURJHX"
+    || BankAccount.AccountCode() === "NBEURJC"
+    || BankAccount.AccountCode() === "NBEURSJ"-->
                         <!--宁波银行-->
                         <div class="row">
                             <div class="col-sm-1">
@@ -155,8 +173,8 @@
                         </div>
                         <!-- /ko -->
                         <!-- ko if: BankAccount.AccountCode() === "ZSCNYHX"
-                        || BankAccount.AccountCode() === "ZSEURHX"
-                        || BankAccount.AccountCode() === "ZSUSDHX"-->
+    || BankAccount.AccountCode() === "ZSEURHX"
+    || BankAccount.AccountCode() === "ZSUSDHX"-->
                         <!--浙商银行-->
                         <div class="row">
                             <div class="col-sm-1">
