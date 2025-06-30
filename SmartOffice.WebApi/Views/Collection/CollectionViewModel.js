@@ -1040,7 +1040,7 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                             var args = {
                                 url: "api/AdvanceReceive/GetOpenReceiveList",
                                 isSingle: false,
-                                title: "未清的预付款单",
+                                title: "未清的预收款单",
                                 searchField: "名称",
                                 primaryKey: "DocEntry",
                                 init: {
@@ -1081,7 +1081,7 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                                             BaseEntry: selectedData.DocEntry,
                                             TotalAmount: selectedData.Amount,
                                             OpenAmount: selectedData.OpenAmount,
-                                            Amount: selectedData.OpenAmount,
+                                            Amount: self.Collection.Amount(),
                                             UIStatus: "New"
                                         }, false, {
                                             AmountChanged: function (line, newValue, arg2, arg3, arg4) {

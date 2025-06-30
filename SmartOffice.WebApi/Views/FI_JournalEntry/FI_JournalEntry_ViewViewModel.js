@@ -521,7 +521,8 @@ define(['Enumerator', 'FI_JournalEntryModel', 'ContractViewModel', 'FI_JournalEn
                     //票号
                     self.BillNum(line.BillNum());
                     //票据日期
-                    self.BillDate(line.BillDate());
+                    var date = new Date(line.BillDate());
+                    self.BillDate(date.format("yyyy-MM-dd"));
                     //供应商和客户
                     self.Custom(line.Custom());
                     self.CustomName(line.CustomName());
