@@ -1017,9 +1017,20 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 }
                             });
                         } else {
-                            self.DoSave();
+                            //验证冲预付款进行提示
+                            if (self.ReimbursementRequest.IsRepaymentPrepay() === 'Yes') {
+                                app.message("请确认记账公司和收款公司均与要冲销的预付款单一致，是否继续？", "YesNo", function (result) {
+                                    if (result) {
+                                        self.DoSave();
+                                    } else {
+                                        app.loading(false);
+                                        return false;
+                                    }
+                                });
+                            } else {
+                                self.DoSave();
+                            }
                         }
-
 
                     } catch (e) {
                         app.message(e);
