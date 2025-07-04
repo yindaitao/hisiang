@@ -1017,19 +1017,7 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                 }
                             });
                         } else {
-                            //验证冲预付款进行提示
-                            if (self.ReimbursementRequest.IsRepaymentPrepay() === 'Yes') {
-                                app.message("请确认记账公司和收款公司均与要冲销的预付款单一致，是否继续？", "YesNo", function (result) {
-                                    if (result) {
-                                        self.DoSave();
-                                    } else {
-                                        app.loading(false);
-                                        return false;
-                                    }
-                                });
-                            } else {
-                                self.DoSave();
-                            }
+                            self.DoSave();
                         }
 
                     } catch (e) {
@@ -1367,99 +1355,107 @@ define(['Enumerator', 'ReimbursementRequestModel'],
 
                     //添加行
                     self.newLineEvent4 = function () {
-                        try {
-                            var InvCompanyId = self.ReimbursementRequest.InvCompanyId();
-                            var BPCode = self.ReimbursementRequest.BPCode();
-                            var conds = [
-                                { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: InvCompanyId, Relationship: "AND" },
-                                { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: BPCode, Relationship: "AND" },
-                                { FieldName: "Canceled", Operation: "NOT_EQUAL", ConditionValue: "Y", Relationship: "AND" },
-                            ];
-                            var args = {
-                                url: "api/PePrePayment/GetOpenPrepayList",
-                                isSingle: false,
-                                title: "未清的预付款单",
-                                searchField: "预付款单号(财务)",
-                                primaryKey: "DocEntry",
-                                init: {
-                                    fields: [
-                                        { name: "BaseEntry", description: "预付款申请单编号", width: 120 },
-                                        { name: "DocNum", description: "预付款单号(财务)", width: 120 },
-                                        { name: "CreateDate", description: "付款日期", width: 80 },
-                                        { name: "Amount", description: "预付款金额", width: 100 },
-                                        { name: "OpenCollAmount", description: "未核销金额", width: 100 },
-                                        { name: "Creator", description: "创建人", width: 60 },
-                                        { name: "Remarks", description: "付款用途", width: 100 },
-                                    ]
-                                },
-                                model: function (entity) {
-                                    var myself = this;
-                                    myself.Choosed = ko.observable(false);
-                                    myself.ObjectType = ko.observable(entity.ObjectType);
-                                    myself.DocEntry = ko.observable(entity.DocEntry);
-                                    myself.DocNum = ko.observable(entity.DocNum);
-                                    myself.BaseEntry = ko.observable(entity.BaseEntry);
-                                    myself.CreateDate = ko.observable(entity.CreateDate);
-                                    myself.Amount = ko.observable(entity.Amount);
-                                    myself.OpenCollAmount = ko.observable(entity.OpenCollAmount);
-                                    myself.Creator = ko.observable(entity.Creator);
-                                    myself.Remarks = ko.observable(entity.Remarks);
-                                },
-                                searchCriteria: {
-                                    LoadChildren: "NoLoad",
-                                    Conditions: conds
-                                },
-                                selectedCallBack: function (selectedDatas) {
-                                    selectedDatas.forEach(function (selectedData) {
-                                        console.log(selectedData);
-                                        var amount = 0;
-                                        if (self.ReimbursementRequest.ReimbursementAmount() <= selectedData.OpenCollAmount && self.ReimbursementRequest.ReimbursementRequestPrepaymentLines().length === 0) {
-                                            amount = self.ReimbursementRequest.ReimbursementAmount();
-                                        } else {
-                                            if (self.sum.costAmountTotal() - self.sum.writeOffPrepaymentTotal() > selectedData.OpenCollAmount) {
-                                                amount = selectedData.OpenCollAmount;
-                                            } else if (self.sum.costAmountTotal() - self.sum.writeOffPrepaymentTotal() <= selectedData.OpenCollAmount) {
-                                                amount = (self.sum.costAmountTotal() - self.sum.writeOffPrepaymentTotal()).Digits2();
-                                            }
-                                        }
-                                        self.ReimbursementRequestLineGridView4.addRow({
-                                            DocEntry: self.ReimbursementRequest.DocEntry(),
-                                            LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestPrepaymentLines().concat(DeleteDataList4)),
-                                            VisibleOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestPrepaymentLines().concat(DeleteDataList4)),
-                                            BaseType: selectedData.ObjectType,
-                                            BaseEntry: selectedData.DocEntry,
-                                            BaseNum: selectedData.DocNum,
-                                            TotalAmount: selectedData.Amount,
-                                            OpenAmount: selectedData.OpenCollAmount,
-                                            Amount: amount,
-                                            PrepaymentDate: selectedData.CreateDate,
-                                            PrepaymentReason: selectedData.Remarks,
-                                            UIStatus: "New"
-                                        }, false, {
-                                            AmountChanged: function (line, newValue, arg2, arg3, arg4) {
-                                                if (line.OpenAmount() < newValue) {
-                                                    app.message("本次冲预付款金额不能大于未清的金额");
-                                                    line.Amount(line.AmountOldValue);
-                                                    return false;
-                                                }
-                                                console.log(newValue);
-                                                return true;
-                                            }
-                                        });
-                                    });
-                                },
-                                noSelectedValueCallBack: function () {
-                                    //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                    //    line.InvCompanyId(null);
-                                    //    line.InvCompanyName(null);
-                                    //}
-                                }
-                            };
-                            Common.ChooseFormList.show(app, args);
 
-                        } catch (e) {
-                            app.message(e);
+                        //记账公司和收款公司都相同时才能调出需冲销的预付款单”
+                        var handlingMethod = function (result) {
+                            if (result) {
+                                try {
+                                    var InvCompanyId = self.ReimbursementRequest.InvCompanyId();
+                                    var BPCode = self.ReimbursementRequest.BPCode();
+                                    var conds = [
+                                        { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: InvCompanyId, Relationship: "AND" },
+                                        { FieldName: "BPCode", Operation: "EQUAL", ConditionValue: BPCode, Relationship: "AND" },
+                                        { FieldName: "Canceled", Operation: "NOT_EQUAL", ConditionValue: "Y", Relationship: "AND" },
+                                    ];
+                                    var args = {
+                                        url: "api/PePrePayment/GetOpenPrepayList",
+                                        isSingle: false,
+                                        title: "未清的预付款单",
+                                        searchField: "预付款单号(财务)",
+                                        primaryKey: "DocEntry",
+                                        init: {
+                                            fields: [
+                                                { name: "BaseEntry", description: "预付款申请单编号", width: 120 },
+                                                { name: "DocNum", description: "预付款单号(财务)", width: 120 },
+                                                { name: "CreateDate", description: "付款日期", width: 80 },
+                                                { name: "Amount", description: "预付款金额", width: 100 },
+                                                { name: "OpenCollAmount", description: "未核销金额", width: 100 },
+                                                { name: "Creator", description: "创建人", width: 60 },
+                                                { name: "Remarks", description: "付款用途", width: 100 },
+                                            ]
+                                        },
+                                        model: function (entity) {
+                                            var myself = this;
+                                            myself.Choosed = ko.observable(false);
+                                            myself.ObjectType = ko.observable(entity.ObjectType);
+                                            myself.DocEntry = ko.observable(entity.DocEntry);
+                                            myself.DocNum = ko.observable(entity.DocNum);
+                                            myself.BaseEntry = ko.observable(entity.BaseEntry);
+                                            myself.CreateDate = ko.observable(entity.CreateDate);
+                                            myself.Amount = ko.observable(entity.Amount);
+                                            myself.OpenCollAmount = ko.observable(entity.OpenCollAmount);
+                                            myself.Creator = ko.observable(entity.Creator);
+                                            myself.Remarks = ko.observable(entity.Remarks);
+                                        },
+                                        searchCriteria: {
+                                            LoadChildren: "NoLoad",
+                                            Conditions: conds
+                                        },
+                                        selectedCallBack: function (selectedDatas) {
+                                            selectedDatas.forEach(function (selectedData) {
+                                                console.log(selectedData);
+                                                var amount = 0;
+                                                if (self.ReimbursementRequest.ReimbursementAmount() <= selectedData.OpenCollAmount && self.ReimbursementRequest.ReimbursementRequestPrepaymentLines().length === 0) {
+                                                    amount = self.ReimbursementRequest.ReimbursementAmount();
+                                                } else {
+                                                    if (self.sum.costAmountTotal() - self.sum.writeOffPrepaymentTotal() > selectedData.OpenCollAmount) {
+                                                        amount = selectedData.OpenCollAmount;
+                                                    } else if (self.sum.costAmountTotal() - self.sum.writeOffPrepaymentTotal() <= selectedData.OpenCollAmount) {
+                                                        amount = (self.sum.costAmountTotal() - self.sum.writeOffPrepaymentTotal()).Digits2();
+                                                    }
+                                                }
+                                                self.ReimbursementRequestLineGridView4.addRow({
+                                                    DocEntry: self.ReimbursementRequest.DocEntry(),
+                                                    LineNum: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestPrepaymentLines().concat(DeleteDataList4)),
+                                                    VisibleOrder: Common.Utilities.GetNextLineNum(self.ReimbursementRequest.ReimbursementRequestPrepaymentLines().concat(DeleteDataList4)),
+                                                    BaseType: selectedData.ObjectType,
+                                                    BaseEntry: selectedData.DocEntry,
+                                                    BaseNum: selectedData.DocNum,
+                                                    TotalAmount: selectedData.Amount,
+                                                    OpenAmount: selectedData.OpenCollAmount,
+                                                    Amount: amount,
+                                                    PrepaymentDate: selectedData.CreateDate,
+                                                    PrepaymentReason: selectedData.Remarks,
+                                                    UIStatus: "New"
+                                                }, false, {
+                                                    AmountChanged: function (line, newValue, arg2, arg3, arg4) {
+                                                        if (line.OpenAmount() < newValue) {
+                                                            app.message("本次冲预付款金额不能大于未清的金额");
+                                                            line.Amount(line.AmountOldValue);
+                                                            return false;
+                                                        }
+                                                        console.log(newValue);
+                                                        return true;
+                                                    }
+                                                });
+                                            });
+                                        },
+                                        noSelectedValueCallBack: function () {
+                                            //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
+                                            //    line.InvCompanyId(null);
+                                            //    line.InvCompanyName(null);
+                                            //}
+                                        }
+                                    };
+                                    Common.ChooseFormList.show(app, args);
+
+                                } catch (e) {
+                                    app.message(e);
+                                }
+                            }
                         }
+                        app.message("温馨提示：记账公司和收款公司都与预付款单上信息相同时，才能调出需冲销的预付款单！", "YesNo", handlingMethod);
+                        
                     };
 
                     //删除行
