@@ -80,6 +80,7 @@ define(['Enumerator', 'BankAccountModel'],
                             app.loading(false);
                             return;
                         }
+                        console.log(self.BankAccount.AccountCode());
                         Common.Utilities.upload("/api/BankAccount/ImportEXCEL", files[0], "bankEntity", ko.toJSON(self.BankAccount), function (res) {
                             if (res.RecordCount >= 1) {
                                 app.message("导入成功，登陆用友系统，检查数据是否同步");

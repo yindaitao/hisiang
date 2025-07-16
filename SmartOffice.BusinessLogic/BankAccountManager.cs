@@ -65,7 +65,8 @@ namespace SmartOffice.BusinessLogic
                             || (accountCode == "100206" && InvCompany == "26")  //宁波银行（人民币）(100206)   上海
                             || (accountCode == "100204" && InvCompany == "39")  //宁波银行（人民币）(100204)   恺韦翔
                             || (accountCode == "100201" && InvCompany == "39") //建设银行（人民币）(100201)   恺韦翔
-                            || (accountCode == "100202" && InvCompany == "127") //宁波银行（人民币）(100202) 北京西恩嘉  015
+                            || (accountCode == "100201" && InvCompany == "127") //宁波银行（人民币）(100201) 北京西恩嘉  015
+                            || (accountCode == "100202" && InvCompany == "127") //宁波银行（美元）(100202) 北京西恩嘉  015
                             )
                         {
                             //前五行不解析，直接跳过
@@ -155,7 +156,7 @@ namespace SmartOffice.BusinessLogic
                         #endregion
 
                         #region 交通银行---人民币、美元、欧元
-                        if ((accountCode == "100201" && InvCompany != "30")//人民币 海翔，思捷,武汉 咨询--交通银行8861(100201)，上海--交行人民广场支行(100201)   竟成 -- 交行人民币（100201）
+                        if ((accountCode == "100201" && InvCompany != "30" && InvCompany != "39" && InvCompany != "127")//人民币 海翔，思捷,武汉 咨询--交通银行8861(100201)，上海--交行人民广场支行(100201)   竟成 -- 交行人民币（100201）
                             || (accountCode == "100202" && InvCompany != "30" && InvCompany != "26" && InvCompany != "114")//美元  海翔，思捷,武汉
                             || (accountCode == "100205" && InvCompany == "27")// 广州 交行（人民币）(100205)
                             || (accountCode == "100207" && InvCompany == "39")// 恺韦翔 工行(100207)
@@ -407,7 +408,7 @@ namespace SmartOffice.BusinessLogic
                         }
                         #endregion
                         #region 工行（人民币）(100201) 嘉恒翔
-                        if (accountCode == "100201" && InvCompany == "30" && InvCompany != "114")
+                        if (accountCode == "100201" && InvCompany == "30" && InvCompany != "114" && InvCompany != "127")
                         {
                             #region 2021年6月16日 刘睿 找到第一行是日期的 再解析
                             //前两行不解析，直接跳过
@@ -636,6 +637,7 @@ namespace SmartOffice.BusinessLogic
             Logger.Writer("导入信息");
             Logger.Writer(Newtonsoft.Json.JsonConvert.SerializeObject(entity));
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(entity);
+            Logger.Writer("json   " + json);
             var ediurl = ConfigurationManager.AppSettings["EDI-U8"];
             var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(ediurl + "/api/BankAccount/CreateBankAccount", json, "application/json", true);
             var res = Newtonsoft.Json.JsonConvert.DeserializeObject<WebApiResponse>(resultJson);

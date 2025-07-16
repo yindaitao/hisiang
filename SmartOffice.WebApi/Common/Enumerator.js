@@ -4,6 +4,9 @@ var Enumerator = {
 
     //银行及科目
     emAccountCode: ko.observableArray([
+        { Code: "NBCNYXEJ", Value: "100201", Name: "北京西恩嘉 宁波银行（人民币）(100201)" },
+        { Code: "NBUSDXEJ", Value: "100202", Name: "北京西恩嘉 宁波银行（美元）(100202)" },
+
         { Code: "NBCNY", Value: "100210", Name: "海翔 宁波银行（人民币）(100210)" },
         { Code: "NBCNYJHX", Value: "100202", Name: "嘉恒翔 宁波银行（人民币）(100202)" },
         { Code: "NBCNYJC", Value: "100202", Name: "竟成 宁波银行（人民币）(100202)" },

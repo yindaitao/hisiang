@@ -27,7 +27,6 @@ namespace SmartOffice.EDI.U8
             {
 
                 Logger.Writer(Newtonsoft.Json.JsonConvert.SerializeObject(bankAccount).ToString());
-                Logger.Writer(MagicBox.Common.ConvertEx.GetEnumValue(bankAccount.AccountCode).ToString());
                 var cur = String.Empty;
                 if (bankAccount.InvCompanyId == "114")
                 {

@@ -79,6 +79,13 @@ namespace SmartOffice
         /// </summary>
         public enum emAccountCode
         {
+            [Value("100201")]
+            [Description("北京西恩嘉 宁波银行（人民币）(100201)")]
+            NBCNYXEJ,
+
+            [Value("100202")]
+            [Description("北京西恩嘉 宁波银行（美元）(100202)")]
+            NBUSDXEJ,
 
             [Value("100210")]
             [Description("海翔 宁波银行（人民币）(100210)")]

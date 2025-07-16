@@ -89,6 +89,7 @@ namespace SmartOffice.Controllers
                 string fileName = UploadController.urlconvertor(file.LocalFileName);
 
                 var manager = new BankAccountManager();
+                
                 var result = manager.ParserExcelData(file.LocalFileName, bankAccount);
                 return new WebApiResponse()
                 {
