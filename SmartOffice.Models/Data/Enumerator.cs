@@ -1882,6 +1882,10 @@ namespace SmartOffice
             [Value("AdvanceReceive")]
             [Description("预收款单")]
             AdvanceReceive,
+
+            [Value("AccountsPayable")]
+            [Description("应付款单")]
+            AccountsPayable,
         }
         /// <summary>
         /// 凭证属性

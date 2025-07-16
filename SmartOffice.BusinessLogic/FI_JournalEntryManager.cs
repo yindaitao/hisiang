@@ -58,6 +58,9 @@ namespace SmartOffice.BusinessLogic
                         case "AdvanceReceive"://预收款
                             strPName = "[P_CreateJE_AdvanceReceive]";
                             break;
+                        case "AccountsPayable"://应付款
+                            strPName = "[P_CreateJE_AccountsPayable]";
+                            break;
                         default:
                             throw new Exception("单据类型未设置财务模板");
                     }
