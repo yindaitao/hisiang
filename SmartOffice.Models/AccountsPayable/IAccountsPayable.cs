@@ -81,6 +81,14 @@ namespace SmartOffice.Models
         /// </summary>
         System.String InvCompanyName { get; set; }
 
+
+        /// <summary>
+        /// 是否记账
+        /// </summary>
+        Enumerator.emYesOrNo IsJE { get; set; }
+
+        /// <summary>
+
         #endregion
         #region Collection
 

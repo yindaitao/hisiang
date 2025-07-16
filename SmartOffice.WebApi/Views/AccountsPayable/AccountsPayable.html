@@ -19,6 +19,8 @@
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:newEvent,enable:isSave()===false">添加</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:cancelEvent,enable:isSave()===false">作废</button>
                                 <button type="button" class="btn btn-default btn-sm" data-bind="click:saveEvent ,enable:isSave">保 存</button>
+                                <!--<button type="button" class="btn btn-default btn-sm" data-bind="text:AccountsPayable.IsJE()==='Yes'?'凭证':'记账',click:jouranlAccountEvent"></button>-->
+                                <button type="button" class="btn btn-default btn-sm" data-bind="text:'记账',click:jouranlAccountEvent"></button>
                                 <!-- /ko -->
                             </div>
                             <div class="col-sm-6 text-right">

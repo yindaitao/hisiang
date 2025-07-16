@@ -4,11 +4,13 @@
     paths: {
         Enumerator: "Common/Enumerator",
         AccountsPayableModel: "Views/Models/AccountsPayableModel",
-        WriteOffForAccountsPayableModel: "Views/Models/WriteOffForAccountsPayableModel"
+        WriteOffForAccountsPayableModel: "Views/Models/WriteOffForAccountsPayableModel",
+        JournalEntryViewModel: "Views/JournalEntry/JournalEntryViewModel",
+        FI_JournalEntry_ViewViewModel: "Views/FI_JournalEntry/FI_JournalEntry_ViewViewModel"
     },
 });
-define(['Enumerator', 'AccountsPayableModel', 'WriteOffForAccountsPayableModel'],
-    function (Enumerator, AccountsPayableModel, WriteOffForAccountsPayableModel) {
+define(['Enumerator', 'AccountsPayableModel', 'WriteOffForAccountsPayableModel','FI_JournalEntry_ViewViewModel'],
+    function (Enumerator, AccountsPayableModel, WriteOffForAccountsPayableModel, FI_JournalEntry_ViewViewModel) {
         var AccountsPayableViewModel = function (app, options) {
             var self = this;
 
@@ -654,6 +656,100 @@ define(['Enumerator', 'AccountsPayableModel', 'WriteOffForAccountsPayableModel']
                 }
 
             }
+
+
+            //财务记账
+            self.jouranlAccountEvent = function () {
+                try {
+                    if (self.isSave()) {
+                        //自动保存
+                        self.saveEvent(null, null, selectJE);
+                    }
+                    else {
+                        selectJE();
+                    }
+
+                } catch (e) {
+                    app.message(e);
+                }
+            };
+
+            //选择凭证模板
+            var selectJE = function () {
+                if (self.AccountsPayable.IsJE() === 'Yes') {
+                    var args = {
+                        modelForm: true,
+                        app: app,
+                        Method: "Search",
+                        BusinessObjectName: "FI_JournalEntry_View",
+                        BusinessObjectType: FI_JournalEntry_ViewViewModel,
+                        html: "Views/FI_JournalEntry/FI_JournalEntry_View.html",
+                        Models: null,
+                        baseOrder: self.AccountsPayable,
+                        baseTemplate: null,
+                        callback: function (value) {
+                            dataloading(value);
+                        }
+                    };
+                    Common.Utilities.show(args);
+                    return;
+                }
+
+                var conds = [
+                    { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'AccountsPayable', Relationship: "AND" },
+                    { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.AccountsPayable.InvCompanyId(), Relationship: "AND" },//记账公司
+
+                ];
+                var args = {
+                    url: "api/V_FI_FinModel/GetRecords",
+                    isSingle: true,
+                    title: "分录配置",
+                    searchField: "模板名称",
+                    primaryKey: "TempName",
+                    init: {
+                        fields: [
+                            { name: "DocEntry", description: "模板编号", width: 100 },
+                            { name: "TempName", description: "模板名称", width: 250 },
+                        ]
+                    },
+                    model: function (entity) {
+                        var myself = this;
+                        myself.Choosed = ko.observable(false);
+                        myself.DocEntry = ko.observable(entity.DocEntry);
+                        myself.TempName = ko.observable(entity.TempName);
+                        myself.PostingByName = ko.observable(entity.PostingByName);
+                        myself.AbstractView = ko.observable(entity.AbstractView);
+                        myself.ActName = ko.observable(entity.ActName);
+                    },
+                    searchCriteria: {
+                        LoadChildren: "NoLoad",
+                        Conditions: conds,
+                    },
+                    selectedCallBack: function (selectedData) {
+                        app.loading(true);
+                        var args = {
+                            modelForm: true,
+                            app: app,
+                            Method: "Search",
+                            BusinessObjectName: "FI_JournalEntry_View",
+                            BusinessObjectType: FI_JournalEntry_ViewViewModel,
+                            html: "Views/FI_JournalEntry/FI_JournalEntry_View.html",
+                            Models: null,
+                            baseOrder: self.AccountsPayable,
+                            baseTemplate: selectedData,
+                            callback: function (value) {
+                                dataloading(value);
+                            }
+                        };
+                        Common.Utilities.show(args);
+                    },
+                    noSelectedValueCallBack: function () {
+                        
+                    }
+                };
+                Common.ChooseFormList.show(app, args);
+            }
+
         };
 
         return AccountsPayableViewModel;
