@@ -468,6 +468,19 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
 
                 //完结事件(完结处理)
                 self.finalEvent = function () {
+                    //报销单如果是“无需支付”的，点“完结”的时候增加一个提示“此报销单尚未记账，完结后将无法记账”
+                    if (self.Reimbursement.PayType() == "NoPayment") {
+                        app.message("此报销单尚未记账，完结后将无法记账，是否继续完结？", "YesNo", function (result) {
+                            if (result) {
+                                final();
+                            }
+                        });
+                    }
+                    else {
+                        final();
+                    }
+                };
+                var final = function () {
                     try {
                         app.message("确认要完结此数据？", "YesNo", function (result) {
                             if (result) {
@@ -539,8 +552,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                     } catch (e) {
                         app.message(e);
                     }
-                };
-
+                }
                 //保存事件
                 self.saveEvent = function (myself, event, callback) {
                     try {
