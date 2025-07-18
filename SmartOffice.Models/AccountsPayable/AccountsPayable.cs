@@ -301,6 +301,16 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 财务凭证号
+        /// </summary>
+        [PropertyMapping(FieldName = "JournalEntry", DbType = typeof(String))]
+        public System.String JournalEntry
+        {
+            get { return this.GetPropertyValue<System.String>("JournalEntry"); }
+            set { this.SetPropertyValue<System.String>("JournalEntry", value); }
+        }
+
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

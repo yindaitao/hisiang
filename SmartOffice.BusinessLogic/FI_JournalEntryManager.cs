@@ -542,6 +542,18 @@ namespace SmartOffice.BusinessLogic
                         var res_Save_Col = parser.Save<Collection>(Col_Molde);
                         if (!res_Save_Col.ResultFlag) throw new Exception(res_Save_Col.ResultMessage);
                         break;
+                    case "AccountsPayable"://应付款记录
+                        var result_Account = parser.Search<AccountsPayable>(cri);
+                        if (!result_Account.ResultFlag)
+                        {
+                            throw new Exception("无此单据！");
+                        }
+                        var result_Account_Molde = result_Account.BusinessObjects.FirstOrDefault();
+                        result_Account_Molde.IsJE = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                        result_Account_Molde.JournalEntry = entity.DocEntry.ToString();
+                        var res_Save_Account = parser.Save<AccountsPayable>(result_Account_Molde);
+                        if (!res_Save_Account.ResultFlag) throw new Exception(res_Save_Account.ResultMessage);
+                        break;
                 }
                 #endregion
 

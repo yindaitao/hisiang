@@ -89,6 +89,11 @@ namespace SmartOffice.Models
 
         /// <summary>
 
+        /// <summary>
+        /// 财务凭证号
+        /// </summary>
+        System.String JournalEntry { get; set; }
+
         #endregion
         #region Collection
 

@@ -445,6 +445,22 @@ define([], function () {
 				}
 			}, self.IsJE);
 
+
+			//财务凭证号
+			self.JournalEntry = ko.observable(entity.JournalEntry);
+			self.JournalEntry.subscribe(function (oldValue) {
+				//todo
+			}, self.JournalEntry, "beforeChange");
+			self.JournalEntry.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.JournalEntry);
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {
