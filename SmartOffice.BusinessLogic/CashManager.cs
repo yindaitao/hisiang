@@ -1943,6 +1943,20 @@ namespace SmartOffice.BusinessLogic
                 collection.EmployeePersonId = Entity.EmployeePersonId;
                 collection.EmployeePersonName = Entity.EmployeePersonName;
 
+                #region 如果付款单主表填写了发票信息，生成的收款单  默认勾选是否记销项税，发票信息直接带出
+                if (Entity.Invoice == MagicBox.Core.Data.Enumerator.emYesOrNo.Yes)
+                {
+                    collection.Invoice = MagicBox.Core.Data.Enumerator.emYesOrNo.Yes;
+                    collection.VatCode = Entity.VatCode;
+                    collection.VatName = Entity.VatName;
+                    collection.VatRate = Entity.VatRate;
+                    collection.InvoiceDate = Entity.InvoiceDate;
+                    collection.InvoiceNo = Entity.InvoiceNo;
+                    collection.InvoiceQty = Entity.InvoiceQty;
+                    collection.AmountVat = Math.Round((decimal)(collection.Amount - collection.Amount / (1 + Entity.VatRate)), 2);
+                }
+                #endregion
+
                 var cm = new CollectionManager();
                 return cm.Save(collection, currentUserId, parser);
             }
