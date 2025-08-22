@@ -1382,6 +1382,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                                 { name: "OpenCollAmount", description: "未核销金额", width: 100 },
                                                 { name: "Creator", description: "创建人", width: 60 },
                                                 { name: "Remarks", description: "付款用途", width: 100 },
+                                                { name: "VoucherNo", description: "凭证号", width: 60 },
+                                                { name: "OtherTip", description: "其他提示", width: 100 },
                                             ]
                                         },
                                         model: function (entity) {
@@ -1396,6 +1398,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                             myself.OpenCollAmount = ko.observable(entity.OpenCollAmount);
                                             myself.Creator = ko.observable(entity.Creator);
                                             myself.Remarks = ko.observable(entity.Remarks);
+                                            myself.VoucherNo = ko.observable(entity.VoucherNo);
+                                            myself.OtherTip = ko.observable(entity.OtherTip);
                                         },
                                         searchCriteria: {
                                             LoadChildren: "NoLoad",
@@ -1425,7 +1429,8 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                                     OpenAmount: selectedData.OpenCollAmount,
                                                     Amount: amount,
                                                     PrepaymentDate: selectedData.CreateDate,
-                                                    PrepaymentReason: selectedData.Remarks,
+                                                    PrepaymentReason: selectedData.OtherTip,
+                                                    BaseVoucherNo: selectedData.VoucherNo,
                                                     UIStatus: "New"
                                                 }, false, {
                                                     AmountChanged: function (line, newValue, arg2, arg3, arg4) {
