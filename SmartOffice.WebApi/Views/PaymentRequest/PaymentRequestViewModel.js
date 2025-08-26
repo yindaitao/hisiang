@@ -464,6 +464,12 @@ define(['Enumerator', 'PaymentRequestModel'],
                                         isNull1 = true;
                                         return false;
                                     }
+
+                                    if (self.PaymentRequest.InvCompanyName() !== data.InvoiceTitle()) {
+                                        app.message("费用明细,第" + (index + 1) + "行，发票抬头与记账公司不一致，请检查！");
+                                        isNull = true;
+                                        return false;
+                                    }
                                     //if (Common.Utilities.isEmpty(data.VatCode()) === false && data.VatCode() !== "22") {
                                     //    if (Common.Utilities.isEmpty(data.InvoiceCode())) {
                                     //        app.message("费用明细,第" + (index + 1) + "行，请填写发票代码");

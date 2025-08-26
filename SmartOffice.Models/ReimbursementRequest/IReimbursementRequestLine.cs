@@ -96,6 +96,11 @@ namespace SmartOffice.Models
         /// </summary>
         System.String Imgs { get; set; }
 
+        /// <summary>
+        /// 发票抬头
+        /// </summary>
+        System.String InvoiceTitle { get; set; }
+
         #endregion
         #region Collection
 

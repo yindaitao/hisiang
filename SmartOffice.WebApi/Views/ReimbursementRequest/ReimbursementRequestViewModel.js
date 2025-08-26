@@ -855,6 +855,12 @@ define(['Enumerator', 'ReimbursementRequestModel'],
                                         }
                                     }
                                 }
+                                if (self.ReimbursementRequest.InvCompanyName() !== data.InvoiceTitle()) {
+                                    app.message("费用明细,第" + (index + 1) + "行，发票抬头与记账公司不一致，请检查！");
+                                    isNull = true;
+                                    return false;
+                                }
+
                             });
                             if (isNull) {
                                 return false;

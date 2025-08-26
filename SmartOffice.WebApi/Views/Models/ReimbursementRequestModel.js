@@ -429,6 +429,22 @@ define([], function () {
 				}
 			}, self.AssetName);
 
+
+			//发票抬头
+			self.InvoiceTitle = ko.observable(entity.InvoiceTitle);
+			self.InvoiceTitle.subscribe(function (oldValue) {
+				//todo
+			}, self.InvoiceTitle, "beforeChange");
+			self.InvoiceTitle.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.InvoiceTitle);
+
 			//UI状态
 			self.UIStatus = ko.observable(entity.UIStatus);
             self.UIStatus.subscribe(function (oldValue) {

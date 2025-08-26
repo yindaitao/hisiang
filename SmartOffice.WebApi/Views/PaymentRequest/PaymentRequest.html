@@ -492,6 +492,7 @@
                                                                 <th width="60">税额</th>
                                                                 <th width="90">发票代码</th>
                                                                 <th width="90">发票号码</th>
+                                                                <th width="150">发票抬头</th>
                                                                 <th width="100">备注</th>
                                                                 <th width="40">张数</th>
                                                                 <td width="40">币种</td>
@@ -578,6 +579,9 @@
                                                                 </td>
                                                                 <td width="90">
                                                                     <input type="text" class="input-xs" data-bind="value:InvoiceNo,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.PaymentRequest.IsWaitInvoice() !== 'Yes') || ($parent.PaymentRequest.IsWaitInvoice() === 'Yes')" />
+                                                                </td>
+                                                                <td width="90">
+                                                                    <input type="text" class="input-xs" data-bind="value:InvoiceTitle,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.PaymentRequest.IsWaitInvoice() !== 'Yes') || ($parent.PaymentRequest.IsWaitInvoice() === 'Yes')" />
                                                                 </td>
                                                                 <td width="100">
                                                                     <input type="text" class="input-xs" data-bind="value:Remarks,valueUpdate:'afterkeydown',enable:($parent.OrderDisable()===false && $parent.PaymentRequest.IsWaitInvoice() !== 'Yes') || ($parent.PaymentRequest.IsWaitInvoice() === 'Yes')" />

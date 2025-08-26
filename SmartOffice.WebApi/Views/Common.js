@@ -77,6 +77,10 @@ Common.BusinessLogic = new function () {
                 line.InvoiceCode(invoice.InvoiceCode);
                 line.InvoiceNo(invoice.InvoiceNo);
                 line.InvoiceDate(invoice.InvoiceDate);
+                if (line.ObjectType() == "ReimbursementRequest" || line.ObjectType() == "PaymentRequest") {
+                    line.InvoiceTitle(invoice.VendorName);
+                }
+              
                 //发票费用名称不为空，截取费用名称
                 console.log(invoice.InvoiceDetail[0].Item);
                 if (!Common.Utilities.isEmpty(invoice.InvoiceDetail[0].Item)) {

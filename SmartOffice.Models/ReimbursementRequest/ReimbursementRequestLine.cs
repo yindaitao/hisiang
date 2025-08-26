@@ -298,6 +298,16 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 发票抬头
+        /// </summary>
+        [PropertyMapping(FieldName = "InvoiceTitle", DbType = typeof(String))]
+        public System.String InvoiceTitle
+        {
+            get { return this.GetPropertyValue<System.String>("InvoiceTitle"); }
+            set { this.SetPropertyValue<System.String>("InvoiceTitle", value); }
+        }
+
+        /// <summary>
         /// UI状态
         /// </summary>
         [Newtonsoft.Json.JsonConverter(typeof(MagicBox.Common.JSONConverter.CustomEnumConverter))]

@@ -85,10 +85,15 @@ namespace SmartOffice.Models
         /// 图片路径
         /// </summary>
         System.String  Imgs { get; set; }
-        
+
+        /// <summary>
+        /// 发票抬头
+        /// </summary>
+        System.String InvoiceTitle { get; set; }
+
         #endregion
         #region Collection
-		
+
         #endregion
     }
 }

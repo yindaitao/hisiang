@@ -276,7 +276,17 @@ namespace SmartOffice.Models
             get { return this.GetPropertyValue<System.String>("Imgs"); }
             set { this.SetPropertyValue<System.String>("Imgs", value); }
         }
-        
+
+        /// <summary>
+        /// 发票抬头
+        /// </summary>
+        [PropertyMapping(FieldName = "InvoiceTitle", DbType = typeof(String))]
+        public System.String InvoiceTitle
+        {
+            get { return this.GetPropertyValue<System.String>("InvoiceTitle"); }
+            set { this.SetPropertyValue<System.String>("InvoiceTitle", value); }
+        }
+
         /// <summary>
         /// UI状态
         /// </summary>
