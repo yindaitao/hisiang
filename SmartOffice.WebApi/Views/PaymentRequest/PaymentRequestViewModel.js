@@ -465,7 +465,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                         return false;
                                     }
 
-                                    if (self.PaymentRequest.InvCompanyName() !== data.InvoiceTitle()) {
+                                    if (self.PaymentRequest.InvCompanyName() !== data.InvoiceTitle() && data.VatName()!=="不开发票") {
                                         app.message("费用明细,第" + (index + 1) + "行，发票抬头与记账公司不一致，请检查！");
                                         isNull = true;
                                         return false;
