@@ -229,6 +229,11 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                 app.message("如果有往来科目，必须选择表头的科目");
                                 return false;
                             }
+                            //如果科目代码不是函数公式f(x),验证金额公式必填
+                            if (line[i].ActCode() != 'f(x)' && Common.Utilities.isEmpty(line[i].AmountView())) {
+                                app.message("第" + line[i].VisibleOrder()+"金额不允许为空，请先选择金额公式！");
+                                return false;
+                            }
                         }
                         //报销单必须先择应付科目
                         if (self.FI_FinModel.BaseType() === 'Reimbursement' || self.FI_FinModel.BaseType() === 'BusinessTravel') {
@@ -689,7 +694,8 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                             var conds = [
                                 { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "OR", BracketOpenNum: 1 },
                                 { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'AllObject', Relationship: "AND", BracketCloseNum: 1 },
-                                { FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Pb', Relationship: "OR" },
+                                { FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Pb', Relationship: "AND" },
+                                { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: 'N', Relationship: "AND" },
                             ];
                             if (conditions) {
                                 conds = conditions;
@@ -1150,6 +1156,7 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                     { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: self.FI_FinModel.BaseType(), Relationship: "OR", BracketOpenNum: 1 },
                                     { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'AllObject', Relationship: "AND", BracketCloseNum: 1 },
                                     { FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Pb', Relationship: "AND" },
+                                    { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: 'N', Relationship: "AND" }
                                     //{ FieldName: "FxType", Operation: "EQUAL", ConditionValue: 'Pb', Relationship: "OR", BracketOpenNum: 1 },
                                     //{ FieldName: "FxType", Operation: "EQUAL", ConditionValue: self.BaseType(), Relationship: "AND", BracketCloseNum: 1 },
                                 ];
@@ -1185,8 +1192,9 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                     },
                                     selectedCallBack: function (selectedDatas) {
                                         selectedDatas.forEach(function (selectedData) {
-                                            line.AbstractView((Common.Utilities.isEmpty(line.AbstractForm()) ? '' : line.AbstractForm() + ',') + selectedData.FxCode );
-                                            line.AbstractForm((Common.Utilities.isEmpty(line.AbstractForm()) ? '' : line.AbstractForm() + ',') + selectedData.FxCode );
+                                            line.AbstractView((Common.Utilities.isEmpty(line.AbstractForm()) ? '' : line.AbstractForm() + ',') + selectedData.FxCode);
+                                            line.AbstractForm((Common.Utilities.isEmpty(line.AbstractForm()) ? '' : line.AbstractForm() + ',') + selectedData.FxCode);//用于后台函数调用
+                                            line.LineRef1((Common.Utilities.isEmpty(line.LineRef1()) ? '' : line.LineRef1() + ',') + selectedData.FxName);//用于前台展示
                                             line.Abstract('f(x)');
                                         });
                                     },
@@ -1532,9 +1540,9 @@ define(['Enumerator', 'FI_FinModelModel', 'ContractViewModel'],
                                         line.Amount('f(x)');
                                     },
                                     noSelectedValueCallBack: function () {
-                                        line.AmountView(null);
-                                        line.AmountForm(null);
-                                        line.Amount(null);
+                                        //line.AmountView(null);
+                                        //line.AmountForm(null);
+                                        //line.Amount(null);
                                     }
                                 };
                                 Common.ChooseFormList.show(app, args);
