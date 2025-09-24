@@ -33,6 +33,9 @@ define(['Enumerator', 'DepreclationModel'],
             //当前月份
             self.currentYearMonth = ko.observable();
 
+            //折旧总额
+            self.DepreciationTotalAmount = ko.observable(0);
+
             //有需要保存的数据
             self.isSave = ko.observable(false);
 
@@ -215,6 +218,7 @@ define(['Enumerator', 'DepreclationModel'],
                     try {
                         var conds = [];
                         self.Conditions = [];
+                   
                         if (!Common.Utilities.isEmpty(fieldValue)) {
                             if (Common.Utilities.isEmpty(columnName.Code)) {
                                 app.message("请选择查询依据的字段名称");
@@ -247,6 +251,7 @@ define(['Enumerator', 'DepreclationModel'],
                             url: "api/View_Depreclation/GetRecords",
                             model: myModel.Depreclation,
                             models: self.DepreclationList,
+                            async: false,
                             data: {
                                 LoadChildren: "NoLoad",
                                 Conditions: conds,
@@ -255,10 +260,21 @@ define(['Enumerator', 'DepreclationModel'],
                                 //]
                             }
                         });
+
+                     
+                     
                     } catch (e) {
                         app.message(e);
                     }
                 };
+
+                 //计算折旧总额
+                ko.computed(function () {
+                    self.DepreciationTotalAmount(0);
+                    ko.utils.arrayForEach(self.DepreclationList(), function (line, index) {
+                        self.DepreciationTotalAmount((self.DepreciationTotalAmount() + Common.Convert.ToDouble(line.DepreciationAmount())).Digits2());
+                    });
+                });
 
                 //advancedSearchEvent
                 self.advancedSearchEvent = function (cons) {
