@@ -100,10 +100,6 @@ namespace SmartOffice
             NBCNYJC,
 
             [Value("100206")]
-            [Description("思捷 宁波银行（人民币）(100206)")]
-            NBCNYSJ,
-
-            [Value("100206")]
             [Description("上海 宁波银行（人民币）(100206)")]
             NBCNYSH,
 
@@ -118,10 +114,6 @@ namespace SmartOffice
             [Value("100203")]
             [Description("竟成 宁波银行（美元）(100203)")]
             NBUSDJC,
-
-            [Value("100207")]
-            [Description("思捷 宁波银行（美元）(100207)")]
-            NBUSDSJ,
 
             [Value("100207")]
             [Description("恺韦翔 工商（人民币）(100207)")]
@@ -139,10 +131,6 @@ namespace SmartOffice
             [Description("竟成 宁波银行（欧元）(100204)")]
             NBEURJC,
 
-            [Value("100209")]
-            [Description("思捷 宁波银行（欧元）(100209)")]
-            NBEURSJ,
-
             [Value("100201")]
             [Description("交行（人民币）(100201)(除嘉恒翔)")]
             JTCNY,
@@ -152,36 +140,12 @@ namespace SmartOffice
             JTUSD,
 
             [Value("100205")]
-            [Description("广州 交行（人民币）(100205)")]
-            JTCNYGZ,
-
-            [Value("100206")]
-            [Description("广州 交行（外币）(100206)")]
-            JTUSDGZ,
-
-            [Value("100205")]
             [Description("海翔 交行（欧元）(100205)")]
             JTEUR,
-
-            [Value("100204")]
-            [Description("思捷 交通银行（欧元）(100204)")]
-            JTEURSJ,
-
-            [Value("100205")]
-            [Description("思捷 工行（人民币）(100205)")]
-            GSCNYJSJ,
 
             [Value("100201")]
             [Description("嘉恒翔 工行（人民币）(100201)")]
             GSCNYJHX,
-
-            [Value("100202")]
-            [Description("上海 工行人民广场支行(100202)")]
-            GSCNYSH1,
-
-            [Value("100203")]
-            [Description("上海 工行第一支行(100203)")]
-            GSCNYSH2,
 
             [Value("100201")]
             [Description("恺韦翔 建行（人民币）(100201)")]

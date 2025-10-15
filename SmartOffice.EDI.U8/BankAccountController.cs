@@ -58,9 +58,16 @@ namespace SmartOffice.EDI.U8
                         bd_c = 0;
                         mmoney = line.Debit;
                     }
+                    //恺韦翔记账公司单独给年份赋值
+                    if (bankAccount.InvCompanyId == "39") {
+                        sql += $@"insert into rp_bankrecp(ddate,ccode,csettle,cn_id,bd_c,mmoney,iflag,ibegin,bdelete,mbalance,cexch_name,iyear) 
+                      values('{line.BusinessDate.Value:yyyy-MM-dd}', '{ MagicBox.Common.ConvertEx.GetEnumValue(bankAccount.AccountCode)}', Null, '{line.SerialNum}', {bd_c}, {mmoney}, Null, 2, 0, 0, {(String.IsNullOrEmpty(cur) ? "Null" : cur)},{DateTime.Now.Year})" + "\r\n";
+
+                    }
+                    else { 
                     sql += $@"insert into rp_bankrecp(ddate,ccode,csettle,cn_id,bd_c,mmoney,iflag,ibegin,bdelete,mbalance,cexch_name) 
                       values('{line.BusinessDate.Value:yyyy-MM-dd}', '{ MagicBox.Common.ConvertEx.GetEnumValue(bankAccount.AccountCode)}', Null, '{line.SerialNum}', {bd_c}, {mmoney}, Null, 2, 0, 0, {(String.IsNullOrEmpty(cur) ? "Null" : cur)})" + "\r\n";
-
+                    }
                 }
                 Logger.Writer(sql);
                 try

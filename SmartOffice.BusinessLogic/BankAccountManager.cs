@@ -53,13 +53,10 @@ namespace SmartOffice.BusinessLogic
                         if (accountCode == "100210"//人民币  海翔
                             || (accountCode == "100202" && InvCompany == "30") //宁波银行（人民币）(100202) 嘉恒翔
                             || (accountCode == "100202" && InvCompany == "114") //宁波银行（人民币）(100202) 竟成
-                            || (accountCode == "100206" && InvCompany == "29") //宁波银行（人民币）(100206) 思捷
                             || accountCode == "100211"//美元  海翔
-                            || (accountCode == "100207" && InvCompany == "29")  //宁波银行（美元）(100207)  思捷
                             || (accountCode == "100203" && InvCompany == "30")  //宁波银行（美元）(100203)  嘉恒翔
                             || (accountCode == "100203" && InvCompany == "114")  //宁波银行（美元）(100203)  竟成
                             || (accountCode == "100213" && InvCompany == "9")  //宁波欧元--- 海翔  
-                            || (accountCode == "100209" && InvCompany == "29")  //宁波银行（欧元）(100209)   思捷
                             || (accountCode == "100204" && InvCompany == "30")  //宁波银行（欧元）(100204)   嘉恒翔
                             || (accountCode == "100204" && InvCompany == "114")  //宁波银行（欧元）(100204)   竟成
                             || (accountCode == "100206" && InvCompany == "26")  //宁波银行（人民币）(100206)   上海
@@ -158,12 +155,9 @@ namespace SmartOffice.BusinessLogic
                         #region 交通银行---人民币、美元、欧元
                         if ((accountCode == "100201" && InvCompany != "30" && InvCompany != "39" && InvCompany != "127")//人民币 海翔，思捷,武汉 咨询--交通银行8861(100201)，上海--交行人民广场支行(100201)   竟成 -- 交行人民币（100201）
                             || (accountCode == "100202" && InvCompany != "30" && InvCompany != "26" && InvCompany != "114")//美元  海翔，思捷,武汉
-                            || (accountCode == "100205" && InvCompany == "27")// 广州 交行（人民币）(100205)
                             || (accountCode == "100207" && InvCompany == "39")// 恺韦翔 工行(100207)
-                            || (accountCode == "100206" && InvCompany == "27")//广州 交行（外币）(100206)
                             || (accountCode == "100205" && InvCompany == "9")//欧元 海翔
-                            || (accountCode == "100204" && InvCompany == "29" && InvCompany != "114")//  交通银行（欧元）(100204)  思捷
-                            )
+                              )
                         {
                             //前两行不解析，直接跳过
                             if (row.RowIndex < 3) continue;
@@ -300,105 +294,6 @@ namespace SmartOffice.BusinessLogic
                             ocell = row.Descendants<Cell>().Where(c => c.CellReference == "J" + row.RowIndex).FirstOrDefault();
                             BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
                             impo.Remarks = BaseCode;
-                            #endregion
-                            #region 币种
-                            impo.Currency = entity.Currency;
-                            #endregion
-
-                            #endregion
-                        }
-                        #endregion
-                        #region 工商银行---人民币---思捷
-                        if ((accountCode == "100205" && InvCompany == "29") //工商人民币--- 思捷
-                            )
-                        {
-                            #region 2021年6月16日 刘睿 找到第一行是日期的 再解析
-                            //前两行不解析，直接跳过
-                            //if (row.RowIndex < 5) continue;
-                            var StartCell = row.Descendants<Cell>().Where(c => c.CellReference == "A" + row.RowIndex).FirstOrDefault();
-                            var StartCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, StartCell);
-                            if (StartCode == "日期")
-                            {
-                                flag = true;
-                                continue;
-                            }
-                            if (!flag && row.RowIndex > wsheet.Descendants<Row>().Count())
-                            {
-                                throw new Exception("没有【日期】列");
-                            }
-                            if (!flag)
-                            {
-                                continue;
-                            }
-                            #endregion
-                            #region 解析列数据
-                            var impo = entity.BankAccountLines.New();
-                            impo.LineNum = entity.BankAccountLines.Count();
-                            var rowNum = row.RowIndex.InnerText;
-                            #region 交易日期:Col-A
-                            var ocell = row.Descendants<Cell>().Where(c => c.CellReference == "A" + row.RowIndex).FirstOrDefault();
-                            var BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                            BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                            if (string.IsNullOrEmpty(BaseCode))
-                            {
-                                throw new Exception("【交易日期】不能为空！行号：" + rowNum);
-                            }
-                            DateTime BusDate;
-                            try
-                            {
-                                BusDate = Convert.ToDateTime(BaseCode);
-                            }
-                            catch (Exception)
-                            {
-                                throw new Exception("【交易日期格式不对】要求Excel中日期格式如：2020-06-01 14:11:06！行号：" + rowNum);
-                            }
-                            impo.BusinessDate = BusDate;
-                            #endregion
-                            #region 流水号
-                            ocell = row.Descendants<Cell>().Where(c => c.CellReference == "A" + row.RowIndex).FirstOrDefault();
-                            BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                            if (string.IsNullOrEmpty(BaseCode))
-                            {
-                                throw new Exception("【交易日期】不能为空！行号：" + rowNum);
-                            }
-                            String DocEntry = Convert.ToDateTime(BaseCode).ToString("yyyy-MM-dd hh:mm:ss").Replace("-", "").Replace(":", "").Replace(" ", "");
-                            impo.SerialNum = DocEntry;
-                            #endregion
-                            #region 对方账号:Col-E
-                            ocell = row.Descendants<Cell>().Where(c => c.CellReference == "E" + row.RowIndex).FirstOrDefault();
-                            BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                            impo.OtherAccont = BaseCode;
-                            #endregion
-
-                            #region 对方户名:Col-F
-                            ocell = row.Descendants<Cell>().Where(c => c.CellReference == "F" + row.RowIndex).FirstOrDefault();
-                            BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-
-                            impo.OtherAccontName = BaseCode;
-                            #endregion
-
-                            #region 借方金额:Col-H
-                            ocell = row.Descendants<Cell>().Where(c => c.CellReference == "H" + row.RowIndex).FirstOrDefault();
-                            BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-                            impo.Debit = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
-                            #endregion
-                            #region 贷方金额:Col-I
-                            ocell = row.Descendants<Cell>().Where(c => c.CellReference == "I" + row.RowIndex).FirstOrDefault();
-                            BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-
-                            impo.Credit = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
-                            #endregion
-                            #region 余额:Col-J
-                            ocell = row.Descendants<Cell>().Where(c => c.CellReference == "J" + row.RowIndex).FirstOrDefault();
-                            BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-
-                            impo.Balance = Convert.ToDecimal(string.IsNullOrEmpty(BaseCode) ? "0" : BaseCode);
-                            #endregion
-                            #region 摘要:Col-G
-                            ocell = row.Descendants<Cell>().Where(c => c.CellReference == "G" + row.RowIndex).FirstOrDefault();
-                            BaseCode = OpenXmlUtilities.GetCellValue(doc.WorkbookPart, ocell);
-
-                            impo.AbstractContent = BaseCode;
                             #endregion
                             #region 币种
                             impo.Currency = entity.Currency;
@@ -634,10 +529,10 @@ namespace SmartOffice.BusinessLogic
             if (resultSearch.ResultFlag == false) throw new Exception(resultSearch.ResultMessage);
             var YMMatch = resultSearch.BusinessObjects.Where(a => a.CreateDate.Year == entity.CreateDate.Year && a.CreateDate.Month == entity.CreateDate.Month);
             if (YMMatch.Count() > 0) throw new Exception("EXCEL的数据已导入系统中，无需重复导入");
-            Logger.Writer("导入信息");
-            Logger.Writer(Newtonsoft.Json.JsonConvert.SerializeObject(entity));
+            //Logger.Writer("导入信息");
+            //Logger.Writer(Newtonsoft.Json.JsonConvert.SerializeObject(entity));
             var json = Newtonsoft.Json.JsonConvert.SerializeObject(entity);
-            Logger.Writer("json   " + json);
+            //Logger.Writer("json   " + json);
             var ediurl = ConfigurationManager.AppSettings["EDI-U8"];
             var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(ediurl + "/api/BankAccount/CreateBankAccount", json, "application/json", true);
             var res = Newtonsoft.Json.JsonConvert.DeserializeObject<WebApiResponse>(resultJson);
