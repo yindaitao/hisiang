@@ -157,6 +157,7 @@ namespace SmartOffice.BusinessLogic
                             || (accountCode == "100202" && InvCompany != "30" && InvCompany != "26" && InvCompany != "114")//美元  海翔，思捷,武汉
                             || (accountCode == "100207" && InvCompany == "39")// 恺韦翔 工行(100207)
                             || (accountCode == "100205" && InvCompany == "9")//欧元 海翔
+                            || (accountCode == "100206" && InvCompany == "127") //交通银行（CNY）(100206) 北京西恩嘉  015
                               )
                         {
                             //前两行不解析，直接跳过

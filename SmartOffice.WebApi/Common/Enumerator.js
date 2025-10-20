@@ -6,6 +6,7 @@ var Enumerator = {
     emAccountCode: ko.observableArray([
         { Code: "NBCNYXEJ", Value: "100201", Name: "北京西恩嘉 宁波银行（人民币）(100201)" },
         { Code: "NBUSDXEJ", Value: "100202", Name: "北京西恩嘉 宁波银行（美元）(100202)" },
+        { Code: "JTCNYXEJ", Value: "100206", Name: "北京西恩嘉 交行（人民币）(100206)" },
 
         { Code: "NBCNY", Value: "100210", Name: "海翔 宁波银行（人民币）(100210)" },
         { Code: "NBCNYJHX", Value: "100202", Name: "嘉恒翔 宁波银行（人民币）(100202)" },
@@ -18,7 +19,8 @@ var Enumerator = {
         { Code: "NBEURJC", Value: "100204", Name: "竟成 宁波银行（欧元）(100204)" },
         { Code: "JTEUR", Value: "100205", Name: "海翔 交行（欧元）(100205)" },
         { Code: "GSCNYJHX", Value: "100201", Name: "嘉恒翔 工行（人民币）(100201)" },
-
+        { Code: "JTCNY", Value: "100201", Name: "交行（人民币）(100201)(除嘉恒翔)" },
+        { Code: "JTUSD", Value: "100202", Name: "交行（外币）(100202)(海翔)" },
         { Code: "GHCNYKWX", Value: "100207", Name: "恺韦翔 工商（人民币）(100207)" },
         { Code: "GSCNYKWX", Value: "100201", Name: "恺韦翔 建行（人民币）(100201)" },
         { Code: "NBCNYKWX", Value: "100204", Name: "恺韦翔 宁波银行（人民币）(100204)" },

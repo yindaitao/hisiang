@@ -83,6 +83,10 @@ namespace SmartOffice
             [Description("北京西恩嘉 宁波银行（人民币）(100201)")]
             NBCNYXEJ,
 
+            [Value("100206")]
+            [Description("北京西恩嘉 交行（人民币）(100206)")]
+            JTCNYXEJ,
+
             [Value("100202")]
             [Description("北京西恩嘉 宁波银行（美元）(100202)")]
             NBUSDXEJ,
