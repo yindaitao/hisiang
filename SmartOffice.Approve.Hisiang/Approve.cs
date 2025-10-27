@@ -24,18 +24,41 @@ namespace SmartOffice.Approve.Hisiang
             {
                 case "FRP-Payment":
 
-                    if (BusinessOrderNo.StartsWith("GQ") == true)
+                    frpUrl = AppSettings("frpUrl");
+                    frpUser = AppSettings("frpUser");
+                    frpPwd = AppSettings("frpPwd");
+                    if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
                     {
-                        frpUrl = AppSettings("gemfrpUrl");
-                        frpUser = AppSettings("gemfrpUser");
-                        frpPwd = AppSettings("gemfrpPwd");
+                        var obj = new
+                        {
+                            DocSerialNo = BusinessOrderNo,
+                            ApproveStatus = ApproveStatus,
+                            ApproveComments = ApproveComments,
+                            last = last
+                        };
+                        var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
+                        var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(frpUrl + "/api/PaymentRequest/Approve", json, "application/json", true);
+                        Logger.Writer("请求地址：" + frpUrl + "/api/PaymentRequest/Approve\r\n请求内容：" + json + "\r\n返回结果：" + resultJson);
+                        try
+                        {
+                            var result = Newtonsoft.Json.JsonConvert.DeserializeObject<resultClass>(resultJson);
+                            if (result.RecordCount <= 0)
+                            {
+                                throw new Exception(result.data.ToString());
+                            }
+                        }
+                        catch
+                        {
+                            throw new Exception(resultJson);
+                        }
                     }
-                    else
-                    {
-                        frpUrl = AppSettings("frpUrl");
-                        frpUser = AppSettings("frpUser");
-                        frpPwd = AppSettings("frpPwd");
-                    }
+
+                    break;
+                case "LRP-PaymentRequest":
+
+                    frpUrl = AppSettings("gemfrpUrl");
+                    frpUser = AppSettings("gemfrpUser");
+                    frpPwd = AppSettings("gemfrpPwd");
 
                     if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
                     {
