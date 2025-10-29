@@ -66,6 +66,9 @@
                                 <span class="label label-success label-tag-lg">已完结</span>
                                 <!-- /ko -->
                                 <!-- /ko -->
+                                <!-- ko if: (Cash.IsJE() ==='Yes'&& !Common.Utilities.isEmpty(Cash.JournalEntry()))-->
+                                <span class="label label-success label-tag-lg">已记账</span>
+                                <!-- /ko -->
                                 <!--ko if:Cash.ApprovalCount()>=2 -->
                                 <span class="label label-warning label-tag-lg">第<span data-bind="text:Cash.ApprovalCount()"></span>次审批</span>
                                 <!-- /ko -->

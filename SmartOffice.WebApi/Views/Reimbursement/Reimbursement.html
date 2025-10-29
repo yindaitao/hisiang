@@ -56,7 +56,7 @@
 
                                 <!-- /ko -->
                                 <!-- /ko -->
-                                <!-- ko if: (Reimbursement.IsJE() ==='Yes')-->
+                                <!-- ko if: (Reimbursement.IsJE() ==='Yes'&& !Common.Utilities.isEmpty(Reimbursement.JournalEntry()))-->
                                 <span class="label label-success label-tag-lg">已记账</span>
                                 <!-- /ko -->
                                 <!--ko if:Reimbursement.ApprovalCount()>=2 -->
