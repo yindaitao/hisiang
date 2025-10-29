@@ -27,6 +27,7 @@ namespace SmartOffice.Approve.Hisiang
                     frpUrl = AppSettings("frpUrl");
                     frpUser = AppSettings("frpUser");
                     frpPwd = AppSettings("frpPwd");
+
                     if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
                     {
                         var obj = new
@@ -90,18 +91,40 @@ namespace SmartOffice.Approve.Hisiang
 
                 case "PrePayment":
 
-                    if (BusinessOrderNo.StartsWith("GPY") == true)
-                    {
-                        frpUrl = AppSettings("gemfrpUrl");
-                        frpUser = AppSettings("gemfrpUser");
-                        frpPwd = AppSettings("gemfrpPwd");
-                    }
-                    else
-                    {
                         frpUrl = AppSettings("frpUrl");
                         frpUser = AppSettings("frpUser");
                         frpPwd = AppSettings("frpPwd");
+                   
+                    if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
+                    {
+                        var obj = new
+                        {
+                            DocSerialNo = BusinessOrderNo,
+                            ApproveStatus = ApproveStatus
+                        };
+                        var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
+                        var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(frpUrl + "/api/PrePayment/Approve", json, "application/json", true);
+                        Logger.Writer("请求地址：" + frpUrl + "/api/PrePayment/Approve\r\n请求内容：" + json + "\r\n返回结果：" + resultJson);
+                        try
+                        {
+                            var result = Newtonsoft.Json.JsonConvert.DeserializeObject<resultClass>(resultJson);
+                            if (result.RecordCount <= 0)
+                            {
+                                throw new Exception(result.data.ToString());
+                            }
+                        }
+                        catch
+                        {
+                            throw new Exception(resultJson);
+                        }
                     }
+
+                    break;
+                case "LRP-PrePayment":
+
+                        frpUrl = AppSettings("gemfrpUrl");
+                        frpUser = AppSettings("gemfrpUser");
+                        frpPwd = AppSettings("gemfrpPwd");
 
                     if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
                     {
@@ -130,18 +153,9 @@ namespace SmartOffice.Approve.Hisiang
                     break;
                 case "FRP-BusinessPartner":
 
-                    if (BusinessOrderNo.StartsWith("GBP") == true)
-                    {
-                        frpUrl = AppSettings("gemfrpUrl");
-                        frpUser = AppSettings("gemfrpUser");
-                        frpPwd = AppSettings("gemfrpPwd");
-                    }
-                    else
-                    {
                         frpUrl = AppSettings("frpUrl");
                         frpUser = AppSettings("frpUser");
                         frpPwd = AppSettings("frpPwd");
-                    }
 
                     if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
                     {
@@ -168,21 +182,76 @@ namespace SmartOffice.Approve.Hisiang
                     }
 
                     break;
+                case "LRP-BusinessPartner":
+
+                    frpUrl = AppSettings("gemfrpUrl");
+                    frpUser = AppSettings("gemfrpUser");
+                    frpPwd = AppSettings("gemfrpPwd");
+
+                    if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
+                    {
+                        var obj = new
+                        {
+                            DocSerialNo = BusinessOrderNo,
+                            ApproveStatus = ApproveStatus
+                        };
+                        var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
+                        var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(frpUrl + "/api/BusinessPartner/BusinessPartnerActivate", json, "application/json", true);
+                        Logger.Writer("请求地址：" + frpUrl + "/api/BusinessPartner/BusinessPartnerActivate\r\n请求内容：" + json + "\r\n返回结果：" + resultJson);
+                        try
+                        {
+                            var result = Newtonsoft.Json.JsonConvert.DeserializeObject<resultClass>(resultJson);
+                            if (result.RecordCount <= 0)
+                            {
+                                throw new Exception(result.data.ToString());
+                            }
+                        }
+                        catch
+                        {
+                            throw new Exception(resultJson);
+                        }
+                    }
+                    break;
                 case "FRP-Contract":
 
-                    if ((BusinessOrderNo.StartsWith("G") == true && BusinessOrderNo.StartsWith("GEMLOG") == false) || BusinessOrderNo.StartsWith("SINGA") == true)
-                    {
-                        frpUrl = AppSettings("gemfrpUrl");
-                        frpUser = AppSettings("gemfrpUser");
-                        frpPwd = AppSettings("gemfrpPwd");
-                    }
-                    else
-                    {
                         frpUrl = AppSettings("frpUrl");
                         frpUser = AppSettings("frpUser");
                         frpPwd = AppSettings("frpPwd");
+                  
+                    if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
+                    {
+                        var obj = new
+                        {
+                            ContractNumber = BusinessOrderNo,
+                            ApproveStatus = ApproveStatus,
+                            ApproveComments = ApproveComments,
+                            Approver = Approver,
+                            last = last
+                        };
+                        var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
+                        var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(frpUrl + "/api/Contract/Approve", json, "application/json", true);
+                        Logger.Writer("请求地址：" + frpUrl + "/api/Contract/Approve\r\n请求内容：" + json + "\r\n返回结果：" + resultJson);
+                        try
+                        {
+                            var result = Newtonsoft.Json.JsonConvert.DeserializeObject<resultClass>(resultJson);
+                            if (result.RecordCount <= 0)
+                            {
+                                throw new Exception(result.data.ToString());
+                            }
+                        }
+                        catch
+                        {
+                            throw new Exception(resultJson);
+                        }
                     }
 
+                    break;
+                case "LRP-Contract":
+                  
+                        frpUrl = AppSettings("gemfrpUrl");
+                        frpUser = AppSettings("gemfrpUser");
+                        frpPwd = AppSettings("gemfrpPwd");
+                   
                     if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
                     {
                         var obj = new
@@ -212,20 +281,45 @@ namespace SmartOffice.Approve.Hisiang
 
                     break;
                 case "FRP-ContractEvaluationContent":
-                    //FRP合同贸易安全评估
-                    if ((BusinessOrderNo.StartsWith("G") == true && BusinessOrderNo.StartsWith("GEMLOG") == false) || BusinessOrderNo.StartsWith("SINGA") == true)
-                    {
-                        frpUrl = AppSettings("gemfrpUrl");
-                        frpUser = AppSettings("gemfrpUser");
-                        frpPwd = AppSettings("gemfrpPwd");
-                    }
-                    else
-                    {
+                   
                         frpUrl = AppSettings("frpUrl");
                         frpUser = AppSettings("frpUser");
                         frpPwd = AppSettings("frpPwd");
+                   
+                    if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
+                    {
+                        var obj = new
+                        {
+                            ContractNumber = BusinessOrderNo,
+                            ApproveStatus = ApproveStatus,
+                            ApproveComments = ApproveComments,
+                            Approver = Approver,
+                            last = last
+                        };
+                        var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
+                        var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(frpUrl + "/api/ContractEvaluationContent/Approve", json, "application/json", true);
+                        Logger.Writer("请求地址：" + frpUrl + "/api/ContractEvaluationContent/Approve\r\n请求内容：" + json + "\r\n返回结果：" + resultJson);
+                        try
+                        {
+                            var result = Newtonsoft.Json.JsonConvert.DeserializeObject<resultClass>(resultJson);
+                            if (result.RecordCount <= 0)
+                            {
+                                throw new Exception(result.data.ToString());
+                            }
+                        }
+                        catch
+                        {
+                            throw new Exception(resultJson);
+                        }
                     }
 
+                    break;
+                case "LRP-ContractEvaluationContent":
+                   
+                        frpUrl = AppSettings("gemfrpUrl");
+                        frpUser = AppSettings("gemfrpUser");
+                        frpPwd = AppSettings("gemfrpPwd");
+                  
                     if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
                     {
                         var obj = new
@@ -256,19 +350,42 @@ namespace SmartOffice.Approve.Hisiang
                     break;
                 case "FRP-AccountsReceivableInvoice":
 
-                    if (BusinessOrderNo.StartsWith("GS") == true)
-                    {
-                        frpUrl = AppSettings("gemfrpUrl");
-                        frpUser = AppSettings("gemfrpUser");
-                        frpPwd = AppSettings("gemfrpPwd");
-                    }
-                    else
-                    {
                         frpUrl = AppSettings("frpUrl");
                         frpUser = AppSettings("frpUser");
                         frpPwd = AppSettings("frpPwd");
+                   
+                    if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
+                    {
+                        var obj = new
+                        {
+                            DocSerialNo = BusinessOrderNo,
+                            ApproveStatus = ApproveStatus,
+                            ApproveComments = ApproveComments
+                        };
+                        var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
+                        var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(frpUrl + "/api/AccountsReceivableInvoice/Approve", json, "application/json", true);
+                        Logger.Writer("请求地址：" + frpUrl + "/api/AccountsReceivableInvoice/Approve\r\n请求内容：" + json + "\r\n返回结果：" + resultJson);
+                        try
+                        {
+                            var result = Newtonsoft.Json.JsonConvert.DeserializeObject<resultClass>(resultJson);
+                            if (result.RecordCount <= 0)
+                            {
+                                throw new Exception(result.data.ToString());
+                            }
+                        }
+                        catch
+                        {
+                            throw new Exception(resultJson);
+                        }
                     }
 
+                    break;
+                case "LRP-AccountsReceivableInvoice":
+                    
+                        frpUrl = AppSettings("gemfrpUrl");
+                        frpUser = AppSettings("gemfrpUser");
+                        frpPwd = AppSettings("gemfrpPwd");
+                   
                     if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
                     {
                         var obj = new
@@ -296,19 +413,42 @@ namespace SmartOffice.Approve.Hisiang
 
                     break;
                 case "FRP-BusinessOrderSea":
-
-                    if (BusinessOrderNo.Contains("G") == true)
-                    {
-                        frpUrl = AppSettings("gemfrpUrl");
-                        frpUser = AppSettings("gemfrpUser");
-                        frpPwd = AppSettings("gemfrpPwd");
-                    }
-                    else
-                    {
+                  
                         frpUrl = AppSettings("frpUrl");
                         frpUser = AppSettings("frpUser");
                         frpPwd = AppSettings("frpPwd");
+
+                    if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
+                    {
+                        var obj = new
+                        {
+                            DocSerialNo = BusinessOrderNo,
+                            ApproveStatus = ApproveStatus,
+                            ApproveComments = ApproveComments
+                        };
+                        var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
+                        var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(frpUrl + "/api/BusinessOrderSea/Approve", json, "application/json", true);
+                        Logger.Writer("请求地址：" + frpUrl + "/api/BusinessOrderSea/Approve\r\n请求内容：" + json + "\r\n返回结果：" + resultJson);
+                        try
+                        {
+                            var result = Newtonsoft.Json.JsonConvert.DeserializeObject<resultClass>(resultJson);
+                            if (result.RecordCount <= 0)
+                            {
+                                throw new Exception(result.data.ToString());
+                            }
+                        }
+                        catch
+                        {
+                            throw new Exception(resultJson);
+                        }
                     }
+
+                    break;
+                case "LRP-BusinessOrderSea":
+
+                        frpUrl = AppSettings("gemfrpUrl");
+                        frpUser = AppSettings("gemfrpUser");
+                        frpPwd = AppSettings("gemfrpPwd");
 
                     if (MagicBox.Common.WebApi.WebApiMethod.Login(frpUrl + "/Token", frpUser, frpPwd))
                     {
@@ -338,9 +478,6 @@ namespace SmartOffice.Approve.Hisiang
                     break;
                 default:
                     break;
-
-
-
             }
         }
 
