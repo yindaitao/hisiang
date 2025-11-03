@@ -332,6 +332,13 @@ define(['Enumerator', 'TripModel', 'DataAuthorizationModel'],
                             app.message("请输选择到达时间");
                             return false;
                         }
+                  
+                        //出发日期不能晚于当前日期
+                        if (new Date(self.Trip.BeginDate()).getDate() > new Date().getDate()) {
+                            app.message("出发日期不能晚于当前日期！请提前做出差申请！");
+                            return false;
+                        }
+
                         //子对象删除行处理
                         DeleteDataList.forEach(function (line) {
                             self.Trip.TripCompanions().push(line);
