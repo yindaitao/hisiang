@@ -67,6 +67,7 @@
                         <div class="row">
                             <div id="HtmlStringTemplate-gridview" class="AttendanceRecord-gridview">
                                 <table>
+                                    <!--实发餐补=(餐补-出差-居家)-->
                                     <thead>
                                         <tr>
                                             <th width="30">#</th>
@@ -89,15 +90,15 @@
                                             <th width="70" data-field="GooutDays">总出差天数</th>
                                             <th width="80" data-field="StandardAttendanceCount">应出勤天数</th>
                                             <th width="120" data-field="ActualAttendanceCount">实际出勤天数</th>
-                                            <th width="70" data-field="GExtraWorkHours">延时加班(小时)</th>
-                                            <th width="70" data-field="GExtraWorkMeal">延时加班餐补(次数)</th>
-                                            <th width="70" data-field="RExtraWorkHours">公休日加班(小时)</th>
-                                            <th width="70" data-field="RExtraWorkMeal">公休日加班(次数)</th>
-                                            <th width="70" data-field="HExtraWorkHours">节假日加班(小时)</th>
-                                            <th width="70" data-field="HExtraWorkMeal">节假日加班(次数)</th>
-                                            <th width="100" data-field="Meals">餐补(次数)</th>
-                                            <th width="100" data-field="Meals">补贴(次数)</th>
-                                            <th width="200" data-field="Remarks">备注</th>
+                                            <th width="120" data-field="GExtraWorkHours">延时加班(小时)</th>
+                                            <th width="120" data-field="GExtraWorkMeal">延时加班餐补(次数)</th>
+                                            <th width="120" data-field="RExtraWorkHours">公休日加班(小时)</th>
+                                            <th width="120" data-field="RExtraWorkMeal">公休日加班(次数)</th>
+                                            <th width="120" data-field="HExtraWorkHours">节假日加班(小时)</th>
+                                            <th width="120" data-field="HExtraWorkMeal">节假日加班(次数)</th>
+                                            <th width="120" data-field="Meals">餐补(次数)</th>
+                                            <th width="120" data-field="OtherAllowance">实发餐补(次数)</th>
+                                            <th width="120" data-field="Remarks">备注</th>
                                             <th width="155">操作</th>
                                         </tr>
                                     </thead>
@@ -212,13 +213,13 @@
                                         </tr>
                                     </tbody>
                                     <!--<tfoot>
-                                        <tr>
-                                            <td colspan="4"></td>
-                                            <td data-bind="text:0"></td>
-                                            <td data-bind="text:0"></td>
-                                            <td colspan="3"></td>
-                                        </tr>
-                                    </tfoot>-->
+        <tr>
+            <td colspan="4"></td>
+            <td data-bind="text:0"></td>
+            <td data-bind="text:0"></td>
+            <td colspan="3"></td>
+        </tr>
+    </tfoot>-->
                                 </table>
                             </div>
                         </div>
