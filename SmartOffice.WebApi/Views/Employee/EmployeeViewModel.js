@@ -326,7 +326,7 @@ define(['Enumerator', 'EmployeeModel'],
                             return false;
                         }
                         //判断私人记账选择是，挂账用户不能为空
-                        if (self.Employee.PrivateRequest() == "Yes") {
+                        if (self.Employee.PrivateRequest() == "Yes") { 
                             if (Common.Utilities.isEmpty(self.Employee.BelongToUserName()) || Common.Utilities.isEmpty(self.Employee.BelongToUserId())) {
                                 app.message("私人记账 请录入挂账用户！");
                                 return false;
