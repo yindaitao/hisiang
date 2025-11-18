@@ -9,9 +9,10 @@ using System.Threading.Tasks;
 
 namespace SmartOffice.Approve.Hisiang
 {
-
+  
     public class Approve : ApproveService
     {
+
 
         public override void Run(string BusinessType, string BusinessOrderNo, string ApproveStatus, Boolean last, string path, string Approver, string ApproveComments = null)
         {
