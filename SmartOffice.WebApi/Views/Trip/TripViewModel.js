@@ -334,8 +334,8 @@ define(['Enumerator', 'TripModel', 'DataAuthorizationModel'],
                         }
                   
                         //出发日期不能晚于当前日期
-                        if (new Date(self.Trip.BeginDate()).getDate() > new Date().getDate()) {
-                            app.message("出发日期不能晚于当前日期！请提前做出差申请！");
+                        if (new Date(self.Trip.BeginDate()).getDate() < new Date().getDate()) {
+                            app.message("出发日期不能早于当前日期！请提前做出差申请！");
                             return false;
                         }
 
