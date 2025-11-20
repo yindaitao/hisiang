@@ -221,9 +221,11 @@ define(['Enumerator', 'PaymentRequestModel'],
                             self.sum.writeOffAccountsPayableTotal(0);
 
                             //费用明细
+                            var detailIndex = 0;
                             for (var i in self.PaymentRequest.PaymentRequestDetailLines()) {
                                 var line = self.PaymentRequest.PaymentRequestDetailLines()[i];
                                 if (line.UIStatus() !== "Delete") {
+                                    detailIndex = detailIndex + 1;
                                     //如果税率和金额不为空，计算不含税金额和税额
                                     if (!Common.Utilities.isEmpty(line.Amount()) && !Common.Utilities.isEmpty(line.VatRate())) {
                                         line.AmountVat(Common.Convert.ToDouble(line.Amount() - line.Amount() / (1 + line.VatRate())).Digits2());
@@ -233,6 +235,18 @@ define(['Enumerator', 'PaymentRequestModel'],
                                     self.sum.AmountBeforeVatTotal((self.sum.AmountBeforeVatTotal() + Common.Convert.ToDouble(line.AmountBeforeVat())).Digits2());
                                     self.sum.AmountVatTotal((self.sum.AmountVatTotal() + Common.Convert.ToDouble(line.AmountVat())).Digits2());
                                     self.sum.costQtyTotal((self.sum.costQtyTotal() + Common.Convert.ToDouble(line.Count())).Digits2());
+                                    if (line.UIStatus() === "Modify" || line.UIStatus() === "New") {
+                                        if (detailIndex = 1) {//第一个明细行，获取发票信息赋值
+                                            if (!Common.Utilities.isEmpty(line.InvoiceDate())) {
+                                                var invDate = line.InvoiceDate().replace(/年|月|日/g, '-').slice(0, -1);
+                                                self.PaymentRequest.InvoiceDate(invDate);
+                                                self.PaymentRequest.InvoiceNo(line.InvoiceNo());
+                                                self.PaymentRequest.VatCode(line.VatCode());
+                                                self.PaymentRequest.VatName(line.VatName());
+                                                self.PaymentRequest.VatRate(line.VatRate());
+                                            }
+                                        }
+                                    }
                                 }
                             }
 
@@ -1473,11 +1487,18 @@ define(['Enumerator', 'PaymentRequestModel'],
                         self.PaymentRequest.ApprovalCount(null);
                         self.PaymentRequest.ApproveNoteEntry(null);
                         self.PaymentRequest.IsRepaymentAccountsPayable("No");
+                        //复制付款申请，清除表头发票信息，在费用明细重新上传发票是再获取赋值
+                        self.PaymentRequest.InvoiceDate(null);
+                        self.PaymentRequest.InvoiceNo(null);
+                        self.PaymentRequest.VatCode(null);
+                        self.PaymentRequest.VatName(null);
+                        self.PaymentRequest.VatRate(null);
 
-                        for (var i = 0; i < self.PaymentRequest.PaymentRequestDetailLines().length; i++) {
-                            var line = self.PaymentRequest.PaymentRequestDetailLines()[i];
-                            line.UIStatus("New");
-                        }
+                        self.PaymentRequest.PaymentRequestDetailLines([]);
+                        //for (var i = 0; i < self.PaymentRequest.PaymentRequestDetailLines().length; i++) {
+                        //    var line = self.PaymentRequest.PaymentRequestDetailLines()[i];
+                        //    line.UIStatus("New");
+                        //}
                         for (var n = 0; n < self.PaymentRequest.PaymentRequestDividingLines().length; n++) {
                             var line2 = self.PaymentRequest.PaymentRequestDividingLines()[n];
                             line2.UIStatus("New");
