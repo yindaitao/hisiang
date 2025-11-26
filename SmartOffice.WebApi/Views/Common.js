@@ -64,9 +64,9 @@ Common.BusinessLogic = new function () {
         line.ImgName(fileObject.rawFileName);
         if (Common.Utilities.isEmpty(fileObject.invoiceResult) === false) {
             var invoice = JSON.parse(fileObject.invoiceResult);
-            console.log(line.ObjectType());
+            console.log(line.ObjectType()); 
             if (invoice.Invoice_Type === "增值税发票") {
-                if (invoice.InvoiceType === "电子普通发票" || invoice.InvoiceType === "普通发票" || invoice.InvoiceType === "电子发票(普通发票)") {
+                if (invoice.InvoiceType === "电子普通发票" || invoice.InvoiceType === "普通发票" || invoice.InvoiceType === "电子发票(普通发票)" || invoice.InvoiceType === "通行费电子普票" ) {
                     getVatRate(line, "增值税普通发票", invoice.InvoiceDetail[0].VatRate, "C");
                 } else {
                     getVatRate(line, "增值税专用发票", invoice.InvoiceDetail[0].VatRate, "D");

@@ -787,19 +787,18 @@ define(['Enumerator', 'PaymentRequestModel'],
                     //删除行
                     self.deleteLineEvent3 = function () {
                         try {
-                            var line = self.PaymentRequestLineGridView.selectedRow;
-                            if (Common.Utilities.isEmpty(line)) {
-                                app.message("未选中任何行");
-                                return;
+
+                            for (var i in self.selectedList()) {
+                                var DividingLines = self.selectedList()[i];
+                                //新添加的行可以直接删除，不需要传到后台
+                                if (DividingLines.UIStatus() !== "New") {
+                                    DividingLines.UIStatus("Delete");
+                                    //DeleteDataList3.push(reimbursement);
+                                    self.PaymentRequest.UIStatus("Modify");
+                                }
+                                self.PaymentRequest.PaymentRequestDividingLines.remove(DividingLines);
                             }
-                            //新添加的行可以直接删除，不需要传到后台
-                            if (line.UIStatus() !== "New") {
-                                line.UIStatus("Delete");
-                                DeleteDataList3.push(line);
-                                self.PaymentRequest.UIStatus("Modify");
-                            }
-                            self.isSave(true);
-                            self.PaymentRequestLineGridView.deleteRow();
+
                         } catch (e) {
                             app.message(e);
                         }
