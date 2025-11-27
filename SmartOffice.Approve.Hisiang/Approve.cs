@@ -101,7 +101,8 @@ namespace SmartOffice.Approve.Hisiang
                         var obj = new
                         {
                             DocSerialNo = BusinessOrderNo,
-                            ApproveStatus = ApproveStatus
+                            ApproveStatus = ApproveStatus,
+                            last = last
                         };
                         var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
                         var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(frpUrl + "/api/PrePayment/Approve", json, "application/json", true);
@@ -132,7 +133,8 @@ namespace SmartOffice.Approve.Hisiang
                         var obj = new
                         {
                             DocSerialNo = BusinessOrderNo,
-                            ApproveStatus = ApproveStatus
+                            ApproveStatus = ApproveStatus,
+                            last = last
                         };
                         var json = Newtonsoft.Json.JsonConvert.SerializeObject(obj);
                         var resultJson = MagicBox.Common.WebApi.WebApiMethod.PostMethod(frpUrl + "/api/PrePayment/Approve", json, "application/json", true);
