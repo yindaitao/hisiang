@@ -17,6 +17,26 @@ namespace SmartOffice.Controllers
     {
 
         /// <summary>
+        /// 获取单据下一个编号
+        /// </summary>
+        /// <returns></returns>
+        ///[Zip]
+        [HttpGet]
+        [Route("api/Reimbursement/GetMaxDocEntry")]
+        public int GetMaxDocEntry()
+        {
+            try
+            {
+                var manager = new ReimbursementManager();
+                return manager.GetMaxDocEntry();
+            }
+            catch (Exception ex)
+            {
+                throw new MyHttpException(ex);
+            }
+        }
+
+        /// <summary>
         /// 获取数据（报销类型）
         /// </summary>
         /// <param name="request"></param>

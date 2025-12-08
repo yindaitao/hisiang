@@ -724,6 +724,12 @@
     <Content Include="Views\Depreclation\Depreclation.css" />
     <Content Include="Views\Depreclation\Depreclation.html" />
     <Content Include="Views\Depreclation\DepreclationViewModel.js" />
+    <Content Include="Views\PrepaidExpeness\batchFinal.html" />
+    <Content Include="Views\PrepaidExpeness\batchFinal.js" />
+    <Content Include="Views\PrepaidExpeness\PrepaidExpeness.html" />
+    <Content Include="Views\PrepaidExpeness\PrepaidExpenessList.html" />
+    <Content Include="Views\PrepaidExpeness\PrepaidExpenessListViewModel.js" />
+    <Content Include="Views\PrepaidExpeness\PrepaidExpenessViewModel.js" />
     <Content Include="Views\PurchaseOrder\PurchaseOrder.css" />
     <Content Include="Views\PurchaseOrder\PurchaseOrder.html" />
     <Content Include="Views\PurchaseOrder\PurchaseOrderList.html" />

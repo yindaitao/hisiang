@@ -941,6 +941,10 @@ namespace SmartOffice
             [Value("U")]
             [Description("工会会费")]
             Union,
+
+            [Value("E")]
+            [Description("预提费用")]
+            PrepaidExpeness,
         }
 
         /// <summary>

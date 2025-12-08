@@ -4,6 +4,7 @@
     paths: {
         ReimbursementRequestListViewModel: "Views/ReimbursementRequest/ReimbursementRequestListViewModel",
         ReimbursementListViewModel: "Views/Reimbursement/ReimbursementListViewModel",
+        PrepaidExpenessListViewModel: "Views/PrepaidExpeness/PrepaidExpenessListViewModel",
         BorrowRequestListViewModel: "Views/BorrowRequest/BorrowRequestListViewModel",
         BorrowListViewModel: "Views/Borrow/BorrowListViewModel",
         BacklogListViewModel: "Views/BacklogList/BacklogListViewModel",
@@ -95,6 +96,7 @@
 define([
     'ReimbursementRequestListViewModel',
     'ReimbursementListViewModel',
+    'PrepaidExpenessListViewModel',
     'BorrowRequestListViewModel',
     'BorrowListViewModel',
     'BacklogListViewModel',
@@ -185,6 +187,7 @@ define([
 ], function (
     ReimbursementRequestListViewModel,
     ReimbursementListViewModel,
+    PrepaidExpenessListViewModel,
     BorrowRequestListViewModel,
     BorrowListViewModel,
     BacklogListViewModel,
@@ -297,6 +300,18 @@ define([
                         modelType: ModelCode,
                         htmlURL: "Views/Reimbursement/ReimbursementList.html",
                         factory: ReimbursementListViewModel,
+                        initialize: function (mySelf) {
+                            mySelf.initialize();
+                        }
+                    });
+                    break;
+                case "PrepaidExpenessList":
+                    //预提费用
+                    app.register({
+                        modelId: modelId,
+                        modelType: ModelCode,
+                        htmlURL: "Views/PrepaidExpeness/PrepaidExpenessList.html",
+                        factory: PrepaidExpenessListViewModel,
                         initialize: function (mySelf) {
                             mySelf.initialize();
                         }

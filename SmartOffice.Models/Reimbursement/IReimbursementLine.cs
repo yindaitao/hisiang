@@ -12,6 +12,16 @@ namespace SmartOffice.Models
         #region properties
 
         /// <summary>
+        /// 基础单据类型
+        /// </summary>
+        System.String BaseType { get; set; }
+
+        /// <summary>
+        /// 基础单据
+        /// </summary>
+        System.String BaseEntry { get; set; }
+
+        /// <summary>
         /// 报销类型
         /// </summary>
         System.String ReimbursementTypeCode { get; set; }
