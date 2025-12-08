@@ -479,7 +479,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                                         return false;
                                     }
 
-                                    if (self.PaymentRequest.InvCompanyName() !== data.InvoiceTitle() && data.VatName()!=="不开发票") {
+                                    if (self.PaymentRequest.InvCompanyName() !== data.InvoiceTitle() && data.VatName() !== "不开发票") {
                                         app.message("费用明细,第" + (index + 1) + "行，发票抬头与记账公司不一致，请检查！");
                                         isNull = true;
                                         return false;
@@ -544,7 +544,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                             }
                         }
                         //分摊总金额是否等于报销总金额
-                        if (self.PaymentRequest.ReimbursementType() === "Share") {
+                        if (self.PaymentRequest.ReimbursementType() === "Share" || self.PaymentRequest.ReimbursementType() === "Internal") {
                             if (self.sum.amountTotal() !== Common.Convert.ToDouble(self.PaymentRequest.Amount()).Digits2()) {
                                 app.message("分摊总金额 ！= 需支付金额");
                                 return false;
