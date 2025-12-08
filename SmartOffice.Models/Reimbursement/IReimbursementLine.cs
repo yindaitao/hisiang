@@ -22,6 +22,11 @@ namespace SmartOffice.Models
         System.String BaseEntry { get; set; }
 
         /// <summary>
+        /// 基础单据
+        /// </summary>
+        System.String BaseDocNum { get; set; }
+
+        /// <summary>
         /// 报销类型
         /// </summary>
         System.String ReimbursementTypeCode { get; set; }

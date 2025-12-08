@@ -64,6 +64,7 @@
           <ValidValue Name="Other" Value="O" Description="部门费用"/>
           <ValidValue Name="Internal" Value="T" Description="内部往来费用"/>
           <ValidValue Name="Union" Value="U" Description="工会会费"/>
+          <ValidValue Name="PrepaidExpeness" Value="E" Description="预提费用"/>
         </ValidDataType>
       </Field>
 
@@ -228,6 +229,7 @@
 
         <Field Name="BaseType" Description="基础单据类型" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
         <Field Name="BaseEntry" Description="基础单据" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
+        <Field Name="BaseDocNum" Description="基础单据" DbType="nvarchar(50)" PSize="" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="Yes" IsUniqueIndex="" IsNoNull=""/>
 
         <Field Name="ReimbursementTypeCode" Description="报销类型" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="Yes"/>
       <Field Name="CompanyId" Description="付费的客户公司" DbType="nvarchar" PSize="30" SSize="" DefaultValue="" PropertyName="" IsPrimaryKey="" IsUnionKey="" IsIndex="" IsUniqueIndex="" IsNoNull="" IsLink="Yes" LinkTable="Reimbursement" ShowField="CompanyId" LeftField="DocEntry"  RightField="DocEntry"/>

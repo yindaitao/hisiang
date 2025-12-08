@@ -137,6 +137,16 @@ namespace SmartOffice.Models
         }
 
         /// <summary>
+        /// 基础单据
+        /// </summary>
+        [PropertyMapping(FieldName = "BaseDocNum", DbType = typeof(String))]
+        public System.String BaseDocNum
+        {
+            get { return this.GetPropertyValue<System.String>("BaseDocNum"); }
+            set { this.SetPropertyValue<System.String>("BaseDocNum", value); }
+        }
+
+        /// <summary>
         /// 报销类型
         /// </summary>
         [PropertyMapping(FieldName = "ReimbursementTypeCode", DbType = typeof(String))]

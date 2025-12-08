@@ -1042,7 +1042,6 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                 selectedCallBack: function (selectedDatas) {
 
                                     selectedDatas.forEach(function (selectedData) {
-                                        console.log(selectedData)
 
                                         self.ReimbursementLineGridView.addRow({
                                             DocEntry: self.Reimbursement.DocEntry(),
@@ -1054,8 +1053,9 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                             ObjectType: "Reimbursement",
                                             BaseType: selectedData.ObjectType,
                                             BaseEntry: selectedData.DocEntry,
-                                            ReimbursementTypeCode: selectedData.DocNum,
-                                            ReimbursementTypeName: selectedData.ReimbursementTypeName,
+                                            BaseDocNum: selectedData.DocNum,
+                                            ReimbursementTypeCode: self.Reimbursement.CostTypeCode(),
+                                            ReimbursementTypeName: self.Reimbursement.CostTypeName(),
                                             Amount: selectedData.ReimbursementAmount,
                                             Remarks: selectedData.ReimbursementTypeName + " " + selectedData.Remarks,
                                         });
@@ -1065,12 +1065,12 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                 },
                                 noSelectedValueCallBack: function () {
                                     //if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据
-                                        //line.BaseType(null);
-                                        //line.BaseEntry(null);
-                                        //line.ReimbursementTypeCode(null);
-                                        //line.ReimbursementTypeName(null);
-                                        //line.Amount(null);
-                                        //line.Remarks(null);
+                                    //line.BaseType(null);
+                                    //line.BaseEntry(null);
+                                    //line.ReimbursementTypeCode(null);
+                                    //line.ReimbursementTypeName(null);
+                                    //line.Amount(null);
+                                    //line.Remarks(null);
                                     //}
                                 }
                             };
@@ -2104,6 +2104,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                 //财务记账
                 self.jouranlAccountEvent = function () {
                     try {
+                        console.log("jouranlAccountEvent")
                         if (self.isSave()) {
                             //自动保存
                             self.saveEvent(null, null, selectJE);
@@ -2137,14 +2138,11 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                         Common.Utilities.show(args);
                         return;
                     }
-                    var IsSalary = 'N';
-                    if (self.Reimbursement.CostTypeType() === 'Salary' || self.Reimbursement.CostTypeType() === 'A') {
-                        IsSalary = 'Y';
-                    }
+
                     var conds = [
                         { FieldName: "BaseType", Operation: "EQUAL", ConditionValue: 'Reimbursement', Relationship: "AND" },
                         { FieldName: "InvCompanyId", Operation: "EQUAL", ConditionValue: self.Reimbursement.InvCompanyId(), Relationship: "AND" },//记账公司
-                        { FieldName: "IsSalary", Operation: "EQUAL", ConditionValue: IsSalary, Relationship: "AND" },//记账公司
+                        { FieldName: "IsSalary", Operation: "EQUAL", ConditionValue: "Y", Relationship: "AND" },//记账公司
                     ];
                     var args = {
                         url: "api/V_FI_FinModel/GetRecords",
@@ -3084,7 +3082,7 @@ define(['Enumerator', 'ReimbursementModel', 'JournalEntryViewModel', 'FI_Journal
                                             });
 
                                         });
-                                        
+
                                     },
                                     noSelectedValueCallBack: function () {
                                         if (conditions) {//当触发的事件不是值变化触发时，就不需要清楚数据

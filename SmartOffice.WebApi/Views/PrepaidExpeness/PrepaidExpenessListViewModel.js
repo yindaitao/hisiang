@@ -55,7 +55,8 @@ define(['Enumerator', 'ReimbursementModel', 'PrepaidExpenessViewModel', 'batchFi
                     var cons = [
                         { FieldName: "Canceled", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
                         { FieldName: "Closed", Operation: "EQUAL", ConditionValue: "N", Relationship: "AND" },
-                        { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" },
+                        { FieldName: "DocStatus", Operation: "EQUAL", ConditionValue: "O", Relationship: "AND" }, 
+                        { FieldName: "ReimbursementType", Operation: "EQUAL", ConditionValue: "E", Relationship: "AND" },
                     ];
 
                     self.Conditions = cons;

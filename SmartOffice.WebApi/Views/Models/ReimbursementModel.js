@@ -189,6 +189,21 @@ define([], function () {
 				}
 			}, self.BaseEntry);
 
+			//基础单据
+			self.BaseDocNum = ko.observable(entity.BaseDocNum);
+			self.BaseDocNum.subscribe(function (oldValue) {
+				//todo
+			}, self.BaseDocNum, "beforeChange");
+			self.BaseDocNum.subscribe(function (newValue) {
+				if (self.UIStatus() !== undefined) {
+					if (self.UIStatus() === "Original") {
+						self.UIStatus("Modify");
+						self.Status(true);
+						myModel.Status(true);
+					}
+				}
+			}, self.BaseDocNum);
+
 			//报销类型
 			self.ReimbursementTypeCode = ko.observable(entity.ReimbursementTypeCode);
 			self.ReimbursementTypeCode.subscribe(function (oldValue) {
