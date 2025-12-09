@@ -544,7 +544,7 @@ define(['Enumerator', 'PaymentRequestModel'],
                             }
                         }
                         //分摊总金额是否等于报销总金额
-                        if (self.PaymentRequest.ReimbursementType() === "Share" || self.PaymentRequest.ReimbursementType() === "Internal") {
+                        if (self.PaymentRequest.ReimbursementType() === "Share") {
                             if (self.sum.amountTotal() !== Common.Convert.ToDouble(self.PaymentRequest.Amount()).Digits2()) {
                                 app.message("分摊总金额 ！= 需支付金额");
                                 return false;
