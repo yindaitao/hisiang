@@ -141,12 +141,35 @@ define(['Enumerator', 'CollectionModel', 'WriteOffForCollectionModel', 'JournalE
                                 break;
                         }
                     }
+
+
+                    //原币金额
+                    self.Collection.FcMoney.subscribe(function (newValue) {
+                        if (!Common.Utilities.isEmpty(newValue) && newValue !== 0) {
+                            if (!Common.Utilities.isEmpty(self.Collection.ExchRate()) && self.Collection.ExchRate() !== 0) {
+                                self.Collection.Amount(Number(newValue * self.Collection.ExchRate()).Digits2()); //收款金额=原币金额*兑换汇率
+                            }
+                        }
+                       
+                    });
+                    //兑换汇率
+                    self.Collection.ExchRate.subscribe(function (newValue) {
+                        if (!Common.Utilities.isEmpty(newValue) && newValue !== 0) {
+                            if (!Common.Utilities.isEmpty(self.Collection.FcMoney()) && self.Collection.FcMoney() !== 0) {
+                                self.Collection.Amount(Number(newValue * self.Collection.FcMoney()).Digits2()); //收款金额=原币金额*兑换汇率
+                            }
+                        }
+                    });
+
                     self.Collection.VatRate.subscribe(function (newValue) {
+                      
                         Computing();
                     });
                     self.Collection.Amount.subscribe(function (newValue) {
                         Computing();
                     });
+
+                  
 
                     //gridView 加载数据状态
                     ko.computed(function () {
